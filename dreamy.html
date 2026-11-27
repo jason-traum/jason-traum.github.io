@@ -137,6 +137,21 @@ a:hover { color: #fff; text-decoration-color: var(--glow); }
 .now-grid h3 { margin: 0 0 8px; font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--t0); }
 .now-grid p { margin: 0; color: var(--t2); line-height: 1.6; text-wrap: pretty; }
 .sec.now .intro b { color: var(--t0); font-weight: 700; }
+
+.wl { margin-top: 36px; max-width: 36em; padding: 20px 22px 18px; border: 1px solid var(--b2); border-radius: 12px; background: var(--s1); scroll-margin-top: 24px; }
+.wl h3 { margin: 0 0 6px; font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: var(--t0); }
+.wl p { margin: 0; color: var(--t2); line-height: 1.6; text-wrap: pretty; }
+.wl-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.wl input[type=email] { flex: 1 1 14em; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid var(--b3); border-radius: 8px; background: var(--s0); color: var(--t0); font: inherit; font-size: 16px; }
+.wl input[type=email]::placeholder { color: var(--t3); }
+.wl input[type=email]:focus-visible, .wl button:focus-visible { outline: 2px solid var(--glow); outline-offset: 2px; }
+.wl button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--t1); color: var(--s0); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.wl button:hover { background: var(--t0); }
+.wl button:disabled { opacity: 0.6; cursor: default; }
+.wl .wl-msg { margin-top: 10px; min-height: 1.6em; color: var(--t1); }
+.wl .wl-msg.err { color: var(--warm); }
+.wl .wl-note { margin-top: 6px; font-size: 13px; color: var(--t3); }
+.wl-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .prose { display: grid; gap: 14px; max-width: 42em; color: var(--t2); }
 .prose strong { color: var(--t1); font-weight: 600; }
 .two { display: grid; gap: 36px; margin-top: 30px; }
@@ -982,7 +997,7 @@ dialog.pw-box { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right
       <p class="thesis">Rules from the research make the plan, <em>and the AI only explains it.</em></p>
       <p class="lead">Dreamy is an AI running coach I built with Claude Code over twelve weeks while I was still working full time at Morgan Stanley. It's for people like me who don't have a reliable 9 to 5, have a busy social life, and still want to run their best marathon. It's technical on purpose: it explains the science behind each workout so you learn to coach yourself. Dreamy's plans come from rules taken from the research, it analyzes every run you sync from Strava, and it works around the days you can't run.</p>
       <p class="beta-line">At first an LLM was writing parts of the plan. It was expensive and it wasn&rsquo;t reliable, so I moved every training decision into regular code. Now the LLM only talks to you about it. <a href="#lab">I built a lab that scores every change to the engine on fake runners, against a free race calculator.</a></p>
-      <p class="hero-meta"><span>Going open source</span><span>TypeScript, Next.js, Postgres, Anthropic API</span><span>getdreamy.run is invite-only</span><span><a href="https://www.getdreamy.run/tools/zone-atlas">The Pace Zone Atlas</a> is open to anyone</span></p>
+      <p class="hero-meta"><span>Going open source</span><span><a href="#waitlist">Join the waitlist</a></span><span>TypeScript, Next.js, Postgres, Anthropic API</span><span>getdreamy.run is invite-only</span><span><a href="https://www.getdreamy.run/tools/zone-atlas">The Pace Zone Atlas</a> is open to anyone</span></p>
       <nav class="toc" aria-label="On this page"><a href="#days">The plan</a><a href="#forecast">The forecast</a><a href="#start">Why I built it</a><a href="#market">The market</a><a href="#engine">How it sees you</a><a href="#research">The research</a><a href="#lab">Testing it</a><a href="#deeper">Go deeper</a><a href="#how">The LLM</a><a href="#beta">The beta</a><a href="#build">Claude Code</a><a href="#stopped">Why I stopped</a><a href="#now">Where it&rsquo;s going</a></nav>
     </section>
 
@@ -1461,6 +1476,14 @@ dialog.pw-box { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right
         <div><h3>What I learned</h3><p>In October I asked Claude how much Dreamy was worth, and its straight answer was that code isn&rsquo;t worth what it cost to type anymore. The model is not the moat. What makes an AI product special is what sits next to it, like proprietary data or knowing how people actually use it. I won&rsquo;t have that kind of scale, so I&rsquo;d rather learn from runners I know, and maybe a forum, than own anyone&rsquo;s data. What I think lasts for Dreamy is the research behind every rule and forecasts checked against real races.</p></div>
         <div><h3>Next</h3><p>In the public version, the engine plugs into your AI as an MCP server, the standard way AI assistants connect to tools. A first read-only version already runs on a demo runner. Your data comes from your own Garmin key or watch files. The Forecast Lab ships with it as the eval harness, so anyone can rerun the checks. Before it goes public, I&rsquo;ll check it on friends&rsquo; races, with each forecast saved before the race next to what their watch predicted.</p></div>
       </div>
+      <form class="wl" id="waitlist" aria-labelledby="wl-h" novalidate hidden>
+        <h3 id="wl-h">Join the waitlist</h3>
+        <p>Leave your email and I&rsquo;ll send you one note when the repo is public.</p>
+        <div class="wl-row"><label class="sr-only" for="wl-email">Email</label><input type="email" id="wl-email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required><input class="wl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button type="submit">Join the waitlist</button></div>
+        <p class="wl-msg" role="status" aria-live="polite"></p>
+        <p class="wl-note">That&rsquo;s the only thing I&rsquo;ll use it for.</p>
+      </form>
+      <noscript><p class="wl-note">Email me at jtraum@wharton.upenn.edu to get on the waitlist.</p></noscript>
     </section>
     <nav class="cs-next wrap" aria-label="Next case study"><a href="projects/walldrobe.html"><img src="img/wd-pick-2.webp" width="1200" height="829" alt="" loading="lazy" decoding="async" style="background-color:#ABAEAA"><span><b>Next: Walldrobe</b></span></a></nav>
   </main>
@@ -2941,6 +2964,36 @@ body { padding-bottom: calc(52px + env(safe-area-inset-bottom, 0px)); }
     document.addEventListener('click', function (e) { if (!w.contains(e.target)) set(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && w.classList.contains('open')) { set(false); b.focus(); } });
   } catch (e) {}
+})();
+</script>
+<script>
+
+(function () {
+  var f = document.getElementById('waitlist');
+  if (!f) return;
+  f.hidden = false;
+  var inp = f.querySelector('input[type=email]'), btn = f.querySelector('button'), msg = f.querySelector('.wl-msg');
+  var API = 'https://diewnsccktlwnatpwwzx.supabase.co/rest/v1/rpc/dreamy_waitlist_join';
+  var KEY = 'sb_publishable_J1m54XRWBCGGwrlp54RbyQ_aGZ9taAm';
+  var OK = 'You\u2019re on the list. I\u2019ll email you when the repo is public.';
+  var FAIL = 'That didn\u2019t go through. Email me at jtraum@wharton.upenn.edu and I\u2019ll add you.';
+  function say(t, bad) { msg.textContent = t; msg.classList.toggle('err', !!bad); }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (f.elements.website && f.elements.website.value) { say(OK); return; }
+    var v = inp.value.trim();
+    if (!v || !inp.checkValidity()) { say('That email doesn\u2019t look right.', true); inp.focus(); return; }
+    btn.disabled = true; say('Adding you');
+    fetch(API, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ p_email: v, p_source: 'dreamy-page' }) })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (out) {
+        if (out === 'ok') { say(OK); f.reset(); try { if (window.umami) umami.track('dreamy waitlist'); } catch (x) {} }
+        else if (out === 'bad') { say('That email doesn\u2019t look right.', true); }
+        else { say(FAIL, true); }
+      })
+      .catch(function () { say(FAIL, true); })
+      .then(function () { btn.disabled = false; });
+  });
 })();
 </script>
 <script>
