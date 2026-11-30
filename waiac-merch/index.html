@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>WAIAC Merch Vote</title>
+<meta name="description" content="About a minute. Pick the sweater you'd actually wear.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WAIAC merch: this or that">
+<meta property="og:description" content="About a minute. Pick the sweater you'd actually wear.">
+<meta property="og:image" content="https://jason-traum.github.io/waiac-merch/og.jpg">
+<meta property="og:url" content="https://jason-traum.github.io/waiac-merch/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14163a" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f1e8; --card:#fffdf8; --ink:#1d1f47; --muted:#5f6282; --line:#e4ddcf;
+  --accent:#de5a35; --accent-ink:#ffffff; --track:#ddd5c5; --pick:#1d1f47; --shadow:0 1px 2px rgba(29,31,71,.06),0 6px 20px rgba(29,31,71,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14163a; --card:#1d2050; --ink:#f1ebdf; --muted:#a8aacb; --line:#2d3066;
+    --accent:#ef7650; --accent-ink:#14163a; --track:#2d3066; --pick:#f1ebdf; --shadow:none; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;line-height:1.4}
+button{font:inherit;color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:520px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}
+.brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.epoch{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.bar{width:84px;height:5px;border-radius:3px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+.back{background:none;border:0;padding:6px 0;font-size:13px;color:var(--muted);cursor:pointer}
+.back[hidden]{display:none}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:28px 0 12px;font-weight:700}
+h1 .dot{color:var(--accent)}
+.lead{font-size:16px;color:var(--muted);margin:0 0 20px}
+.how{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.how li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.how b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;display:grid;place-items:center}
+.cta{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:600;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.cta:active{transform:translateY(1px)}
+.fine{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.peek{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 22px}
+.peek img{width:100%;aspect-ratio:440/400;object-fit:cover;object-position:top;border-radius:10px;display:block}
+.q{margin-top:10px}
+.qtitle{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:6px 0 2px}
+.hint{font-size:13px;color:var(--muted);margin:0 0 12px}
+.hint .mono{color:var(--accent);font-weight:700}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;padding:7px 7px 9px;border-radius:16px;background:var(--card);border:2px solid var(--line);cursor:pointer;text-align:left;box-shadow:var(--shadow);transition:border-color .15s, opacity .2s, transform .15s;position:relative}
+.opt img{width:100%;aspect-ratio:440/400;object-fit:cover;object-position:top;border-radius:10px;display:block;background:#e0e1e6}
+.opt .cap{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 4px 0}
+.opt .cap strong{font-size:15px;font-weight:600}
+.opt .cap span{font-size:12px;color:var(--muted);white-space:nowrap}
+@media (hover:hover){.opt:hover{border-color:var(--muted)}.choice:hover{border-color:var(--muted)}}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt.picked{border-color:var(--pick);transform:scale(1.01)}
+.opt.picked::after{content:"✓";position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+.opt.faded{opacity:.35}
+.or{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--muted);margin:6px 0}
+.skip{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.choices{display:grid;gap:10px;margin-top:8px}
+.choice{width:100%;text-align:left;padding:15px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:500;cursor:pointer;box-shadow:var(--shadow)}
+.choice.picked{border-color:var(--pick);background:var(--ink);color:var(--bg)}
+textarea{width:100%;min-height:96px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;font:inherit;font-size:16px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--ink)}
+.row{display:flex;gap:10px;margin-top:12px}
+.row .cta{flex:1}
+.ghost{flex:1;border:2px solid var(--line);background:transparent;border-radius:14px;padding:14px;font-size:16px;font-weight:600;cursor:pointer;color:var(--ink)}
+.result{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);margin:14px 0}
+.result .imgs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.result img{width:100%;aspect-ratio:440/400;object-fit:cover;object-position:top;border-radius:12px;display:block}
+.result p{margin:10px 4px 4px;font-size:15px}
+.done-note{font-size:15px;color:var(--muted)}
+.status{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;min-height:16px}
+/* results view */
+.rsec{margin:22px 0}
+.rsec h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:700}
+.rrow{display:grid;grid-template-columns:132px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.rbar{height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.rbar i{display:block;height:100%;background:var(--accent)}
+.rnum{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--muted)}
+table.h2h{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.h2h th,table.h2h td{padding:6px;border-bottom:1px solid var(--line);text-align:center}
+table.h2h th:first-child,table.h2h td:first-child{text-align:left}
+.notes{display:grid;gap:8px}
+.notes div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.small{font-size:12px;color:var(--muted)}
+@media (max-height:700px){ h1{margin-top:16px} .qtitle{font-size:18px} }
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <span class="brand">WAIAC · Merch lab</span>
+    <span class="epoch mono" id="epoch" aria-live="polite"></span>
+  </div>
+  <button class="back" id="back" hidden>&larr; back</button>
+  <section id="view"></section>
+  <div class="status" id="status" aria-live="polite"></div>
+</main>
+<script>
+(function(){
+"use strict";
+var SB = "https://gbvovnaxcgcvtevzskyv.supabase.co/rest/v1/waiac_merch_votes";
+var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdidm92bmF4Y2djdnRldnpza3l2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2MTcxNTUsImV4cCI6MjEwNjE5MzE1NX0.FStvgIKNXTh-_2FoD7xWrNcV793M7xluO5CX0M_nR98";
+var HEAD = {"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"};
+
+var DESIGNS = {
+  models:     {name:"I know a lot of models.", label:"“I know a lot of models.”"},
+  network:    {name:"just here to network.",  label:"“just here to network.”"},
+  pretrained: {name:"pre-trained at Wharton.", label:"“pre-trained at Wharton.”"},
+  retro:      {name:"Retro Wharton + club",   label:"Retro Wharton + club"}
+};
+var GARMENT = {qz:"quarter zip", crew:"crewneck"};
+var COLOR = {cream:"Cream", navy:"Navy"};
+
+function imgs(o){
+  var fk = o.d === "retro" ? (o.o === "one" ? "retro1" : "retro") : o.d;
+  var front = "img/" + fk + "-" + o.g + "-" + o.c + "-front.jpg";
+  var back = o.d === "retro" ? "img/blank-" + o.g + "-" + o.c + "-back.jpg" : "img/" + o.d + "-" + o.g + "-" + o.c + "-back.jpg";
+  return [front, back];
+}
+function describe(o){ return COLOR[o.c] + " " + GARMENT[o.g]; }
+
+var CORE = [
+  {id:"d1",t:"design", a:{d:"models",g:"qz",c:"navy"},       b:{d:"network",g:"qz",c:"navy"}},
+  {id:"d2",t:"design", a:{d:"models",g:"qz",c:"cream"},      b:{d:"retro",g:"qz",c:"cream"}},
+  {id:"d3",t:"design", a:{d:"network",g:"qz",c:"navy"},      b:{d:"retro",g:"qz",c:"navy"}},
+  {id:"d4",t:"design", a:{d:"pretrained",g:"crew",c:"cream"},b:{d:"retro",g:"crew",c:"cream"}},
+  {id:"d5",t:"design", a:{d:"pretrained",g:"crew",c:"navy"}, b:{d:"models",g:"crew",c:"navy"}},
+  {id:"d6",t:"design", a:{d:"pretrained",g:"crew",c:"cream"},b:{d:"network",g:"crew",c:"cream"}},
+  {id:"g1",t:"garment",a:{d:"models",g:"qz",c:"navy"},       b:{d:"models",g:"crew",c:"navy"}},
+  {id:"g2",t:"garment",a:{d:"retro",g:"qz",c:"cream"},       b:{d:"retro",g:"crew",c:"cream"}},
+  {id:"c1",t:"color",  a:{d:"network",g:"qz",c:"cream"},     b:{d:"network",g:"qz",c:"navy"}},
+  {id:"c2",t:"color",  a:{d:"pretrained",g:"crew",c:"cream"},b:{d:"pretrained",g:"crew",c:"navy"}}
+];
+var EXTRA = [
+  {id:"o1",t:"outline",a:{d:"retro",g:"crew",c:"navy",o:"outline"},b:{d:"retro",g:"crew",c:"navy",o:"one"}},
+  {id:"o2",t:"outline",a:{d:"retro",g:"qz",c:"cream",o:"outline"}, b:{d:"retro",g:"qz",c:"cream",o:"one"}}
+];
+var TYPES = {
+  design:  {title:"Which would you wear?",       hint:"Same sweater, same color. Only the <span class=mono>design</span> changes."},
+  garment: {title:"Quarter zip or crewneck?",    hint:"Same design. Only the <span class=mono>cut</span> changes."},
+  color:   {title:"Cream or navy?",              hint:"Same sweater. Only the <span class=mono>color</span> changes."},
+  outline: {title:"Outline or no outline?",      hint:"Same logo. Only the <span class=mono>red outline</span> changes."}
+};
+function pickValue(t, o){ return t === "design" ? o.d : t === "garment" ? o.g : t === "color" ? o.c : o.o; }
+function capMain(t, o){
+  if (t === "design") return DESIGNS[o.d].label;
+  if (t === "garment") return o.g === "qz" ? "Quarter zip" : "Crewneck";
+  if (t === "color") return COLOR[o.c];
+  return o.o === "outline" ? "Red outline" : "One color";
+}
+var WTP = [
+  {v:"yes_40", t:"Yes, at up to $40"},
+  {v:"yes_55", t:"Yes, at up to $55"},
+  {v:"yes_70", t:"Yes, at up to $70"},
+  {v:"maybe",  t:"Maybe, depends on the final design"},
+  {v:"no",     t:"Probably not"}
+];
+
+// storage (best effort)
+function sget(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+function sset(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+function newId(){
+  try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch(e){}
+  var s = ""; for (var i = 0; i < 32; i++) s += Math.floor(Math.random()*16).toString(16);
+  return s.slice(0,8)+"-"+s.slice(8,12)+"-"+s.slice(12,16)+"-"+s.slice(16,20)+"-"+s.slice(20);
+}
+var voter = sget("waiac_merch_voter");
+if (!voter || !/^[a-z0-9-]{8,64}$/.test(voter)) { voter = newId().toLowerCase(); sset("waiac_merch_voter", voter); }
+var params = new URLSearchParams(location.search);
+if (params.get("test")) voter = ("test-" + voter).slice(0,64);
+
+// sending with a small retry queue
+var queue = [];
+var statusEl = document.getElementById("status");
+function flush(){
+  if (!queue.length) return;
+  var batch = queue.splice(0, queue.length);
+  fetch(SB, {method:"POST", headers:HEAD, body:JSON.stringify(batch), keepalive:true})
+    .then(function(r){ if (!r.ok) throw new Error(r.status); statusEl.textContent = ""; })
+    .catch(function(){ queue = batch.concat(queue); statusEl.textContent = "Saving didn't go through yet. It'll retry on your next tap."; });
+}
+function send(q, pick, other, pos){
+  queue.push({voter:voter, q:q, pick:String(pick).slice(0,300), other: other == null ? null : String(other).slice(0,40), pos: pos == null ? null : pos});
+  flush();
+}
+
+// state
+function shuffle(a){ a = a.slice(); for (var i = a.length-1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+var seq = [], idx = 0, ans = {}, extrasAdded = false, busy = false;
+function buildSeq(){
+  seq = shuffle(CORE).map(function(q){ return {q:q, flip: Math.random() < .5}; });
+  idx = 0; ans = {}; extrasAdded = false;
+}
+function totalSteps(){ return CORE.length + (extrasAdded ? EXTRA.length : 0) + 1; }
+var epochEl = document.getElementById("epoch");
+function setEpoch(n){
+  if (n == null){ epochEl.innerHTML = ""; return; }
+  var tot = totalSteps();
+  epochEl.innerHTML = "EPOCH " + n + " / " + tot + ' <span class="bar"><i style="width:' + Math.round(100*n/tot) + '%"></i></span>';
+}
+var view = document.getElementById("view");
+var backBtn = document.getElementById("back");
+backBtn.addEventListener("click", function(){
+  if (busy) return;
+  if (stage === "wtp") { idx = seq.length - 1; renderQ(); return; }
+  if (stage === "note") { renderWtp(); return; }
+  if (idx > 0) { idx--; renderQ(); }
+});
+
+var stage = "intro";
+function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+
+function renderIntro(){
+  stage = "intro"; setEpoch(null); backBtn.hidden = true;
+  view.innerHTML = "";
+  var h = el("h1", null, "Pick our merch<span class=dot>.</span>");
+  var p = el("p", "lead", "Four designs are in the running for the WAIAC fall drop. Help us pick the one people will actually wear.");
+  var peek = el("div", "peek");
+  [["models","qz","navy"],["network","qz","cream"],["pretrained","crew","navy"],["retro","crew","cream"]].forEach(function(x){
+    var i = new Image(); i.src = imgs({d:x[0],g:x[1],c:x[2]})[0]; i.alt = DESIGNS[x[0]].name; peek.appendChild(i);
+  });
+  var how = el("ul", "how",
+    "<li><b>1</b><span>You'll see two sweaters at a time. Tap the one you'd rather wear.</span></li>" +
+    "<li><b>2</b><span>Each pair differs in just one thing: design, cut or color. That tells us what you actually like.</span></li>" +
+    "<li><b>3</b><span>About 12 taps, under a minute. Anonymous.</span></li>");
+  var go = el("button", "cta", "Start");
+  go.addEventListener("click", function(){ buildSeq(); renderQ(); });
+  view.append(h, p, peek, how, go, el("p", "fine", "Pre-orders open after the vote."));
+}
+
+function optionButton(q, o, pos){
+  var b = el("button", "opt");
+  b.type = "button";
+  var im = imgs(o);
+  var f = new Image(); f.src = im[0]; f.alt = describe(o) + ", front"; f.decoding = "async";
+  var k = new Image(); k.src = im[1]; k.alt = describe(o) + ", back"; k.decoding = "async";
+  var cap = el("div", "cap");
+  var s = el("strong"); s.textContent = capMain(q.t, o);
+  var d = el("span"); d.textContent = q.t === "design" ? describe(o) : (q.t === "outline" ? describe(o) : (q.t === "color" ? GARMENT[o.g] : COLOR[o.c]));
+  cap.append(s, d);
+  b.append(f, k, cap);
+  b.setAttribute("aria-label", capMain(q.t, o) + ", " + describe(o));
+  return b;
+}
+
+function renderQ(){
+  stage = "q"; busy = false;
+  var item = seq[idx], q = item.q;
+  setEpoch(idx + 1);
+  backBtn.hidden = idx === 0;
+  view.innerHTML = "";
+  var wrap = el("div", "q");
+  wrap.append(el("div", "qtitle", TYPES[q.t].title), el("p", "hint", TYPES[q.t].hint));
+  var first = item.flip ? q.b : q.a, second = item.flip ? q.a : q.b;
+  var b1 = optionButton(q, first, 0), b2 = optionButton(q, second, 1);
+  var chosen = ans[q.id];
+  if (chosen != null){ if (pickValue(q.t, first) === chosen) b1.classList.add("picked"); if (pickValue(q.t, second) === chosen) b2.classList.add("picked"); }
+  function choose(btn, other, o, oo, pos){
+    if (busy) return; busy = true;
+    btn.classList.add("picked"); other.classList.add("faded");
+    var v = pickValue(q.t, o);
+    ans[q.id] = v;
+    send(q.id, v, pickValue(q.t, oo), pos);
+    setTimeout(next, 280);
+  }
+  b1.addEventListener("click", function(){ choose(b1, b2, first, second, 0); });
+  b2.addEventListener("click", function(){ choose(b2, b1, second, first, 1); });
+  var skip = el("button", "skip", "No preference");
+  skip.type = "button";
+  skip.addEventListener("click", function(){ if (busy) return; busy = true; ans[q.id] = "none"; send(q.id, "none", null, null); next(); });
+  wrap.append(b1, el("div", "or mono", "OR"), b2, skip);
+  view.append(wrap);
+  window.scrollTo(0, 0);
+  // warm the next pair's images
+  var nx = seq[idx+1]; if (nx){ imgs(nx.q.a).concat(imgs(nx.q.b)).forEach(function(s){ var i = new Image(); i.src = s; }); }
+}
+
+function next(){
+  if (idx === CORE.length - 1 && !extrasAdded){
+    var likesRetro = ["d2","d3","d4"].some(function(k){ return ans[k] === "retro"; });
+    if (likesRetro){ extrasAdded = true; shuffle(EXTRA).forEach(function(q){ seq.push({q:q, flip: Math.random() < .5}); }); }
+  }
+  if (idx < seq.length - 1){ idx++; renderQ(); }
+  else renderWtp();
+}
+
+function renderWtp(){
+  stage = "wtp"; busy = false;
+  setEpoch(totalSteps()); backBtn.hidden = false;
+  view.innerHTML = "";
+  var w = el("div", "q");
+  w.append(el("div", "qtitle", "Last one. Would you order your favorite?"), el("p", "hint", "Rough price range is fine. This tells us how many to make."));
+  var box = el("div", "choices");
+  WTP.forEach(function(c){
+    var b = el("button", "choice"); b.type = "button"; b.textContent = c.t;
+    if (ans.wtp === c.v) b.classList.add("picked");
+    b.addEventListener("click", function(){
+      if (busy) return; busy = true;
+      b.classList.add("picked"); ans.wtp = c.v; send("wtp", c.v, null, null);
+      setTimeout(renderNote, 250);
+    });
+    box.append(b);
+  });
+  w.append(box); view.append(w); window.scrollTo(0, 0);
+}
+
+function renderNote(){
+  stage = "note"; busy = false;
+  setEpoch(totalSteps()); backBtn.hidden = false;
+  view.innerHTML = "";
+  var w = el("div", "q");
+  w.append(el("div", "qtitle", "Anything we missed?"), el("p", "hint", "Optional. A hoodie, a color, a slogan, a size note."));
+  var ta = el("textarea"); ta.maxLength = 300; ta.placeholder = "e.g. would buy the retro one as a hoodie";
+  ta.setAttribute("aria-label", "Anything we missed");
+  var row = el("div", "row");
+  var skip = el("button", "ghost", "Skip"); skip.type = "button";
+  var go = el("button", "cta", "Done"); go.type = "button";
+  skip.addEventListener("click", finish);
+  go.addEventListener("click", function(){ var v = ta.value.trim(); if (v) send("note", v, null, null); finish(); });
+  row.append(skip, go);
+  w.append(ta, row); view.append(w); window.scrollTo(0, 0);
+}
+
+function favorite(){
+  var wins = {models:0, network:0, pretrained:0, retro:0};
+  ["d1","d2","d3","d4","d5","d6"].forEach(function(k){ if (wins[ans[k]] != null) wins[ans[k]]++; });
+  var best = Object.keys(wins).sort(function(a,b){ return wins[b] - wins[a]; });
+  var top = best.filter(function(k){ return wins[k] === wins[best[0]]; });
+  var d = top[0];
+  if (top.length === 2){
+    var pair = CORE.filter(function(q){ return q.t === "design" && [q.a.d,q.b.d].indexOf(top[0]) > -1 && [q.a.d,q.b.d].indexOf(top[1]) > -1; })[0];
+    if (pair && top.indexOf(ans[pair.id]) > -1) d = ans[pair.id];
+  }
+  var qz = (ans.g1 === "qz") + (ans.g2 === "qz"), crew = (ans.g1 === "crew") + (ans.g2 === "crew");
+  var g = d === "pretrained" ? "crew" : (crew > qz ? "crew" : "qz");
+  var navy = (ans.c1 === "navy") + (ans.c2 === "navy"), cream = (ans.c1 === "cream") + (ans.c2 === "cream");
+  var c = cream > navy ? "cream" : "navy";
+  var o = (ans.o1 === "one" && ans.o2 !== "outline") || (ans.o2 === "one" && ans.o1 !== "outline") ? "one" : "outline";
+  return {d:d, g:g, c:c, o:o};
+}
+
+function finish(){
+  stage = "done"; flush(); sset("waiac_merch_done", "1");
+  setEpoch(null); backBtn.hidden = true;
+  view.innerHTML = "";
+  var f = favorite();
+  var h = el("h1", null, "Thanks<span class=dot>.</span> Your pick:");
+  var card = el("div", "result");
+  var row = el("div", "imgs");
+  imgs(f).forEach(function(s, i){ var im = new Image(); im.src = s; im.alt = describe(f) + (i ? ", back" : ", front"); row.append(im); });
+  var p = el("p");
+  var strong = el("strong"); strong.textContent = DESIGNS[f.d].label;
+  p.append(strong, document.createTextNode(" on a " + describe(f).toLowerCase() + (f.d === "retro" && f.o === "one" ? ", one color." : ".")));
+  card.append(row, p);
+  var n = el("p", "done-note", "That's built from your taps, not just one vote. Pre-orders open once the vote closes; watch the WAIAC WhatsApp.");
+  var again = el("button", "skip", "Change my answers"); again.type = "button";
+  again.addEventListener("click", function(){ buildSeq(); renderQ(); });
+  view.append(h, card, n, again);
+  window.scrollTo(0, 0);
+}
+
+// ---------- results view (?results) ----------
+function loadAll(){
+  var out = [], page = 1000;
+  function get(offset){
+    return fetch(SB + "?select=voter,q,pick,other,pos,created_at&order=id.asc&limit=" + page + "&offset=" + offset, {headers:{"apikey":KEY,"Authorization":"Bearer "+KEY}})
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(rows){ out = out.concat(rows); return rows.length === page ? get(offset + page) : out; });
+  }
+  return get(0);
+}
+function pct(a, b){ return b ? Math.round(100*a/b) : 0; }
+function barRow(label, n, d, sub){
+  var r = el("div", "rrow");
+  var l = el("div"); l.textContent = label;
+  var b = el("div", "rbar"); var i = el("i"); i.style.width = pct(n, d) + "%"; b.append(i);
+  var v = el("div", "rnum"); v.textContent = pct(n, d) + "% (" + n + (sub ? "/" + d : "") + ")";
+  r.append(l, b, v); return r;
+}
+function renderResults(){
+  stage = "results"; setEpoch(null); backBtn.hidden = true;
+  view.innerHTML = "";
+  view.append(el("h1", null, "Vote so far<span class=dot>.</span>"));
+  var info = el("p", "small", "Loading…"); view.append(info);
+  loadAll().then(function(rows){
+    var showTest = params.get("test");
+    rows = rows.filter(function(r){ return showTest ? true : r.voter.indexOf("test-") !== 0; });
+    var latest = {};
+    rows.forEach(function(r){ latest[r.voter + "|" + r.q] = r; });
+    var A = {}; Object.keys(latest).forEach(function(k){ var r = latest[k]; (A[r.voter] = A[r.voter] || {})[r.q] = r; });
+    var voters = Object.keys(A);
+    var finished = voters.filter(function(v){ return A[v].wtp; }).length;
+    info.textContent = "Updated " + new Date().toLocaleString() + ". Latest answer per person counts.";
+    var k = el("div", "kpis");
+    [[voters.length,"people started"],[finished,"finished"],[rows.length,"taps"]].forEach(function(x){ var d = el("div","kpi"); var b = el("b"); b.textContent = x[0]; var s = el("span"); s.textContent = x[1]; d.append(b, s); k.append(d); });
+    view.append(k);
+
+    // designs
+    var D = ["models","network","pretrained","retro"], wins = {}, apps = {}, h2h = {};
+    D.forEach(function(a){ wins[a] = 0; apps[a] = 0; h2h[a] = {}; D.forEach(function(b){ h2h[a][b] = [0,0]; }); });
+    var dpos = [0,0];
+    voters.forEach(function(v){
+      CORE.forEach(function(q){
+        var r = A[v][q.id]; if (!r || r.pick === "none") return;
+        if (r.pos === 0 || r.pos === 1) dpos[r.pos]++;
+        if (q.t !== "design") return;
+        var x = q.a.d, y = q.b.d, w = r.pick, l = w === x ? y : x;
+        wins[w]++; apps[x]++; apps[y]++;
+        h2h[w][l][0]++; h2h[w][l][1]++; h2h[l][w][1]++;
+      });
+    });
+    var s1 = el("section", "rsec"); s1.append(el("h2", null, "Design (win rate across head-to-heads)"));
+    D.slice().sort(function(a,b){ return (wins[b]/(apps[b]||1)) - (wins[a]/(apps[a]||1)); }).forEach(function(d){ s1.append(barRow(DESIGNS[d].name, wins[d], apps[d], true)); });
+    var t = el("table", "h2h"); var hr = el("tr"); hr.append(el("th", null, "Row beat column")); D.forEach(function(d){ var th = el("th"); th.textContent = d; hr.append(th); }); t.append(hr);
+    D.forEach(function(a){ var tr = el("tr"); var td0 = el("td"); td0.textContent = a; tr.append(td0); D.forEach(function(b){ var td = el("td"); td.textContent = a === b ? "–" : (h2h[a][b][1] ? pct(h2h[a][b][0], h2h[a][b][1]) + "%" : "–"); tr.append(td); }); t.append(tr); });
+    s1.append(t); view.append(s1);
+
+    function pairSection(title, ids, opts, names){
+      var s = el("section", "rsec"); s.append(el("h2", null, title));
+      var tot = {}, n = 0, both = 0, same = 0;
+      opts.forEach(function(o){ tot[o] = 0; });
+      voters.forEach(function(v){
+        var picks = ids.map(function(id){ var r = A[v][id]; return r && r.pick !== "none" ? r.pick : null; });
+        picks.forEach(function(p){ if (p && tot[p] != null){ tot[p]++; n++; } });
+        if (picks[0] && picks[1]){ both++; if (picks[0] === picks[1]) same++; }
+      });
+      opts.forEach(function(o){ s.append(barRow(names[o], tot[o], n, true)); });
+      ids.forEach(function(id){
+        var c = {}; opts.forEach(function(o){ c[o] = 0; });
+        voters.forEach(function(v){ var r = A[v][id]; if (r && c[r.pick] != null) c[r.pick]++; });
+        var q = CORE.concat(EXTRA).filter(function(x){ return x.id === id; })[0];
+        var line = el("p", "small"); line.textContent = id + " (" + DESIGNS[q.a.d].name + "): " + opts.map(function(o){ return names[o] + " " + c[o]; }).join(", ");
+        s.append(line);
+      });
+      var cons = el("p", "small"); cons.textContent = both ? "Same answer both times: " + pct(same, both) + "% of " + both + " people" : "No one has answered both yet.";
+      s.append(cons); view.append(s);
+    }
+    pairSection("Cut", ["g1","g2"], ["qz","crew"], {qz:"Quarter zip", crew:"Crewneck"});
+    pairSection("Color", ["c1","c2"], ["navy","cream"], {navy:"Navy", cream:"Cream"});
+    pairSection("Retro outline (only asked if they picked retro)", ["o1","o2"], ["outline","one"], {outline:"Red outline", one:"One color"});
+
+    var s4 = el("section", "rsec"); s4.append(el("h2", null, "Would order"));
+    var wt = {}; WTP.forEach(function(c){ wt[c.v] = 0; });
+    voters.forEach(function(v){ var r = A[v].wtp; if (r && wt[r.pick] != null) wt[r.pick]++; });
+    WTP.forEach(function(c){ s4.append(barRow(c.t.replace(", depends on the final design",""), wt[c.v], finished, true)); });
+    view.append(s4);
+
+    var s5 = el("section", "rsec"); s5.append(el("h2", null, "Notes"));
+    var notes = el("div", "notes"), any = false;
+    voters.forEach(function(v){ var r = A[v].note; if (r){ any = true; var d = el("div"); d.textContent = r.pick; notes.append(d); } });
+    if (!any) notes.append(el("p", "small", "None yet."));
+    s5.append(notes); view.append(s5);
+
+    var pb = el("p", "small"); pb.textContent = "Check on layout bias: " + pct(dpos[0], dpos[0]+dpos[1]) + "% of picks were the top card (50% means no bias). Order and top/bottom are randomized per person.";
+    view.append(pb);
+  }).catch(function(){ info.textContent = "Couldn't load results. Refresh to try again."; });
+}
+
+if (params.has("results")) renderResults();
+else if (sget("waiac_merch_done") === "1" && !params.get("test")) {
+  stage = "done-before"; view.innerHTML = "";
+  view.append(el("h1", null, "You already voted<span class=dot>.</span>"), el("p", "lead", "Thanks. You can change your answers if you want; your latest ones count."));
+  var again = el("button", "cta", "Change my answers"); again.addEventListener("click", function(){ buildSeq(); renderQ(); });
+  view.append(again);
+} else renderIntro();
+})();
+</script>
+</body>
+</html>
