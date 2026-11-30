@@ -115,16 +115,22 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .spacer{height:92px}
 .row2{display:flex;gap:10px}
 .row2 > *{flex:1}
+.prog{flex:1;height:4px;border-radius:2px;background:var(--track);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
+.prog[hidden],.brand[hidden]{display:none}
+.back{font-size:20px;line-height:1;padding:2px 6px 2px 0}
+.sub{font-size:14px;color:var(--muted);margin:0 0 12px}
+.sub b{color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
 </head>
 <body>
 <main class="wrap">
   <div class="top">
-    <span class="brand">WAIAC · Merch lab</span>
-    <span class="epoch mono" id="epoch" aria-live="polite"></span>
+    <button class="back" id="back" hidden aria-label="Back">&larr;</button>
+    <span class="brand" id="brand">WAIAC · Merch lab</span>
+    <div class="prog" id="epoch" hidden><i></i></div>
   </div>
-  <button class="back" id="back" hidden>&larr; back</button>
   <section id="view"></section>
   <div class="status" id="status" aria-live="polite"></div>
 </main>
@@ -239,11 +245,11 @@ function result(id, keyOf){
 function Q(o){ return o; }
 function frontPair(id, x, y){
   var g = (x === "PRE" || y === "PRE") ? "crew" : rnd(["qz","crew"]), c = rnd(["cream","navy"]);
-  return Q({id:id, t:"front", s:"f", a:frontItem(x,g,c), b:frontItem(y,g,c), title:"Which front would you wear?", same:[COLOR[c], CUT[g], "Same back"], diff:"Front design"});
+  return Q({id:id, t:"front", s:"f", a:frontItem(x,g,c), b:frontItem(y,g,c), title:"Which front?", same:[COLOR[c], CUT[g], "Same back"], diff:"Front design"});
 }
 function backPair(id, x, y){
   var g = rnd(["qz","crew"]), c = rnd(["cream","navy"]);
-  return Q({id:id, t:"back", s:"b", a:mk("b",x,g,c), b:mk("b",y,g,c), title:"Which back would you wear?", same:[COLOR[c], CUT[g], "Same front"], diff:"Back design"});
+  return Q({id:id, t:"back", s:"b", a:mk("b",x,g,c), b:mk("b",y,g,c), title:"Which back?", same:[COLOR[c], CUT[g], "Same front"], diff:"Back design"});
 }
 var roundNo = 0, ROUNDS = ["Retro logo details", "Front design", "Back design", "Your sweater"];
 function wrap(qs, n){ return shuffle(qs).map(function(q){ q.round = n; qById[q.id] = q; return {q:q, flip: Math.random() < .5}; }); }
@@ -255,12 +261,12 @@ function round(n){
     [["RW","RC"],["RC","RF"],["RW","RF"]].forEach(function(p, i){
       var g = rnd(["qz","crew"]), c = rnd(["cream","navy"]);
       out.push({id:"l"+(i+1), t:"version", s:"f", a:mk("f",p[0],g,c,"o"), b:mk("f",p[1],g,c,"o"),
-        title:"Which version of the retro logo?", same:[COLOR[c], CUT[g], "Red outline"], diff:"Logo version"});
+        title:"Which retro logo?", same:[COLOR[c], CUT[g], "Red outline"], diff:"Logo version"});
     });
     [["o1","qz"],["o2","crew"]].forEach(function(x){
       var k = rnd(RETRO), c = rnd(["cream","navy"]);
       out.push({id:x[0], t:"outline", s:"f", a:mk("f",k,x[1],c,"o"), b:mk("f",k,x[1],c,"1"),
-        title:"Red outline or no outline?", same:[COLOR[c], CUT[x[1]], FR[k].ver, "Logo " + SIZE[x[1]]], diff:"Red outline"});
+        title:"Red outline or none?", same:[COLOR[c], CUT[x[1]], FR[k].ver, "Logo " + SIZE[x[1]]], diff:"Red outline"});
     });
     return wrap(out, 0);
   }
@@ -329,10 +335,10 @@ function sweaterStep1(){
   var pre = sw.f1 === "PRE" || sw.f2 === "PRE";
   var gA = pre ? "crew" : rnd(["qz","crew"]), gB = gA === "qz" ? "crew" : "qz";
   var qs = [
-    {id:"s1", t:"sfront", s:"f", a:frontItem(sw.f1,gA,"navy"), b:frontItem(sw.f2,gA,"navy"), title:"Your top two fronts, on navy.", same:["Navy", CUT[gA]], diff:"Front design"},
-    {id:"s2", t:"sfront", s:"f", a:frontItem(sw.f1,gA,"cream"), b:frontItem(sw.f2,gA,"cream"), title:"Same two, now on cream.", same:["Cream", CUT[gA]], diff:"Front design"}
+    {id:"s1", t:"sfront", s:"f", a:frontItem(sw.f1,gA,"navy"), b:frontItem(sw.f2,gA,"navy"), title:"Your top two fronts. Which one?", same:["Navy", CUT[gA]], diff:"Front design"},
+    {id:"s2", t:"sfront", s:"f", a:frontItem(sw.f1,gA,"cream"), b:frontItem(sw.f2,gA,"cream"), title:"Same two, on cream.", same:["Cream", CUT[gA]], diff:"Front design"}
   ];
-  if (!pre) qs.push({id:"s3", t:"sfront", s:"f", a:frontItem(sw.f1,gB,"navy"), b:frontItem(sw.f2,gB,"navy"), title:"Same two, now as a " + CUT[gB].toLowerCase() + ".", same:["Navy", CUT[gB]], diff:"Front design"});
+  if (!pre) qs.push({id:"s3", t:"sfront", s:"f", a:frontItem(sw.f1,gB,"navy"), b:frontItem(sw.f2,gB,"navy"), title:"Same two, as a " + CUT[gB].toLowerCase() + ".", same:["Navy", CUT[gB]], diff:"Front design"});
   return keepOrder(qs, 3);
 }
 function frontWinner(){
@@ -343,10 +349,10 @@ function frontWinner(){
 function sweaterStep2(){
   sw.front = frontWinner();
   var g = sw.front === "PRE" ? "crew" : rnd(["qz","crew"]);
-  var qs = [{id:"c1", t:"color", s:"f", a:frontItem(sw.front,g,"cream"), b:frontItem(sw.front,g,"navy"), title:"Your front: cream or navy?", same:[CUT[g], FAMLABEL[sw.front]], diff:"Color"}];
+  var qs = [{id:"c1", t:"color", s:"f", a:frontItem(sw.front,g,"cream"), b:frontItem(sw.front,g,"navy"), title:"Cream or navy?", same:[CUT[g], FAMLABEL[sw.front]], diff:"Color"}];
   if (sw.front !== "PRE"){
     var c = rnd(["cream","navy"]);
-    qs.push({id:"g1", t:"cut", s:"f", a:frontItem(sw.front,"qz",c), b:frontItem(sw.front,"crew",c), title:"Your front: quarter zip or crewneck?", same:[COLOR[c], FAMLABEL[sw.front]], diff:"Cut (and where the logo sits)"});
+    qs.push({id:"g1", t:"cut", s:"f", a:frontItem(sw.front,"qz",c), b:frontItem(sw.front,"crew",c), title:"Quarter zip or crewneck?", same:[COLOR[c], FAMLABEL[sw.front]], diff:"Cut (and where the logo sits)"});
   }
   return keepOrder(qs, 3);
 }
@@ -356,7 +362,7 @@ function sweaterStep3(){
   var bo = backOrder(); sw.b1 = bo[0]; sw.b2 = bo[1];
   var g = myCut(), c = myColor(), f = frontItem(sw.front, g, c);
   var same = [FAMLABEL[sw.front] + " front", COLOR[c], CUT[g]];
-  var qs = [{id:"k1", t:"combo", s:"fb", a:{f:f, b:mk("b",sw.b1,g,c)}, b:{f:f, b:mk("b",sw.b2,g,c)}, title:"Which back goes with your front?", same:same, diff:"Back design"}];
+  var qs = [{id:"k1", t:"combo", s:"fb", a:{f:f, b:mk("b",sw.b1,g,c)}, b:{f:f, b:mk("b",sw.b2,g,c)}, title:"Which back with your front?", same:same, diff:"Back design"}];
   if (sw.b1 !== "BLANK" && sw.b2 !== "BLANK") qs.push({id:"k2", t:"combo", s:"fb", a:{f:f, b:mk("b","PICK",g,c)}, b:{f:f, b:mk("b","BLANK",g,c)}, title:"Back print or a plain back?", same:same, diff:"Back"});
   return keepOrder(qs, 3);
 }
@@ -412,10 +418,12 @@ function send(q, pick, other, pos){
 // ---------- screens ----------
 var seq = [], idx = 0, busy = false, stage = "intro";
 var epochEl = document.getElementById("epoch");
+var brandEl = document.getElementById("brand");
 function setEpoch(n){
-  if (n == null){ epochEl.innerHTML = ""; return; }
+  if (n == null){ epochEl.hidden = true; brandEl.hidden = false; return; }
   var tot = TOTAL_Q + 1;
-  epochEl.innerHTML = "EPOCH " + Math.min(n, tot) + " / " + tot + ' <span class="bar"><i style="width:' + Math.round(100*Math.min(n, tot)/tot) + '%"></i></span>';
+  epochEl.hidden = false; brandEl.hidden = true;
+  epochEl.firstChild.style.width = Math.round(100*Math.min(n, tot)/tot) + "%";
 }
 var view = document.getElementById("view");
 var backBtn = document.getElementById("back");
@@ -458,6 +466,19 @@ function heldRow(q){
   return held;
 }
 
+function subline(q){
+  var it = q.t === "combo" ? q.a.f : q.a;
+  var cc = COLOR[it.c].toLowerCase() + " " + CUT[it.g].toLowerCase();
+  if (q.t === "version") return "<b>Only the text with the logo changes.</b> Both " + cc + ".";
+  if (q.t === "outline") return "<b>Only the outline changes.</b> " + (it.g === "qz" ? "Small" : "Big") + " logo, " + cc + ".";
+  if (q.t === "front") return "<b>Only the front changes.</b> Both " + cc + ".";
+  if (q.t === "back") return "<b>Only the back changes.</b> Both " + cc + ".";
+  if (q.t === "sfront") return "Both " + cc + ".";
+  if (q.t === "color") return "<b>Your front.</b> Only the color changes.";
+  if (q.t === "cut") return "<b>Your front, " + COLOR[it.c].toLowerCase() + ".</b> The logo moves with the cut.";
+  if (q.t === "combo") return "<b>Your front, " + cc + ".</b> Only the back changes.";
+  return "";
+}
 function renderQ(){
   stage = "q"; busy = false;
   var it = seq[idx], q = it.q;
@@ -465,7 +486,7 @@ function renderQ(){
   setEpoch(idx + 1); backBtn.hidden = idx === 0;
   view.innerHTML = "";
   var w = el("div", "q");
-  w.append(el("div", "tag mono", "ROUND " + (q.round + 1) + " OF 4 · " + ROUNDS[q.round].toUpperCase()), el("div", "qtitle", q.title), heldRow(q));
+  w.append(el("div", "qtitle", q.title), el("p", "sub", subline(q)));
   var first = it.flip ? q.b : q.a, second = it.flip ? q.a : q.b;
   var aspect = boxAspect();
   var crop;
