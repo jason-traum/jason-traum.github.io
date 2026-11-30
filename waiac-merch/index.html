@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>WAIAC Merch Vote</title>
-<meta name="description" content="About 2 minutes. Pick the sweater you'd actually wear.">
+<meta name="description" content="About 2 to 3 minutes. Pick the sweater you'd actually wear.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WAIAC merch: this or that">
-<meta property="og:description" content="About 2 minutes. Pick the sweater you'd actually wear.">
+<meta property="og:description" content="About 2 to 3 minutes. Pick the sweater you'd actually wear.">
 <meta property="og:image" content="https://jason-traum.github.io/waiac-merch/og.jpg">
 <meta property="og:url" content="https://jason-traum.github.io/waiac-merch/">
 <meta name="twitter:card" content="summary_large_image">
@@ -107,6 +107,14 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .notes div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
 .small{font-size:12px;color:var(--muted)}
 .combo{font-size:16px;font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.segg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px}
+.segg button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer}
+.segg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.spacer{height:92px}
+.row2{display:flex;gap:10px}
+.row2 > *{flex:1}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -150,7 +158,7 @@ var BK = {
   HITL:    {label:"“Human in the loop”",     nums:"12"},
   BIGBACK: {label:"Big club badge",                 nums:"15/16"}
 };
-var FAM = ["RETRO","BADGE","BRAIN","BOT","PRE","BIG"];      // front designs compared in round 2
+var FAM = ["RETRO","BADGE","BRAIN","BOT","PRE","BIG"];
 var FAMLABEL = {RETRO:"Retro Wharton logo", BADGE:"Small club badge", BRAIN:"Brain W logo", BOT:"Badge + “Not a bot”", PRE:"Badge + “pre-trained at Wharton.”", BIG:"Big club badge"};
 var BKK = Object.keys(BK), RETRO = ["RW","RC","RF"];
 var CUT = {qz:"Quarter zip", crew:"Crewneck"};
@@ -160,11 +168,14 @@ function fam(k){ return FR[k] && FR[k].retro ? "RETRO" : k; }
 
 function fname(it){ return (it.s === "f" ? "f-" : "b-") + it.k + "-" + it.g + "-" + it.c + (it.s === "f" && FR[it.k].retro && it.o === "1" ? "-1" : ""); }
 function code(it){ return it.s.toUpperCase() + ":" + it.k + "-" + it.g + "-" + it.c + (it.s === "f" && FR[it.k].retro ? "-" + (it.o || "o") : ""); }
-function parse(s){ var a = String(s).split(":"); if (a.length < 2) return null; var p = a[1].split("-"); return {s:a[0].toLowerCase(), k:p[0], g:p[1], c:p[2], o:p[3]}; }
+function codePair(f, b){ return code(f) + "|" + code(b); }
+function parse(s){ var a = String(s).split("|")[0].split(":"); if (a.length < 2) return null; var p = a[1].split("-"); return {s:a[0].toLowerCase(), k:p[0], g:p[1], c:p[2], o:p[3]}; }
+function parseBack(s){ var p = String(s).split("|"); return p.length > 1 ? parse(p[1]) : null; }
 function mk(s, k, g, c, o){ return {s:s, k:k, g:(s === "f" && FR[k].crewOnly) ? "crew" : g, c:c, o:(s === "f" && FR[k].retro) ? (o || "o") : undefined}; }
 function label(it){ return it.s === "f" ? FR[it.k].label : BK[it.k].label; }
 
-// cropping: zoom each pair onto its artwork, same window for both options
+// ---------- pictures ----------
+// Zoomed: one window that fits the artwork of both options. Full: the whole width of the shirt.
 function cropFor(names, aspect, minW, include, padIn){
   var u = null;
   names.forEach(function(n){ var b = META[n]; if (!b) return; u = u ? [Math.min(u[0],b[0]),Math.min(u[1],b[1]),Math.max(u[2],b[2]),Math.max(u[3],b[3])] : b.slice(); });
@@ -174,12 +185,14 @@ function cropFor(names, aspect, minW, include, padIn){
   var w = Math.max(u[2]-u[0], minW), h = u[3]-u[1];
   var needH = w*IW/aspect/IH;
   if (needH >= h) h = needH; else w = h*IH*aspect/IW;
+  var Y0 = 0.08;   // keep the mockup's own small top-left label out of every picture
   if (w > 1){ w = 1; h = IW/aspect/IH; }
-  if (h > 1){ h = 1; w = IH*aspect/IW; }
+  if (h > 1 - Y0){ h = 1 - Y0; w = h*IH*aspect/IW; }
   var cx = (u[0]+u[2])/2, cy = (u[1]+u[3])/2;
-  var x0 = Math.min(Math.max(cx - w/2, 0), 1 - w), y0 = Math.min(Math.max(cy - h/2, 0), 1 - h);
+  var x0 = Math.min(Math.max(cx - w/2, 0), 1 - w), y0 = Math.min(Math.max(cy - h/2, Y0), 1 - h);
   return [x0, y0, x0 + w, y0 + h];
 }
+var FULL = [0, 0.08, 1, 1], FULLASP = IW/(IH*0.92);
 function cropEl(name, crop, aspect, side, alt){
   var d = document.createElement("div"); d.className = "crop"; d.style.aspectRatio = String(aspect);
   var im = new Image(); im.src = "img/" + name + ".jpg"; im.alt = alt || ""; im.decoding = "async";
@@ -197,41 +210,44 @@ function boxAspect(){
 
 function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
 function shuffle(a){ a = a.slice(); for (var i = a.length-1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function balancedPairs(keys, n){
-  var pool = [];
-  for (var i = 0; i < keys.length; i++) for (var j = i+1; j < keys.length; j++) pool.push([keys[i], keys[j]]);
-  pool = shuffle(pool); var seen = {}; keys.forEach(function(k){ seen[k] = 0; }); var out = [];
-  for (var m = 0; m < n && pool.length; m++){
-    pool.sort(function(x, y){ return (seen[x[0]] + seen[x[1]]) - (seen[y[0]] + seen[y[1]]); });
-    var p = pool.shift(); seen[p[0]]++; seen[p[1]]++; out.push(p);
-  }
-  return out;
-}
 
-// ---------- the four rounds. Every question changes one thing and says what stays the same. ----------
-var ROUNDS = ["Retro logo details", "Front design", "Back design", "Color and cut"];
-var ans = {};
+// ---------- answers so far ----------
+var ans = {}, qById = {};
 function pickOf(id){ var v = ans[id]; return v && v !== "none" ? parse(v) : null; }
 function favRetro(){
   var w = {RW:0, RC:0, RF:0};
   ["l1","l2","l3"].forEach(function(id){ var p = pickOf(id); if (p && w[p.k] != null) w[p.k]++; });
   var mx = Math.max(w.RW, w.RC, w.RF);
-  return rnd(RETRO.filter(function(k){ return w[k] === mx; }));
+  var tied = RETRO.filter(function(k){ return w[k] === mx; });
+  return tied.length === 1 ? tied[0] : rnd(tied);
 }
 function outlineFor(g){ var p = pickOf(g === "qz" ? "o1" : "o2"); return p ? p.o : "o"; }
-function rankFrom(ids, keyOf, keys){
-  var s = {}; keys.forEach(function(k){ s[k] = {w:0, l:0, r:Math.random()}; });
-  ids.forEach(function(id){
-    var v = ans[id], q = qById[id]; if (!v || v === "none" || !q) return;
-    var p = parse(v), a = keyOf(q.a), b = keyOf(q.b), win = keyOf(p), lose = win === a ? b : a;
-    if (s[win]) s[win].w++; if (s[lose]) s[lose].l++;
-  });
-  return keys.slice().sort(function(x, y){ return (s[y].w - s[y].l) - (s[x].w - s[x].l) || s[y].w - s[x].w || s[y].r - s[x].r; });
-}
-function guessFronts(){ return rankFrom(["f1","f2","f3","f4","f5","f6"], function(it){ return fam(it.k); }, FAM); }
-function guessBacks(){ return rankFrom(["b1","b2","b3","b4","b5","b6"], function(it){ return it.k; }, BKK); }
-function frontItem(f, g, c){ return f === "RETRO" ? (function(v){ return mk("f", v, g, c, outlineFor(mk("f", v, g, c).g)); })(retroPick) : mk("f", f, g, c); }
 var retroPick = "RC";
+function frontItem(f, g, c){ if (f !== "RETRO") return mk("f", f, g, c); var it = mk("f", retroPick, g, c); it.o = outlineFor(it.g); return it; }
+function keyF(it){ return fam(it.k); }
+function keyB(it){ return it.k; }
+function result(id, keyOf){
+  var q = qById[id], v = ans[id]; if (!q || !v) return null;
+  var a = keyOf(q.s === "b" ? q.a : q.a), b = keyOf(q.b);
+  if (q.t === "combo"){ a = q.a.b.k; b = q.b.b.k; }
+  if (v === "none"){ if (!q.coin) q.coin = Math.random() < .5 ? a : b; return {w:q.coin, l: q.coin === a ? b : a}; }
+  var w = q.t === "combo" ? parseBack(v).k : keyOf(parse(v));
+  return {w:w, l: w === a ? b : a};
+}
+
+// ---------- questions ----------
+function Q(o){ return o; }
+function frontPair(id, x, y){
+  var g = (x === "PRE" || y === "PRE") ? "crew" : rnd(["qz","crew"]), c = rnd(["cream","navy"]);
+  return Q({id:id, t:"front", s:"f", a:frontItem(x,g,c), b:frontItem(y,g,c), title:"Which front would you wear?", same:[COLOR[c], CUT[g], "Same back"], diff:"Front design"});
+}
+function backPair(id, x, y){
+  var g = rnd(["qz","crew"]), c = rnd(["cream","navy"]);
+  return Q({id:id, t:"back", s:"b", a:mk("b",x,g,c), b:mk("b",y,g,c), title:"Which back would you wear?", same:[COLOR[c], CUT[g], "Same front"], diff:"Back design"});
+}
+var roundNo = 0, ROUNDS = ["Retro logo details", "Front design", "Back design", "Your sweater"];
+function wrap(qs, n){ return shuffle(qs).map(function(q){ q.round = n; qById[q.id] = q; return {q:q, flip: Math.random() < .5}; }); }
+function keepOrder(qs, n){ return qs.map(function(q){ q.round = n; qById[q.id] = q; return {q:q, flip: Math.random() < .5}; }); }
 
 function round(n){
   var out = [];
@@ -246,55 +262,125 @@ function round(n){
       out.push({id:x[0], t:"outline", s:"f", a:mk("f",k,x[1],c,"o"), b:mk("f",k,x[1],c,"1"),
         title:"Red outline or no outline?", same:[COLOR[c], CUT[x[1]], FR[k].ver, "Logo " + SIZE[x[1]]], diff:"Red outline"});
     });
+    return wrap(out, 0);
   }
   if (n === 1){
+    // front tournament, first matches: every design plays once
     retroPick = favRetro();
-    balancedPairs(FAM, 6).forEach(function(p, i){
-      var g = (p[0] === "PRE" || p[1] === "PRE") ? "crew" : rnd(["qz","crew"]), c = rnd(["cream","navy"]);
-      out.push({id:"f"+(i+1), t:"front", s:"f", a:frontItem(p[0],g,c), b:frontItem(p[1],g,c),
-        title:"Which front would you wear?", same:[COLOR[c], CUT[g], "Same back"], diff:"Front design"});
-    });
+    var o = shuffle(FAM);
+    return wrap([frontPair("f1",o[0],o[1]), frontPair("f2",o[2],o[3]), frontPair("f3",o[4],o[5])], 1);
   }
   if (n === 2){
-    balancedPairs(BKK, 6).forEach(function(p, i){
-      var g = rnd(["qz","crew"]), c = rnd(["cream","navy"]);
-      out.push({id:"b"+(i+1), t:"back", s:"b", a:mk("b",p[0],g,c), b:mk("b",p[1],g,c),
-        title:"Which back would you wear?", same:[COLOR[c], CUT[g], "Same front"], diff:"Back design"});
-    });
+    var p = shuffle(BKK);
+    return wrap([backPair("b1",p[0],p[1]), backPair("b2",p[2],p[3]), backPair("b3",p[4],p[5]), backPair("b4",p[6],p[7])], 2);
   }
-  if (n === 3){
-    var gf = guessFronts(), gb = guessBacks();
-    var f1 = gf[0], b1 = gb[0] === "BLANK" ? gb[1] : gb[0];
-    var fg = rnd(["qz","crew"]);
-    var fa = frontItem(f1, fg, "cream"), fb = frontItem(f1, fg, "navy");
-    out.push({id:"c1", t:"color", s:"f", a:fa, b:fb, title:"Cream or navy?", same:[CUT[fa.g], FAMLABEL[f1] + " front"], diff:"Color"});
-    var bg = rnd(["qz","crew"]);
-    out.push({id:"c2", t:"color", s:"b", a:mk("b",b1,bg,"cream"), b:mk("b",b1,bg,"navy"), title:"Cream or navy?", same:[CUT[bg], BK[b1].label + " on the back"], diff:"Color"});
-    var cutF = gf.filter(function(k){ return k !== "PRE"; });
-    [cutF[0], cutF[1]].forEach(function(f, i){
-      var c = rnd(["cream","navy"]);
-      out.push({id:"g"+(i+1), t:"cut", s:"f", a:frontItem(f,"qz",c), b:frontItem(f,"crew",c), title:"Quarter zip or crewneck?", same:[COLOR[c], FAMLABEL[f] + " front"], diff:"Cut"});
-    });
-  }
-  var flipped = shuffle(out).map(function(q){ q.round = n; qById[q.id] = q; return {q:q, flip: Math.random() < .5}; });
-  return flipped;
+  if (n === 3) return sweaterStep1();
+  return [];
 }
-var qById = {};
+
+// later questions are built from the answers so far
+function extend(){
+  if (roundNo === 1 && !qById.f4){
+    var W = ["f1","f2","f3"].map(function(id){ var r = result(id, keyF); return r && r.w; }).filter(Boolean);
+    var qs = [], ids = ["f4","f5","f6"], n = 0;
+    for (var i = 0; i < W.length; i++) for (var j = i+1; j < W.length; j++) qs.push(frontPair(ids[n++], W[i], W[j]));
+    return wrap(qs, 1);
+  }
+  if (roundNo === 2 && !qById.b5){
+    var W2 = ["b1","b2","b3","b4"].map(function(id){ var r = result(id, keyB); return r && r.w; });
+    return wrap([backPair("b5", W2[0], W2[1]), backPair("b6", W2[2], W2[3])], 2);
+  }
+  if (roundNo === 2 && !qById.b7){
+    var s1 = result("b5", keyB), s2 = result("b6", keyB);
+    if (s1 && s2) return wrap([backPair("b7", s1.w, s2.w)], 2);
+  }
+  if (roundNo === 3 && !qById.c1) return sweaterStep2();
+  if (roundNo === 3 && !qById.k1) return sweaterStep3();
+  return [];
+}
+
+// ---------- tournament standings ----------
+function frontOrder(){
+  var W = [], L = [], beatBy = {};
+  ["f1","f2","f3"].forEach(function(id){ var r = result(id, keyF); if (r){ W.push(r.w); L.push(r.l); beatBy[r.l] = r.w; } });
+  var pts = {}; W.forEach(function(k){ pts[k] = 0; });
+  ["f4","f5","f6"].forEach(function(id){ var r = result(id, keyF); if (r && pts[r.w] != null) pts[r.w]++; });
+  var top = W.slice().sort(function(a,b){ return pts[b] - pts[a]; });
+  // a three-way tie: their head-to-head can't separate them, keep the first-match order
+  var rest = L.slice().sort(function(a,b){ return top.indexOf(beatBy[a]) - top.indexOf(beatBy[b]); });
+  var out = top.concat(rest); FAM.forEach(function(k){ if (out.indexOf(k) < 0) out.push(k); });
+  return out;
+}
+function backOrder(){
+  var out = [];
+  function add(k){ if (k && out.indexOf(k) < 0) out.push(k); }
+  var fin = result("b7", keyB), s1 = result("b5", keyB), s2 = result("b6", keyB);
+  if (fin){ add(fin.w); add(fin.l); [s1, s2].forEach(function(s){ if (s && s.w === fin.w) add(s.l); }); }
+  [s1, s2].forEach(function(s){ if (s){ add(s.w); add(s.l); } });
+  ["b1","b2","b3","b4"].forEach(function(id){ var r = result(id, keyB); if (r) add(r.w); });
+  ["b1","b2","b3","b4"].forEach(function(id){ var r = result(id, keyB); if (r) add(r.l); });
+  BKK.forEach(add); return out;
+}
+
+// ---------- round 4: your sweater, built from your own top picks, whole shirt shown ----------
+var sw = {};
+function sweaterStep1(){
+  var fo = frontOrder(); sw.f1 = fo[0]; sw.f2 = fo[1];
+  var pre = sw.f1 === "PRE" || sw.f2 === "PRE";
+  var gA = pre ? "crew" : rnd(["qz","crew"]), gB = gA === "qz" ? "crew" : "qz";
+  var qs = [
+    {id:"s1", t:"sfront", s:"f", a:frontItem(sw.f1,gA,"navy"), b:frontItem(sw.f2,gA,"navy"), title:"Your top two fronts, on navy.", same:["Navy", CUT[gA]], diff:"Front design"},
+    {id:"s2", t:"sfront", s:"f", a:frontItem(sw.f1,gA,"cream"), b:frontItem(sw.f2,gA,"cream"), title:"Same two, now on cream.", same:["Cream", CUT[gA]], diff:"Front design"}
+  ];
+  if (!pre) qs.push({id:"s3", t:"sfront", s:"f", a:frontItem(sw.f1,gB,"navy"), b:frontItem(sw.f2,gB,"navy"), title:"Same two, now as a " + CUT[gB].toLowerCase() + ".", same:["Navy", CUT[gB]], diff:"Front design"});
+  return keepOrder(qs, 3);
+}
+function frontWinner(){
+  var v = {}; v[sw.f1] = 0; v[sw.f2] = 0;
+  ["s1","s2","s3"].forEach(function(id){ var r = result(id, keyF); if (r && v[r.w] != null) v[r.w]++; });
+  return v[sw.f2] > v[sw.f1] ? sw.f2 : sw.f1;
+}
+function sweaterStep2(){
+  sw.front = frontWinner();
+  var g = sw.front === "PRE" ? "crew" : rnd(["qz","crew"]);
+  var qs = [{id:"c1", t:"color", s:"f", a:frontItem(sw.front,g,"cream"), b:frontItem(sw.front,g,"navy"), title:"Your front: cream or navy?", same:[CUT[g], FAMLABEL[sw.front]], diff:"Color"}];
+  if (sw.front !== "PRE"){
+    var c = rnd(["cream","navy"]);
+    qs.push({id:"g1", t:"cut", s:"f", a:frontItem(sw.front,"qz",c), b:frontItem(sw.front,"crew",c), title:"Your front: quarter zip or crewneck?", same:[COLOR[c], FAMLABEL[sw.front]], diff:"Cut (and where the logo sits)"});
+  }
+  return keepOrder(qs, 3);
+}
+function myColor(){ var p = pickOf("c1"); return p ? p.c : "navy"; }
+function myCut(){ if (sw.front === "PRE") return "crew"; var p = pickOf("g1"); return p ? p.g : "crew"; }
+function sweaterStep3(){
+  var bo = backOrder(); sw.b1 = bo[0]; sw.b2 = bo[1];
+  var g = myCut(), c = myColor(), f = frontItem(sw.front, g, c);
+  var same = [FAMLABEL[sw.front] + " front", COLOR[c], CUT[g]];
+  var qs = [{id:"k1", t:"combo", s:"fb", a:{f:f, b:mk("b",sw.b1,g,c)}, b:{f:f, b:mk("b",sw.b2,g,c)}, title:"Which back goes with your front?", same:same, diff:"Back design"}];
+  if (sw.b1 !== "BLANK" && sw.b2 !== "BLANK") qs.push({id:"k2", t:"combo", s:"fb", a:{f:f, b:mk("b","PICK",g,c)}, b:{f:f, b:mk("b","BLANK",g,c)}, title:"Back print or a plain back?", same:same, diff:"Back"});
+  return keepOrder(qs, 3);
+}
+function backWinner(){
+  var r1 = result("k1", keyB), b = r1 ? r1.w : sw.b1;
+  var r2 = result("k2", keyB);
+  if (r2 && r2.w === "BLANK") return "BLANK";
+  return b;
+}
+// k2 compares whatever won k1 against a plain back; fill it in when shown
+function resolveCombo(q){
+  if (q.id === "k2"){ var r1 = result("k1", keyB), w = r1 ? r1.w : sw.b1; q.a.b = mk("b", w, q.a.b.g, q.a.b.c); }
+}
+
+var TOTAL_Q = 5 + 6 + 7 + 7;
 function caption(q, it){
   if (q.t === "version") return FR[it.k].ver;
   if (q.t === "outline") return it.o === "1" ? "No outline" : "Red outline";
-  if (q.t === "front") return label(it);
-  if (q.t === "back") return label(it);
+  if (q.t === "front" || q.t === "sfront" || q.t === "back") return label(it);
   if (q.t === "color") return COLOR[it.c];
-  return CUT[it.g];
+  if (q.t === "cut") return CUT[it.g];
+  if (q.t === "combo") return "Back: " + BK[it.b.k].label;
+  return "";
 }
-var WTP = [
-  {v:"yes_40", t:"Yes, at up to $40"},
-  {v:"yes_55", t:"Yes, at up to $55"},
-  {v:"yes_70", t:"Yes, at up to $70"},
-  {v:"maybe",  t:"Maybe, depends on the final design"},
-  {v:"no",     t:"Probably not"}
-];
 
 // storage (best effort)
 function sget(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
@@ -323,14 +409,13 @@ function send(q, pick, other, pos){
   flush();
 }
 
-// state
-var seq = [], idx = 0, roundNo = 0, busy = false, stage = "intro";
-var TOTAL_Q = 21;
+// ---------- screens ----------
+var seq = [], idx = 0, busy = false, stage = "intro";
 var epochEl = document.getElementById("epoch");
 function setEpoch(n){
   if (n == null){ epochEl.innerHTML = ""; return; }
-  var tot = TOTAL_Q + 2;
-  epochEl.innerHTML = "EPOCH " + n + " / " + tot + ' <span class="bar"><i style="width:' + Math.round(100*n/tot) + '%"></i></span>';
+  var tot = TOTAL_Q + 1;
+  epochEl.innerHTML = "EPOCH " + Math.min(n, tot) + " / " + tot + ' <span class="bar"><i style="width:' + Math.round(100*Math.min(n, tot)/tot) + '%"></i></span>';
 }
 var view = document.getElementById("view");
 var backBtn = document.getElementById("back");
@@ -339,12 +424,11 @@ backBtn.addEventListener("click", function(){
   if (stage === "guess") { idx = seq.length - 1; renderQ(); return; }
   if (stage === "rankf") { renderGuess(); return; }
   if (stage === "rankb") { renderRank("f"); return; }
-  if (stage === "wtp") { renderGuess(); return; }
-  if (stage === "note") { renderWtp(); return; }
+  if (stage === "note") { renderGuess(); return; }
   if (idx > 0) { idx--; renderQ(); }
 });
 function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
-function start(){ ans = {}; qById = {}; roundNo = 0; seq = round(0); idx = 0; renderQ(); }
+function start(){ ans = {}; qById = {}; sw = {}; roundNo = 0; seq = round(0); idx = 0; renderQ(); }
 
 function renderIntro(){
   stage = "intro"; setEpoch(null); backBtn.hidden = true;
@@ -361,101 +445,128 @@ function renderIntro(){
     el("ul", "how",
       "<li><b>1</b><span>Two options at a time. Tap the one you'd rather wear.</span></li>" +
       "<li><b>2</b><span>Everything else stays the same; we show you the one thing that changes.</span></li>" +
-      "<li><b>3</b><span>Four short rounds: retro logo details, front, back, then color and cut. About 2 minutes, anonymous.</span></li>"),
-    go, el("p", "fine", "At the end we'll guess your favorites. Pre-orders open after the vote."));
+      "<li><b>3</b><span>Retro logo details, then a front tournament, a back tournament, and your sweater put together from your picks. About 2 to 3 minutes, anonymous.</span></li>"),
+    go, el("p", "fine", "At the end we'll show you your sweater. Pre-orders open after the vote."));
 }
 
-function renderQ(){
-  stage = "q"; busy = false;
-  var it = seq[idx], q = it.q;
-  setEpoch(idx + 1); backBtn.hidden = idx === 0;
-  view.innerHTML = "";
-  var w = el("div", "q");
-  w.append(el("div", "tag mono", "ROUND " + (q.round + 1) + " OF 4 · " + ROUNDS[q.round].toUpperCase()), el("div", "qtitle", q.title));
+function heldRow(q){
   var held = el("div", "held");
   held.append(el("span", "lbl", "Same:"));
   q.same.forEach(function(s){ var c = el("span", "chip"); c.textContent = s; held.append(c); });
   held.append(el("span", "lbl", " Changes:"));
   var d = el("span", "diff"); d.textContent = q.diff; held.append(d);
-  w.append(held);
+  return held;
+}
+
+function renderQ(){
+  stage = "q"; busy = false;
+  var it = seq[idx], q = it.q;
+  if (q.t === "combo") resolveCombo(q);
+  setEpoch(idx + 1); backBtn.hidden = idx === 0;
+  view.innerHTML = "";
+  var w = el("div", "q");
+  w.append(el("div", "tag mono", "ROUND " + (q.round + 1) + " OF 4 · " + ROUNDS[q.round].toUpperCase()), el("div", "qtitle", q.title), heldRow(q));
   var first = it.flip ? q.b : q.a, second = it.flip ? q.a : q.b;
   var aspect = boxAspect();
-  var crop = q.t === "cut" ? cropFor([fname(first), fname(second)], aspect, 0.7, [[0.5,0.14],[0.5,0.45]])
-                           : cropFor([fname(first), fname(second)], aspect, 0.46);
+  var crop;
+  if (q.t === "sfront" || q.t === "color" || q.t === "cut") crop = cropFor([fname(first), fname(second)], aspect, 1, [[0.5,0.12],[0.5,0.62]], 0);
+  else if (q.t !== "combo") crop = cropFor([fname(first), fname(second)], aspect, 0.46);
   function box(o){
     var b = el("button", "opt"); b.type = "button";
     var cap = caption(q, o);
-    b.append(cropEl(fname(o), crop, aspect, q.s, cap));
+    if (q.t === "combo"){
+      var pair = el("div", "pair");
+      [o.f, o.b].forEach(function(x){ pair.append(cropEl(fname(x), FULL, FULLASP, x.s, label(x))); });
+      b.append(pair);
+    } else b.append(cropEl(fname(o), crop, aspect, q.s, cap));
     var c = el("span", "cap"); c.textContent = cap; b.append(c);
     b.setAttribute("aria-label", cap);
     return b;
   }
   var b1 = box(first), b2 = box(second);
-  if (ans[q.id] === code(first)) b1.classList.add("picked");
-  if (ans[q.id] === code(second)) b2.classList.add("picked");
-  function choose(btn, other, o, oo, pos){
+  var cf = q.t === "combo" ? codePair(first.f, first.b) : code(first), cs = q.t === "combo" ? codePair(second.f, second.b) : code(second);
+  if (ans[q.id] === cf) b1.classList.add("picked");
+  if (ans[q.id] === cs) b2.classList.add("picked");
+  function choose(btn, other, mine, theirs, pos){
     if (busy) return; busy = true;
     btn.classList.add("picked"); other.classList.add("faded");
-    ans[q.id] = code(o); send(q.id, code(o), code(oo), pos);
+    ans[q.id] = mine; send(q.id, mine, theirs, pos);
     setTimeout(next, 280);
   }
-  b1.addEventListener("click", function(){ choose(b1, b2, first, second, 0); });
-  b2.addEventListener("click", function(){ choose(b2, b1, second, first, 1); });
+  b1.addEventListener("click", function(){ choose(b1, b2, cf, cs, 0); });
+  b2.addEventListener("click", function(){ choose(b2, b1, cs, cf, 1); });
   var skip = el("button", "skip", "No preference"); skip.type = "button";
-  skip.addEventListener("click", function(){ if (busy) return; busy = true; ans[q.id] = "none"; send(q.id, "none", null, null); next(); });
+  skip.addEventListener("click", function(){ if (busy) return; busy = true; ans[q.id] = "none"; send(q.id, "none"); next(); });
   w.append(b1, el("div", "or mono", "OR"), b2, skip);
   view.append(w); window.scrollTo(0, 0);
-  var nx = seq[idx+1]; if (nx){ [nx.q.a, nx.q.b].forEach(function(o){ var i = new Image(); i.src = "img/" + fname(o) + ".jpg"; }); }
+  var nx = seq[idx+1]; if (nx && nx.q.t !== "combo"){ [nx.q.a, nx.q.b].forEach(function(o){ var i = new Image(); i.src = "img/" + fname(o) + ".jpg"; }); }
 }
 function next(){
   if (idx < seq.length - 1){ idx++; renderQ(); return; }
-  if (roundNo < 3){
-    roundNo++;
-    // rounds 2 to 4 are built from the answers so far (your retro version, your top front and back)
-    seq = seq.slice(0, idx + 1).concat(round(roundNo));
-    idx++; renderQ(); return;
-  }
+  var more = extend();
+  if (more.length){ seq = seq.slice(0, idx + 1).concat(more); idx++; renderQ(); return; }
+  if (roundNo < 3){ roundNo++; seq = seq.slice(0, idx + 1).concat(round(roundNo)); idx++; renderQ(); return; }
   renderGuess();
 }
 
-function sweaterCards(fk, bk){
-  var st = style();
-  var f = frontItem(fk, st.g, st.c);
-  var b = bk ? mk("b", bk, f.g, st.c) : null;
-  [f, b].forEach(function(o){
-    if (!o) return;
-    var n = fname(o), card = el("div", "result");
-    card.append(cropEl(n, cropFor([n], 1.8, 0.6), 1.8, o.s, label(o)));
-    var p = el("p"); p.textContent = label(o) + " · " + COLOR[o.c] + " " + CUT[o.g].toLowerCase();
-    card.append(p); view.append(card);
-  });
-}
-function style(){
-  var t = {qz:0, crew:0, cream:0, navy:0};
-  ["g1","g2","c1","c2"].forEach(function(id){ var p = pickOf(id); if (!p) return; if (id[0] === "g") t[p.g]++; else t[p.c]++; });
-  return {g: t.crew > t.qz ? "crew" : "qz", c: t.cream > t.navy ? "cream" : "navy"};
+// whole-shirt view with color and cut switches
+function sweaterView(fk, bk, start){
+  var wrapEl = el("div", "sweater");
+  var st = {c:start.c, g:start.g};
+  var bar = el("div", "seg");
+  var colorBtns = {}, cutBtns = {};
+  function seg(map, key, store){
+    var g = el("div", "segg");
+    Object.keys(map).forEach(function(v){ var b = el("button", null); b.type = "button"; b.textContent = map[v]; b.addEventListener("click", function(){ st[key] = v; draw(); }); store[v] = b; g.append(b); });
+    return g;
+  }
+  bar.append(seg(COLOR, "c", colorBtns));
+  if (fk !== "PRE") bar.append(seg(CUT, "g", cutBtns));
+  var pics = el("div", "pics");
+  function draw(){
+    Object.keys(colorBtns).forEach(function(v){ colorBtns[v].classList.toggle("on", st.c === v); });
+    Object.keys(cutBtns).forEach(function(v){ cutBtns[v].classList.toggle("on", st.g === v); });
+    pics.innerHTML = "";
+    var f = frontItem(fk, st.g, st.c), b = bk ? mk("b", bk, f.g, st.c) : null;
+    [f, b].forEach(function(o){
+      if (!o) return;
+      var card = el("div", "result");
+      card.append(cropEl(fname(o), FULL, FULLASP, o.s, label(o)));
+      var p = el("p"); p.textContent = label(o); card.append(p); pics.append(card);
+    });
+  }
+  wrapEl.append(bar, pics); draw();
+  return wrapEl;
 }
 function topList(title, keys, labels){
   var d = el("div", "tops"); d.append(el("b", null, title));
   var ol = el("ol"); keys.slice(0,3).forEach(function(k){ var li = el("li"); li.textContent = labels(k); ol.append(li); });
   d.append(ol); return d;
 }
-function retroLabel(k){ return k === "RETRO" ? FR[retroPick].label + (outlineFor(style().g) === "1" ? ", no outline" : ", red outline") : FAMLABEL[k]; }
+function frontLabel(k){ return k === "RETRO" ? FR[retroPick].label + (outlineFor(myCut()) === "1" ? ", no outline" : ", red outline") : FAMLABEL[k]; }
+function guessLists(){
+  var fo = frontOrder(), win = sw.front || fo[0];
+  var gf = [win].concat(fo.filter(function(k){ return k !== win; }));
+  var bo = backOrder(), bw = backWinner();
+  var gb = [bw].concat(bo.filter(function(k){ return k !== bw; }));
+  return {f:gf, b:gb};
+}
 
 function renderGuess(){
   stage = "guess"; busy = false; setEpoch(TOTAL_Q + 1); backBtn.hidden = false;
   view.innerHTML = "";
-  var gf = guessFronts(), gb = guessBacks();
-  ans.guessf = gf.slice(0,3).join(">"); ans.guessb = gb.slice(0,3).join(">");
-  view.append(el("div", "tag mono", "OUR GUESS"), el("h1", null, "Here's what we think you'd wear<span class=dot>.</span>"));
-  sweaterCards(gf[0], gb[0]);
-  view.append(topList("Your top fronts (our guess)", gf, retroLabel), topList("Your top backs (our guess)", gb, function(k){ return BK[k].label; }));
-  var row = el("div", "row");
+  var g = guessLists();
+  ans.guessf = g.f.slice(0,3).join(">"); ans.guessb = g.b.slice(0,3).join(">");
+  view.append(el("div", "tag mono", "YOUR SWEATER"), el("h1", null, "Here's what you picked<span class=dot>.</span>"),
+    el("p", "small", "Built from your taps. Switch the color or cut to see the whole design both ways."));
+  view.append(sweaterView(g.f[0], g.b[0], {c: myColor(), g: myCut()}));
+  view.append(topList("Your top fronts", g.f, frontLabel), topList("Your top backs", g.b, function(k){ return BK[k].label; }));
+  var dock = el("div", "dock"), inner = el("div", "inner row2");
   var no = el("button", "ghost", "Not quite"); no.type = "button";
-  var yes = el("button", "cta", "Yes, that's it"); yes.type = "button";
-  yes.addEventListener("click", function(){ if (busy) return; busy = true; send("guessf", ans.guessf); send("guessb", ans.guessb); send("guessok", "yes"); ans.guessok = "yes"; renderWtp(); });
+  var yes = el("button", "cta", "That's it"); yes.type = "button";
+  yes.addEventListener("click", function(){ if (busy) return; busy = true; send("guessf", ans.guessf); send("guessb", ans.guessb); send("guessok", "yes"); ans.guessok = "yes"; renderNote(); });
   no.addEventListener("click", function(){ if (busy) return; send("guessf", ans.guessf); send("guessb", ans.guessb); send("guessok", "no"); ans.guessok = "no"; renderRank("f"); });
-  row.append(no, yes); view.append(row); window.scrollTo(0, 0);
+  inner.append(no, yes); dock.append(inner); view.append(el("div", "spacer"), dock); window.scrollTo(0, 0);
 }
 
 function renderRank(side){
@@ -466,18 +577,17 @@ function renderRank(side){
   var keys = side === "f" ? FAM : BKK;
   var shown = shuffle(keys);
   var w = el("div", "q");
-  w.append(el("div", "tag mono", side === "f" ? "FIX OUR GUESS · THE FRONT" : "FIX OUR GUESS · THE BACK"),
+  w.append(el("div", "tag mono", side === "f" ? "FIX IT · THE FRONT" : "FIX IT · THE BACK"),
            el("div", "qtitle", side === "f" ? "Tap your top 3 fronts, in order." : "Tap your top 3 backs, in order."),
            el("p", "small", "Favorite first. Tap again to undo. Scroll to see all " + keys.length + "."));
   var list = el("div", "ranklist"), cards = {};
-  var st = style();
   shown.forEach(function(k){
-    var o = side === "f" ? frontItem(k, k === "PRE" ? "crew" : "crew", "navy") : mk("b", k, "crew", "navy");
+    var o = side === "f" ? frontItem(k, "crew", myColor()) : mk("b", k, "crew", myColor());
     var n = fname(o);
     var b = el("button", "rk"); b.type = "button";
     var num = el("i", "num");
-    var nm = el("span", "nm"); nm.textContent = side === "f" ? retroLabel(k) : BK[k].label;
-    b.append(num, cropEl(n, cropFor([n], 2, 0.55, null, 0.07), 2, side, nm.textContent), nm);
+    var nm = el("span", "nm"); nm.textContent = side === "f" ? frontLabel(k) : BK[k].label;
+    b.append(num, cropEl(n, cropFor([n], 1.6, 1, [[0.5,0.12],[0.5,0.62]], 0), 1.6, side, nm.textContent), nm);
     b.addEventListener("click", function(){
       var at = order.indexOf(k);
       if (at > -1) order.splice(at, 1); else if (order.length < 3) order.push(k);
@@ -495,34 +605,14 @@ function renderRank(side){
   go.addEventListener("click", function(){
     if (!order.length || busy) return; busy = true;
     ans[keyAns] = order.join(">"); send(keyAns, ans[keyAns]);
-    if (side === "f") renderRank("b"); else renderWtp();
+    if (side === "f") renderRank("b"); else renderNote();
   });
   w.append(list); view.append(w, dock); paint(); window.scrollTo(0, 0);
 }
 
-function renderWtp(){
-  stage = "wtp"; busy = false;
-  setEpoch(TOTAL_Q + 2); backBtn.hidden = false;
-  view.innerHTML = "";
-  var w = el("div", "q");
-  w.append(el("div", "qtitle", "Would you order your favorite?"), el("p", "small", "Rough price range is fine. This tells us how many to make."));
-  var box = el("div", "choices");
-  WTP.forEach(function(c){
-    var b = el("button", "choice"); b.type = "button"; b.textContent = c.t;
-    if (ans.wtp === c.v) b.classList.add("picked");
-    b.addEventListener("click", function(){
-      if (busy) return; busy = true;
-      b.classList.add("picked"); ans.wtp = c.v; send("wtp", c.v);
-      setTimeout(renderNote, 250);
-    });
-    box.append(b);
-  });
-  w.append(box); view.append(w); window.scrollTo(0, 0);
-}
-
 function renderNote(){
   stage = "note"; busy = false;
-  setEpoch(TOTAL_Q + 2); backBtn.hidden = false;
+  setEpoch(TOTAL_Q + 1); backBtn.hidden = false;
   view.innerHTML = "";
   var w = el("div", "q");
   w.append(el("div", "qtitle", "Anything we missed?"), el("p", "small", "Optional. A hoodie, a color, a slogan, a size note."));
@@ -539,10 +629,10 @@ function finish(){
   stage = "done"; flush(); sset("waiac_merch_done", "1");
   setEpoch(null); backBtn.hidden = true;
   view.innerHTML = "";
-  var tf = ans.topf ? ans.topf.split(">") : (ans.guessf || "").split(">").filter(Boolean);
-  var tb = ans.topb ? ans.topb.split(">") : (ans.guessb || "").split(">").filter(Boolean);
+  var g = guessLists();
+  var tf = ans.topf ? ans.topf.split(">") : g.f, tb = ans.topb ? ans.topb.split(">") : g.b;
   view.append(el("h1", null, "Thanks<span class=dot>.</span> Your sweater:"));
-  if (tf.length) sweaterCards(tf[0], tb[0]);
+  view.append(sweaterView(tf[0], tb[0], {c: myColor(), g: myCut()}));
   view.append(el("p", "done-note", "Pre-orders open once the vote closes; watch the WAIAC WhatsApp."));
   var again = el("button", "skip", "Change my answers"); again.type = "button"; again.addEventListener("click", start);
   view.append(again); window.scrollTo(0, 0);
@@ -594,53 +684,70 @@ function renderResults(){
     rows.forEach(function(r){ latest[r.voter + "|" + r.q] = r; });
     var A = {}; Object.keys(latest).forEach(function(k){ var r = latest[k]; (A[r.voter] = A[r.voter] || {})[r.q] = r; });
     var voters = Object.keys(A);
-    var finished = voters.filter(function(v){ return A[v].guessok || A[v].wtp; }).length;
+    var finished = voters.filter(function(v){ return A[v].guessok; }).length;
     info.textContent = "Updated " + new Date().toLocaleString() + ". Latest answer per person counts. Numbers are the PDF options.";
     var kp = el("div", "kpis");
     [[voters.length,"people started"],[finished,"reached the end"],[rows.length,"taps"]].forEach(function(x){ var d = el("div","kpi"); var b = el("b"); b.textContent = x[0]; var s = el("span"); s.textContent = x[1]; d.append(b, s); kp.append(d); });
     view.append(kp);
-    function each(prefix, fn){ voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){ if (q[0] === prefix && /^[a-z]\d+$/.test(q)){ var r = A[v][q]; if (r.pick === "none" || !r.other) return; var a = parse(r.pick), b = parse(r.other); if (a && b) fn(a, b, v); } }); }); }
+    function get(v, q){ var r = A[v][q]; if (!r || r.pick === "none" || !r.other) return null; return {p:parse(r.pick), o:parse(r.other), pb:parseBack(r.pick), ob:parseBack(r.other)}; }
+    function each(re, fn){ voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){ if (re.test(q)){ var x = get(v, q); if (x && x.p && x.o) fn(x, v, q); } }); }); }
     var dpos = [0,0];
     voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){ var r = A[v][q]; if (r.other && (r.pos === 0 || r.pos === 1)) dpos[r.pos]++; }); });
     function sec(t){ var s = el("section", "rsec"); s.append(el("h2", null, t)); view.append(s); return s; }
-    function tally(prefix, field, keys, filter){ var t = {}, n = 0; keys.forEach(function(k){ t[k] = 0; }); each(prefix, function(a, b){ if (filter && !filter(a)) return; if (t[a[field]] != null){ t[a[field]]++; n++; } }); return {t:t, n:n}; }
 
-    // round 1: retro details
-    var s1 = sec("Round 1 · Retro logo version");
+    // round 1
+    var s1 = sec("Retro logo version");
     var rv = {}, ra = {}; RETRO.forEach(function(k){ rv[k] = 0; ra[k] = 0; });
-    each("l", function(a, b){ rv[a.k]++; ra[a.k]++; ra[b.k]++; });
-    RETRO.slice().sort(function(x,y){ return rv[y]/(ra[y]||1) - rv[x]/(ra[x]||1); }).forEach(function(k){ s1.append(barRow(FR[k].nums + " " + FR[k].ver, rv[k], ra[k])); });
-    var s2 = sec("Round 1 · Red outline, by logo size and color");
-    [["All", null], ["Small logo (quarter zip)", function(a){ return a.g === "qz"; }], ["Big logo (crewneck)", function(a){ return a.g === "crew"; }], ["On cream", function(a){ return a.c === "cream"; }], ["On navy", function(a){ return a.c === "navy"; }]].forEach(function(x){
-      var r = tally("o", "o", ["o","1"], x[1]); s2.append(barRow(x[0] + ": red outline", r.t.o, r.n));
+    each(/^l\d$/, function(x){ rv[x.p.k]++; ra[x.p.k]++; ra[x.o.k]++; });
+    RETRO.slice().sort(function(a,b){ return rv[b]/(ra[b]||1) - rv[a]/(ra[a]||1); }).forEach(function(k){ s1.append(barRow(FR[k].nums + " " + FR[k].ver, rv[k], ra[k])); });
+    var s2 = sec("Retro red outline, by logo size and color");
+    [["All", function(){ return true; }], ["Small logo (quarter zip)", function(p){ return p.g === "qz"; }], ["Big logo (crewneck)", function(p){ return p.g === "crew"; }], ["On cream", function(p){ return p.c === "cream"; }], ["On navy", function(p){ return p.c === "navy"; }]].forEach(function(f){
+      var y = 0, n = 0; each(/^o\d$/, function(x){ if (!f[1](x.p)) return; n++; if (x.p.o === "o") y++; }); s2.append(barRow(f[0] + ": red outline", y, n));
     });
     var both = 0, split = 0;
-    voters.forEach(function(v){ var a = A[v].o1, b = A[v].o2; if (!a || !b || a.pick === "none" || b.pick === "none") return; var pa = parse(a.pick), pb = parse(b.pick); if (!pa || !pb) return; both++; if (pa.o === "1" && pb.o === "o") split++; });
+    voters.forEach(function(v){ var a = get(v, "o1"), b = get(v, "o2"); if (!a || !b) return; both++; if (a.p.o === "1" && b.p.o === "o") split++; });
     s2.append(el("p", "small", both ? pct(split, both) + "% of " + both + " people want no outline on the small logo but the red outline on the big one." : "No one has answered both outline questions yet."));
 
-    // rounds 2 and 3
-    function strength(title, prefix, keys, keyOf, labelOf){
+    // fronts and backs
+    function strength(title, re, keys, keyOf, labelOf){
       var s = sec(title);
       var comps = [], wins = {}, apps = {}; keys.forEach(function(k){ wins[k] = 0; apps[k] = 0; });
-      each(prefix, function(a, b){ var x = keyOf(a), y = keyOf(b); if (wins[x] == null || wins[y] == null || x === y) return; comps.push([x, y]); wins[x]++; apps[x]++; apps[y]++; });
+      each(re, function(x){ var a = keyOf(x), b = keyOf({p:x.o, pb:x.ob}); if (wins[a] == null || wins[b] == null || a === b) return; comps.push([a, b]); wins[a]++; apps[a]++; apps[b]++; });
       var bt = bradleyTerry(comps, keys);
       var order = keys.slice().sort(function(a,b){ return bt[b] - bt[a]; });
       order.forEach(function(k){ var p = Math.round(100*bt[k]/(bt[k]+1)); s.append(barRow(labelOf(k), p, 100, p + "% · " + wins[k] + "/" + apps[k])); });
       s.append(el("p", "small", "Chance to beat an average option, from " + comps.length + " head-to-heads (wins / times shown)."));
       return order;
     }
-    var topF = strength("Round 2 · Front design", "f", FAM, function(a){ return fam(a.k); }, function(k){ return k === "RETRO" ? "01-06 Retro logo (each person's version)" : FR[k].nums + " " + FAMLABEL[k]; });
-    var topB = strength("Round 3 · Back design", "b", BKK, function(a){ return a.k; }, function(k){ return BK[k].nums + " " + BK[k].label; });
+    var topF = strength("Front design", /^[fs]\d$/, FAM, function(x){ return fam(x.p.k); }, function(k){ return k === "RETRO" ? "01-06 Retro logo (each person's version)" : FR[k].nums + " " + FAMLABEL[k]; });
+    var topB = strength("Back design", /^[bk]\d$/, BKK, function(x){ return x.pb ? x.pb.k : x.p.k; }, function(k){ return BK[k].nums + " " + BK[k].label; });
 
-    // round 4
-    var s4 = sec("Round 4 · Color and cut");
-    var c = tally("c", "c", ["navy","cream"]); s4.append(barRow("Navy", c.t.navy, c.n)); s4.append(barRow("Cream", c.t.cream, c.n));
-    var cf = tally("c", "c", ["navy","cream"], function(a){ return a.s === "f"; }), cb = tally("c", "c", ["navy","cream"], function(a){ return a.s === "b"; });
-    s4.append(el("p", "small", "Navy on their favorite front: " + pct(cf.t.navy, cf.n) + "% of " + cf.n + "; on their favorite back: " + pct(cb.t.navy, cb.n) + "% of " + cb.n + "."));
-    var g = tally("g", "g", ["qz","crew"]); s4.append(barRow("Quarter zip", g.t.qz, g.n)); s4.append(barRow("Crewneck", g.t.crew, g.n));
+    // does it depend?
+    var s3 = sec("Does the favorite change?");
+    var cN = 0, cF = 0, gN = 0, gF = 0, kN = 0, kF = 0, pN = 0, pP = 0, byFam = {};
+    voters.forEach(function(v){
+      var a = get(v, "s1"), b = get(v, "s2"), c = get(v, "s3");
+      if (a && b){ cN++; if (fam(a.p.k) !== fam(b.p.k)) cF++; }
+      if (a && c){ gN++; if (fam(a.p.k) !== fam(c.p.k)) gF++; }
+      var k1 = get(v, "k1"), b7 = get(v, "b7");
+      if (k1 && b7){ kN++; if (k1.pb.k !== b7.p.k) kF++; }
+      var k2 = get(v, "k2");
+      if (k2){ pN++; var plain = k2.pb.k === "BLANK"; if (plain) pP++; var f = fam(k2.p.k); byFam[f] = byFam[f] || [0,0]; byFam[f][1]++; if (plain) byFam[f][0]++; }
+    });
+    s3.append(barRow("Top front flips navy vs cream", cF, cN));
+    s3.append(barRow("Top front flips quarter zip vs crewneck", gF, gN));
+    s3.append(barRow("Back pick changes once it's on their front", kF, kN));
+    s3.append(barRow("Prefer a plain back with their front", pP, pN));
+    Object.keys(byFam).forEach(function(f){ s3.append(barRow("  plain back, " + FAMLABEL[f] + " fronts", byFam[f][0], byFam[f][1])); });
 
-    // guesses
-    var s5 = sec("Our guess vs. what people said");
+    var s4 = sec("Color and cut on their own front");
+    var cc = {navy:0, cream:0}, cn = 0, gg = {qz:0, crew:0}, gn = 0, ccF = {};
+    voters.forEach(function(v){ var c = get(v, "c1"); if (c){ cc[c.p.c]++; cn++; var f = fam(c.p.k); ccF[f] = ccF[f] || [0,0]; ccF[f][1]++; if (c.p.c === "navy") ccF[f][0]++; } var g = get(v, "g1"); if (g){ gg[g.p.g]++; gn++; } });
+    s4.append(barRow("Navy", cc.navy, cn)); s4.append(barRow("Cream", cc.cream, cn));
+    Object.keys(ccF).forEach(function(f){ s4.append(barRow("  navy, " + FAMLABEL[f] + " fronts", ccF[f][0], ccF[f][1])); });
+    s4.append(barRow("Quarter zip", gg.qz, gn)); s4.append(barRow("Crewneck", gg.crew, gn));
+
+    var s5 = sec("Their sweater (confirmed or fixed)");
     var ok = 0, asked = 0, firstF = {}, firstB = {};
     voters.forEach(function(v){
       var r = A[v].guessok; if (!r) return; asked++; if (r.pick === "yes") ok++;
@@ -648,18 +755,11 @@ function renderResults(){
       if (f){ var k = f.split(">")[0]; firstF[k] = (firstF[k] || 0) + 1; }
       if (b){ var k2 = b.split(">")[0]; firstB[k2] = (firstB[k2] || 0) + 1; }
     });
-    s5.append(el("p", "small", asked ? pct(ok, asked) + "% of " + asked + " people said our guess was right." : "No one has reached the end yet."));
-    s5.append(el("h3", null, "#1 front (confirmed or corrected)"));
-    FAM.slice().sort(function(a,b){ return (firstF[b]||0) - (firstF[a]||0); }).forEach(function(k){ s5.append(barRow(k === "RETRO" ? "Retro logo" : FAMLABEL[k], firstF[k] || 0, asked)); });
-    s5.append(el("h3", null, "#1 back (confirmed or corrected)"));
+    s5.append(el("p", "small", asked ? pct(ok, asked) + "% of " + asked + " people said the sweater we built was right." : "No one has reached the end yet."));
+    s5.append(el("h3", null, "Their #1 front"));
+    FAM.slice().sort(function(a,b){ return (firstF[b]||0) - (firstF[a]||0); }).forEach(function(k){ s5.append(barRow(FAMLABEL[k], firstF[k] || 0, asked)); });
+    s5.append(el("h3", null, "Their #1 back"));
     BKK.slice().sort(function(a,b){ return (firstB[b]||0) - (firstB[a]||0); }).forEach(function(k){ s5.append(barRow(BK[k].label, firstB[k] || 0, asked)); });
-    var combo = el("p", "combo"); combo.textContent = "Leading combo: " + (topF[0] === "RETRO" ? "Retro logo" : FAMLABEL[topF[0]]) + " front, " + BK[topB[0]].label + " back, " + (c.t.navy >= c.t.cream ? "navy" : "cream") + ", " + (topF[0] === "PRE" ? "crewneck (only cut it works on)" : (g.t.qz >= g.t.crew ? "quarter zip" : "crewneck")) + ".";
-    view.append(combo);
-
-    var s6 = sec("Would order");
-    var wt = {}, nw = 0; WTP.forEach(function(x){ wt[x.v] = 0; });
-    voters.forEach(function(v){ var r = A[v].wtp; if (r && wt[r.pick] != null){ wt[r.pick]++; nw++; } });
-    WTP.forEach(function(x){ s6.append(barRow(x.t.replace(", depends on the final design",""), wt[x.v], nw)); });
 
     var s7 = sec("Notes");
     var notes = el("div", "notes"), any = false;
