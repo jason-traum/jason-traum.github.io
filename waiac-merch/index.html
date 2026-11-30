@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>WAIAC Merch Vote</title>
-<meta name="description" content="About a minute. Pick the sweater you'd actually wear.">
+<meta name="description" content="About 90 seconds. Pick the sweater you'd actually wear.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WAIAC merch: this or that">
-<meta property="og:description" content="About a minute. Pick the sweater you'd actually wear.">
+<meta property="og:description" content="About 90 seconds. Pick the sweater you'd actually wear.">
 <meta property="og:image" content="https://jason-traum.github.io/waiac-merch/og.jpg">
 <meta property="og:url" content="https://jason-traum.github.io/waiac-merch/">
 <meta name="twitter:card" content="summary_large_image">
@@ -46,44 +46,56 @@ h1 .dot{color:var(--accent)}
 .how li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
 .how b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;display:grid;place-items:center}
 .cta{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:600;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.cta:disabled{opacity:.4;cursor:default}
 .cta:active{transform:translateY(1px)}
 .fine{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
 .peek{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 22px}
 .peek img{width:100%;aspect-ratio:440/400;object-fit:cover;object-position:top;border-radius:10px;display:block}
 .q{margin-top:10px}
-.qtitle{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:6px 0 2px}
+.tag{font-size:10px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-top:4px}
+.qtitle{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:4px 0 2px}
 .hint{font-size:13px;color:var(--muted);margin:0 0 12px}
 .hint .mono{color:var(--accent);font-weight:700}
 .opt{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;padding:7px 7px 9px;border-radius:16px;background:var(--card);border:2px solid var(--line);cursor:pointer;text-align:left;box-shadow:var(--shadow);transition:border-color .15s, opacity .2s, transform .15s;position:relative}
 .opt img{width:100%;aspect-ratio:440/400;object-fit:cover;object-position:top;border-radius:10px;display:block;background:#e0e1e6}
 .opt .cap{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 4px 0}
 .opt .cap strong{font-size:15px;font-weight:600}
-.opt .cap span{font-size:12px;color:var(--muted);white-space:nowrap}
-@media (hover:hover){.opt:hover{border-color:var(--muted)}.choice:hover{border-color:var(--muted)}}
-.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt .cap span{font-size:12px;color:var(--muted);text-align:right}
+@media (hover:hover){ .opt:hover,.choice:hover,.rk:hover{border-color:var(--muted)} }
+.opt:focus-visible,.rk:focus-visible,.choice:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .opt.picked{border-color:var(--pick);transform:scale(1.01)}
-.opt.picked::after{content:"✓";position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+.opt.picked::after{content:"\2713";position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
 .opt.faded{opacity:.35}
 .or{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--muted);margin:6px 0}
 .skip{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .choices{display:grid;gap:10px;margin-top:8px}
 .choice{width:100%;text-align:left;padding:15px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:500;cursor:pointer;box-shadow:var(--shadow)}
 .choice.picked{border-color:var(--pick);background:var(--ink);color:var(--bg)}
+.rankgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 86px}
+.rk{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px 5px 7px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;text-align:left;box-shadow:var(--shadow)}
+.rk img{width:100%;aspect-ratio:440/400;object-fit:cover;object-position:top;border-radius:8px;display:block}
+.rk span{grid-column:1/-1;font-size:12.5px;font-weight:600;line-height:1.25;padding:2px 3px 0}
+.rk .num{position:absolute;top:-8px;left:-6px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px;display:none;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.rk.on{border-color:var(--pick)}
+.rk.on .num{display:grid}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(0,0,0,0))}
+.dock .inner{max-width:488px;margin:0 auto;display:flex;gap:10px}
+.dock .cta{flex:1}
 textarea{width:100%;min-height:96px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;font:inherit;font-size:16px;resize:vertical}
 textarea:focus{outline:none;border-color:var(--ink)}
 .row{display:flex;gap:10px;margin-top:12px}
 .row .cta{flex:1}
 .ghost{flex:1;border:2px solid var(--line);background:transparent;border-radius:14px;padding:14px;font-size:16px;font-weight:600;cursor:pointer;color:var(--ink)}
-.result{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);margin:14px 0}
+.result{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);margin:10px 0}
 .result .imgs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .result img{width:100%;aspect-ratio:440/400;object-fit:cover;object-position:top;border-radius:12px;display:block}
-.result p{margin:10px 4px 4px;font-size:15px}
+.result p{margin:8px 4px 2px;font-size:15px}
+.result p b{color:var(--accent);margin-right:6px}
 .done-note{font-size:15px;color:var(--muted)}
 .status{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;min-height:16px}
-/* results view */
 .rsec{margin:22px 0}
 .rsec h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:700}
-.rrow{display:grid;grid-template-columns:132px 1fr 64px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.rrow{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .rbar{height:10px;border-radius:5px;background:var(--track);overflow:hidden}
 .rbar i{display:block;height:100%;background:var(--accent)}
 .rnum{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
@@ -91,9 +103,6 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
 .kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
 .kpi span{font-size:12px;color:var(--muted)}
-table.h2h{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-table.h2h th,table.h2h td{padding:6px;border-bottom:1px solid var(--line);text-align:center}
-table.h2h th:first-child,table.h2h td:first-child{text-align:left}
 .notes{display:grid;gap:8px}
 .notes div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
 .small{font-size:12px;color:var(--muted)}
@@ -118,51 +127,90 @@ var SB = "https://gbvovnaxcgcvtevzskyv.supabase.co/rest/v1/waiac_merch_votes";
 var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdidm92bmF4Y2djdnRldnpza3l2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2MTcxNTUsImV4cCI6MjEwNjE5MzE1NX0.FStvgIKNXTh-_2FoD7xWrNcV793M7xluO5CX0M_nR98";
 var HEAD = {"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"};
 
-var DESIGNS = {
-  models:     {name:"I know a lot of models.", label:"“I know a lot of models.”"},
-  network:    {name:"just here to network.",  label:"“just here to network.”"},
-  pretrained: {name:"pre-trained at Wharton.", label:"“pre-trained at Wharton.”"},
-  retro:      {name:"Retro Wharton + club",   label:"Retro Wharton + club"}
+// Every design in the Nov 18 mockup PDF. num = the PDF option number by cut (* = same design moved to the other cut for this poll).
+var C = {
+  RW:    {label:"Retro Wharton logo",              short:"Retro logo",        num:{qz:"01",crew:"02"}, retro:true, show:"crew"},
+  RC:    {label:"Retro logo + club name",          short:"Retro + club",      num:{qz:"03",crew:"04"}, retro:true, show:"crew"},
+  RF:    {label:"Full retro logo",                 short:"Full retro",        num:{qz:"05",crew:"06"}, retro:true, show:"crew"},
+  NET:   {label:"“just here to network.”",  short:"just here to network.", num:{qz:"07",crew:"07*"}, show:"qz"},
+  MOD:   {label:"“I know a lot of models.”", short:"I know a lot of models.", num:{qz:"08",crew:"08*"}, show:"qz"},
+  TRAIN: {label:"“still training.”",       short:"still training.",   num:{crew:"09",qz:"09*"}, show:"crew"},
+  PRE:   {label:"“pre-trained at Wharton.”", short:"pre-trained at Wharton.", num:{crew:"10"}, crewOnly:true, show:"crew"},
+  BOT:   {label:"“Not a bot” / “human verified.”", short:"Not a bot", num:{crew:"11",qz:"11*"}, show:"crew"},
+  HITL:  {label:"“Human in the loop”",      short:"Human in the loop", num:{crew:"12",qz:"12*"}, show:"crew"},
+  BADGE: {label:"Round club badge",                short:"Round badge",       num:{qz:"13",crew:"14"}, show:"crew"},
+  BIG:   {label:"Badge front, big badge back",     short:"Big back badge",    num:{crew:"15",qz:"16"}, show:"crew"}
 };
-var GARMENT = {qz:"quarter zip", crew:"crewneck"};
+var KEYS = Object.keys(C);
+var RETRO = ["RW","RC","RF"];
+var CUT = {qz:"quarter zip", crew:"crewneck"};
 var COLOR = {cream:"Cream", navy:"Navy"};
 
 function imgs(o){
-  var fk = o.d === "retro" ? (o.o === "one" ? "retro1" : "retro") : o.d;
-  var front = "img/" + fk + "-" + o.g + "-" + o.c + "-front.jpg";
-  var back = o.d === "retro" ? "img/blank-" + o.g + "-" + o.c + "-back.jpg" : "img/" + o.d + "-" + o.g + "-" + o.c + "-back.jpg";
-  return [front, back];
+  var base = "img/" + o.k + "-" + o.g + "-" + o.c + "-";
+  return [base + (C[o.k].retro && o.o === "1" ? "f1" : "f") + ".jpg", base + "b.jpg"];
 }
-function describe(o){ return COLOR[o.c] + " " + GARMENT[o.g]; }
+function code(o){ return o.k + "-" + o.g + "-" + o.c + (C[o.k].retro ? "-" + (o.o || "o") : ""); }
+function parse(s){ var p = String(s).split("-"); return {k:p[0], g:p[1], c:p[2], o:p[3]}; }
+function describe(o){ return COLOR[o.c] + " " + CUT[o.g]; }
 
-var CORE = [
-  {id:"d1",t:"design", a:{d:"models",g:"qz",c:"navy"},       b:{d:"network",g:"qz",c:"navy"}},
-  {id:"d2",t:"design", a:{d:"models",g:"qz",c:"cream"},      b:{d:"retro",g:"qz",c:"cream"}},
-  {id:"d3",t:"design", a:{d:"network",g:"qz",c:"navy"},      b:{d:"retro",g:"qz",c:"navy"}},
-  {id:"d4",t:"design", a:{d:"pretrained",g:"crew",c:"cream"},b:{d:"retro",g:"crew",c:"cream"}},
-  {id:"d5",t:"design", a:{d:"pretrained",g:"crew",c:"navy"}, b:{d:"models",g:"crew",c:"navy"}},
-  {id:"d6",t:"design", a:{d:"pretrained",g:"crew",c:"cream"},b:{d:"network",g:"crew",c:"cream"}},
-  {id:"g1",t:"garment",a:{d:"models",g:"qz",c:"navy"},       b:{d:"models",g:"crew",c:"navy"}},
-  {id:"g2",t:"garment",a:{d:"retro",g:"qz",c:"cream"},       b:{d:"retro",g:"crew",c:"cream"}},
-  {id:"c1",t:"color",  a:{d:"network",g:"qz",c:"cream"},     b:{d:"network",g:"qz",c:"navy"}},
-  {id:"c2",t:"color",  a:{d:"pretrained",g:"crew",c:"cream"},b:{d:"pretrained",g:"crew",c:"navy"}}
-];
-var EXTRA = [
-  {id:"o1",t:"outline",a:{d:"retro",g:"crew",c:"navy",o:"outline"},b:{d:"retro",g:"crew",c:"navy",o:"one"}},
-  {id:"o2",t:"outline",a:{d:"retro",g:"qz",c:"cream",o:"outline"}, b:{d:"retro",g:"qz",c:"cream",o:"one"}}
-];
+function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ a = a.slice(); for (var i = a.length-1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function cutFor(k){ return C[k].crewOnly ? "crew" : rnd(["qz","crew"]); }
+function item(k, g, c, o){ return {k:k, g:g, c:c, o: C[k].retro ? (o || "o") : undefined}; }
+
+// One session: about 19 pairs, each pair differs in exactly one thing.
+function plan(){
+  var qs = [];
+  // retro round: every lockup against every other, plus the outline twice
+  [["RW","RC"],["RC","RF"],["RW","RF"]].forEach(function(p, i){
+    var g = rnd(["qz","crew"]), c = rnd(["cream","navy"]);
+    qs.push({id:"l"+(i+1), t:"lockup", a:item(p[0],g,c,"o"), b:item(p[1],g,c,"o")});
+  });
+  shuffle(RETRO).slice(0,2).forEach(function(k, i){
+    var g = rnd(["qz","crew"]), c = rnd(["cream","navy"]);
+    qs.push({id:"o"+(i+1), t:"outline", a:item(k,g,c,"o"), b:item(k,g,c,"1")});
+  });
+  // design pairs: balanced draw from every concept pair except retro vs retro (covered above)
+  var pool = [];
+  for (var i = 0; i < KEYS.length; i++) for (var j = i+1; j < KEYS.length; j++){
+    if (C[KEYS[i]].retro && C[KEYS[j]].retro) continue;
+    pool.push([KEYS[i], KEYS[j]]);
+  }
+  pool = shuffle(pool);
+  var seen = {}; KEYS.forEach(function(k){ seen[k] = 0; });
+  for (var n = 0; n < 10; n++){
+    pool.sort(function(x, y){ return (seen[x[0]] + seen[x[1]]) - (seen[y[0]] + seen[y[1]]); });
+    var p = pool.shift(); seen[p[0]]++; seen[p[1]]++;
+    var g = (C[p[0]].crewOnly || C[p[1]].crewOnly) ? "crew" : rnd(["qz","crew"]);
+    var c = rnd(["cream","navy"]);
+    qs.push({id:"d"+(n+1), t:"design", a:item(p[0],g,c,"o"), b:item(p[1],g,c,"o")});
+  }
+  // cut, twice on different designs
+  shuffle(KEYS.filter(function(k){ return !C[k].crewOnly; })).slice(0,2).forEach(function(k, i){
+    var c = rnd(["cream","navy"]);
+    qs.push({id:"g"+(i+1), t:"garment", a:item(k,"qz",c,"o"), b:item(k,"crew",c,"o")});
+  });
+  // color, twice on different designs
+  shuffle(KEYS).slice(0,2).forEach(function(k, i){
+    var g = cutFor(k);
+    qs.push({id:"c"+(i+1), t:"color", a:item(k,g,"cream","o"), b:item(k,g,"navy","o")});
+  });
+  return shuffle(qs).map(function(q){ return {q:q, flip: Math.random() < .5}; });
+}
+
 var TYPES = {
-  design:  {title:"Which would you wear?",       hint:"Same sweater, same color. Only the <span class=mono>design</span> changes."},
-  garment: {title:"Quarter zip or crewneck?",    hint:"Same design. Only the <span class=mono>cut</span> changes."},
-  color:   {title:"Cream or navy?",              hint:"Same sweater. Only the <span class=mono>color</span> changes."},
-  outline: {title:"Outline or no outline?",      hint:"Same logo. Only the <span class=mono>red outline</span> changes."}
+  design:  {title:"Which would you wear?",            hint:"Same cut, same color. Only the <span class=mono>design</span> changes."},
+  lockup:  {title:"Which version of the retro logo?", hint:"Same retro logo. Only the <span class=mono>text with it</span> changes.", tag:"RETRO ROUND"},
+  outline: {title:"Outline or no outline?",           hint:"Same logo. Only the <span class=mono>red outline</span> changes.", tag:"RETRO ROUND"},
+  garment: {title:"Quarter zip or crewneck?",         hint:"Same design. Only the <span class=mono>cut</span> changes."},
+  color:   {title:"Cream or navy?",                   hint:"Same sweater. Only the <span class=mono>color</span> changes."}
 };
-function pickValue(t, o){ return t === "design" ? o.d : t === "garment" ? o.g : t === "color" ? o.c : o.o; }
-function capMain(t, o){
-  if (t === "design") return DESIGNS[o.d].label;
-  if (t === "garment") return o.g === "qz" ? "Quarter zip" : "Crewneck";
-  if (t === "color") return COLOR[o.c];
-  return o.o === "outline" ? "Red outline" : "One color";
+function caption(t, o){
+  if (t === "design" || t === "lockup") return [C[o.k].label, describe(o)];
+  if (t === "outline") return [o.o === "1" ? "One color" : "Red outline", C[o.k].short + ", " + CUT[o.g]];
+  if (t === "garment") return [o.g === "qz" ? "Quarter zip" : "Crewneck", C[o.k].short + ", " + o.c];
+  return [COLOR[o.c], C[o.k].short + ", " + CUT[o.g]];
 }
 var WTP = [
   {v:"yes_40", t:"Yes, at up to $40"},
@@ -176,16 +224,16 @@ var WTP = [
 function sget(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
 function sset(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
 function newId(){
-  try { if (crypto && crypto.randomUUID) return crypto.randomUUID(); } catch(e){}
+  try { if (window.crypto && crypto.randomUUID) return crypto.randomUUID(); } catch(e){}
   var s = ""; for (var i = 0; i < 32; i++) s += Math.floor(Math.random()*16).toString(16);
   return s.slice(0,8)+"-"+s.slice(8,12)+"-"+s.slice(12,16)+"-"+s.slice(16,20)+"-"+s.slice(20);
 }
+var params = new URLSearchParams(location.search);
 var voter = sget("waiac_merch_voter");
 if (!voter || !/^[a-z0-9-]{8,64}$/.test(voter)) { voter = newId().toLowerCase(); sset("waiac_merch_voter", voter); }
-var params = new URLSearchParams(location.search);
 if (params.get("test")) voter = ("test-" + voter).slice(0,64);
 
-// sending with a small retry queue
+// sending, with a small retry queue
 var queue = [];
 var statusEl = document.getElementById("status");
 function flush(){
@@ -201,13 +249,8 @@ function send(q, pick, other, pos){
 }
 
 // state
-function shuffle(a){ a = a.slice(); for (var i = a.length-1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-var seq = [], idx = 0, ans = {}, extrasAdded = false, busy = false;
-function buildSeq(){
-  seq = shuffle(CORE).map(function(q){ return {q:q, flip: Math.random() < .5}; });
-  idx = 0; ans = {}; extrasAdded = false;
-}
-function totalSteps(){ return CORE.length + (extrasAdded ? EXTRA.length : 0) + 1; }
+var seq = [], idx = 0, ans = {}, busy = false, stage = "intro";
+function totalSteps(){ return seq.length + 2; }
 var epochEl = document.getElementById("epoch");
 function setEpoch(n){
   if (n == null){ epochEl.innerHTML = ""; return; }
@@ -218,86 +261,114 @@ var view = document.getElementById("view");
 var backBtn = document.getElementById("back");
 backBtn.addEventListener("click", function(){
   if (busy) return;
-  if (stage === "wtp") { idx = seq.length - 1; renderQ(); return; }
+  if (stage === "rank") { idx = seq.length - 1; renderQ(); return; }
+  if (stage === "wtp") { renderRank(); return; }
   if (stage === "note") { renderWtp(); return; }
   if (idx > 0) { idx--; renderQ(); }
 });
-
-var stage = "intro";
 function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function start(){ seq = plan(); idx = 0; ans = {}; renderQ(); }
 
 function renderIntro(){
   stage = "intro"; setEpoch(null); backBtn.hidden = true;
   view.innerHTML = "";
-  var h = el("h1", null, "Pick our merch<span class=dot>.</span>");
-  var p = el("p", "lead", "Four designs are in the running for the WAIAC fall drop. Help us pick the one people will actually wear.");
   var peek = el("div", "peek");
-  [["models","qz","navy"],["network","qz","cream"],["pretrained","crew","navy"],["retro","crew","cream"]].forEach(function(x){
-    var i = new Image(); i.src = imgs({d:x[0],g:x[1],c:x[2]})[0]; i.alt = DESIGNS[x[0]].name; peek.appendChild(i);
+  [item("MOD","qz","navy"), item("RC","crew","cream","o"), item("PRE","crew","navy"), item("BIG","crew","cream")].forEach(function(o){
+    var i = new Image(); i.src = imgs(o)[0]; i.alt = C[o.k].label; peek.appendChild(i);
   });
-  var how = el("ul", "how",
-    "<li><b>1</b><span>You'll see two sweaters at a time. Tap the one you'd rather wear.</span></li>" +
-    "<li><b>2</b><span>Each pair differs in just one thing: design, cut or color. That tells us what you actually like.</span></li>" +
-    "<li><b>3</b><span>About 12 taps, under a minute. Anonymous.</span></li>");
-  var go = el("button", "cta", "Start");
-  go.addEventListener("click", function(){ buildSeq(); renderQ(); });
-  view.append(h, p, peek, how, go, el("p", "fine", "Pre-orders open after the vote."));
+  var go = el("button", "cta", "Start"); go.type = "button";
+  go.addEventListener("click", start);
+  view.append(
+    el("h1", null, "Pick our merch<span class=dot>.</span>"),
+    el("p", "lead", "Eleven designs, two colors, quarter zip or crewneck. Help us find the one people will actually wear."),
+    peek,
+    el("ul", "how",
+      "<li><b>1</b><span>You'll see two sweaters at a time. Tap the one you'd rather wear.</span></li>" +
+      "<li><b>2</b><span>Each pair differs in just one thing: the design, the cut, the color or a logo detail.</span></li>" +
+      "<li><b>3</b><span>About 20 taps, then your top 3. Around 90 seconds, anonymous, and every tap saves.</span></li>"),
+    go,
+    el("p", "fine", "Pre-orders open after the vote."));
 }
 
-function optionButton(q, o, pos){
-  var b = el("button", "opt");
-  b.type = "button";
-  var im = imgs(o);
+function optionButton(q, o){
+  var b = el("button", "opt"); b.type = "button";
+  var im = imgs(o), cap = caption(q.t, o);
   var f = new Image(); f.src = im[0]; f.alt = describe(o) + ", front"; f.decoding = "async";
   var k = new Image(); k.src = im[1]; k.alt = describe(o) + ", back"; k.decoding = "async";
-  var cap = el("div", "cap");
-  var s = el("strong"); s.textContent = capMain(q.t, o);
-  var d = el("span"); d.textContent = q.t === "design" ? describe(o) : (q.t === "outline" ? describe(o) : (q.t === "color" ? GARMENT[o.g] : COLOR[o.c]));
-  cap.append(s, d);
-  b.append(f, k, cap);
-  b.setAttribute("aria-label", capMain(q.t, o) + ", " + describe(o));
+  var c = el("div", "cap"); var s = el("strong"); s.textContent = cap[0]; var d = el("span"); d.textContent = cap[1];
+  c.append(s, d); b.append(f, k, c);
+  b.setAttribute("aria-label", cap[0] + ", " + cap[1]);
   return b;
 }
 
 function renderQ(){
   stage = "q"; busy = false;
-  var item = seq[idx], q = item.q;
-  setEpoch(idx + 1);
-  backBtn.hidden = idx === 0;
+  var it = seq[idx], q = it.q;
+  setEpoch(idx + 1); backBtn.hidden = idx === 0;
   view.innerHTML = "";
-  var wrap = el("div", "q");
-  wrap.append(el("div", "qtitle", TYPES[q.t].title), el("p", "hint", TYPES[q.t].hint));
-  var first = item.flip ? q.b : q.a, second = item.flip ? q.a : q.b;
-  var b1 = optionButton(q, first, 0), b2 = optionButton(q, second, 1);
-  var chosen = ans[q.id];
-  if (chosen != null){ if (pickValue(q.t, first) === chosen) b1.classList.add("picked"); if (pickValue(q.t, second) === chosen) b2.classList.add("picked"); }
+  var w = el("div", "q");
+  if (TYPES[q.t].tag) w.append(el("div", "tag mono", TYPES[q.t].tag));
+  w.append(el("div", "qtitle", TYPES[q.t].title), el("p", "hint", TYPES[q.t].hint));
+  var first = it.flip ? q.b : q.a, second = it.flip ? q.a : q.b;
+  var b1 = optionButton(q, first), b2 = optionButton(q, second);
+  if (ans[q.id] === code(first)) b1.classList.add("picked");
+  if (ans[q.id] === code(second)) b2.classList.add("picked");
   function choose(btn, other, o, oo, pos){
     if (busy) return; busy = true;
     btn.classList.add("picked"); other.classList.add("faded");
-    var v = pickValue(q.t, o);
-    ans[q.id] = v;
-    send(q.id, v, pickValue(q.t, oo), pos);
+    ans[q.id] = code(o); send(q.id, code(o), code(oo), pos);
     setTimeout(next, 280);
   }
   b1.addEventListener("click", function(){ choose(b1, b2, first, second, 0); });
   b2.addEventListener("click", function(){ choose(b2, b1, second, first, 1); });
-  var skip = el("button", "skip", "No preference");
-  skip.type = "button";
+  var skip = el("button", "skip", "No preference"); skip.type = "button";
   skip.addEventListener("click", function(){ if (busy) return; busy = true; ans[q.id] = "none"; send(q.id, "none", null, null); next(); });
-  wrap.append(b1, el("div", "or mono", "OR"), b2, skip);
-  view.append(wrap);
-  window.scrollTo(0, 0);
-  // warm the next pair's images
+  w.append(b1, el("div", "or mono", "OR"), b2, skip);
+  view.append(w); window.scrollTo(0, 0);
   var nx = seq[idx+1]; if (nx){ imgs(nx.q.a).concat(imgs(nx.q.b)).forEach(function(s){ var i = new Image(); i.src = s; }); }
 }
+function next(){ if (idx < seq.length - 1){ idx++; renderQ(); } else renderRank(); }
 
-function next(){
-  if (idx === CORE.length - 1 && !extrasAdded){
-    var likesRetro = ["d2","d3","d4"].some(function(k){ return ans[k] === "retro"; });
-    if (likesRetro){ extrasAdded = true; shuffle(EXTRA).forEach(function(q){ seq.push({q:q, flip: Math.random() < .5}); }); }
+function renderRank(){
+  stage = "rank"; busy = false;
+  setEpoch(seq.length + 1); backBtn.hidden = false;
+  view.innerHTML = "";
+  var order = ans.top3 ? ans.top3.split(">") : [];
+  var w = el("div", "q");
+  w.append(el("div", "qtitle", "Now pick your top 3, in order."), el("p", "hint", "Tap your favorite first. Tap again to undo."));
+  var grid = el("div", "rankgrid"), cards = {};
+  var showOrder = sget("waiac_rank_order");
+  var keys = showOrder && showOrder.split(",").length === KEYS.length ? showOrder.split(",") : shuffle(KEYS);
+  sset("waiac_rank_order", keys.join(","));
+  keys.forEach(function(k){
+    var o = item(k, C[k].show, "navy", "o");
+    var b = el("button", "rk"); b.type = "button";
+    var im = imgs(o);
+    var f = new Image(); f.src = im[0]; f.alt = C[k].label + ", front";
+    var bk = new Image(); bk.src = im[1]; bk.alt = C[k].label + ", back";
+    var nm = el("span"); nm.textContent = C[k].label;
+    var num = el("i", "num");
+    b.append(num, f, bk, nm);
+    b.addEventListener("click", function(){
+      var at = order.indexOf(k);
+      if (at > -1) order.splice(at, 1); else if (order.length < 3) order.push(k);
+      paint();
+    });
+    cards[k] = b; grid.append(b);
+  });
+  var dock = el("div", "dock"); var inner = el("div", "inner");
+  var go = el("button", "cta", "Next"); go.type = "button";
+  inner.append(go); dock.append(inner);
+  function paint(){
+    keys.forEach(function(k){ var at = order.indexOf(k); cards[k].classList.toggle("on", at > -1); cards[k].firstChild.textContent = at > -1 ? at + 1 : ""; });
+    go.disabled = order.length === 0;
+    go.textContent = order.length === 3 ? "Next" : order.length === 0 ? "Pick up to 3" : "Next (" + order.length + " picked)";
   }
-  if (idx < seq.length - 1){ idx++; renderQ(); }
-  else renderWtp();
+  go.addEventListener("click", function(){
+    if (!order.length || busy) return; busy = true;
+    ans.top3 = order.join(">"); send("top3", ans.top3, null, null); renderWtp();
+  });
+  w.append(grid); view.append(w, dock); paint(); window.scrollTo(0, 0);
 }
 
 function renderWtp(){
@@ -305,7 +376,7 @@ function renderWtp(){
   setEpoch(totalSteps()); backBtn.hidden = false;
   view.innerHTML = "";
   var w = el("div", "q");
-  w.append(el("div", "qtitle", "Last one. Would you order your favorite?"), el("p", "hint", "Rough price range is fine. This tells us how many to make."));
+  w.append(el("div", "qtitle", "Would you order your favorite?"), el("p", "hint", "Rough price range is fine. This tells us how many to make."));
   var box = el("div", "choices");
   WTP.forEach(function(c){
     var b = el("button", "choice"); b.type = "button"; b.textContent = c.t;
@@ -326,53 +397,45 @@ function renderNote(){
   view.innerHTML = "";
   var w = el("div", "q");
   w.append(el("div", "qtitle", "Anything we missed?"), el("p", "hint", "Optional. A hoodie, a color, a slogan, a size note."));
-  var ta = el("textarea"); ta.maxLength = 300; ta.placeholder = "e.g. would buy the retro one as a hoodie";
-  ta.setAttribute("aria-label", "Anything we missed");
+  var ta = el("textarea"); ta.maxLength = 300; ta.placeholder = "e.g. would buy the retro one as a hoodie"; ta.setAttribute("aria-label", "Anything we missed");
   var row = el("div", "row");
   var skip = el("button", "ghost", "Skip"); skip.type = "button";
   var go = el("button", "cta", "Done"); go.type = "button";
   skip.addEventListener("click", finish);
   go.addEventListener("click", function(){ var v = ta.value.trim(); if (v) send("note", v, null, null); finish(); });
-  row.append(skip, go);
-  w.append(ta, row); view.append(w); window.scrollTo(0, 0);
+  row.append(skip, go); w.append(ta, row); view.append(w); window.scrollTo(0, 0);
 }
 
-function favorite(){
-  var wins = {models:0, network:0, pretrained:0, retro:0};
-  ["d1","d2","d3","d4","d5","d6"].forEach(function(k){ if (wins[ans[k]] != null) wins[ans[k]]++; });
-  var best = Object.keys(wins).sort(function(a,b){ return wins[b] - wins[a]; });
-  var top = best.filter(function(k){ return wins[k] === wins[best[0]]; });
-  var d = top[0];
-  if (top.length === 2){
-    var pair = CORE.filter(function(q){ return q.t === "design" && [q.a.d,q.b.d].indexOf(top[0]) > -1 && [q.a.d,q.b.d].indexOf(top[1]) > -1; })[0];
-    if (pair && top.indexOf(ans[pair.id]) > -1) d = ans[pair.id];
-  }
-  var qz = (ans.g1 === "qz") + (ans.g2 === "qz"), crew = (ans.g1 === "crew") + (ans.g2 === "crew");
-  var g = d === "pretrained" ? "crew" : (crew > qz ? "crew" : "qz");
-  var navy = (ans.c1 === "navy") + (ans.c2 === "navy"), cream = (ans.c1 === "cream") + (ans.c2 === "cream");
-  var c = cream > navy ? "cream" : "navy";
-  var o = (ans.o1 === "one" && ans.o2 !== "outline") || (ans.o2 === "one" && ans.o1 !== "outline") ? "one" : "outline";
-  return {d:d, g:g, c:c, o:o};
+function style(){
+  var tally = {qz:0, crew:0, cream:0, navy:0, o:0, "1":0};
+  Object.keys(ans).forEach(function(id){
+    var v = ans[id]; if (!v || v === "none" || v.indexOf("-") < 0) return;
+    var o = parse(v);
+    if (id[0] === "g") tally[o.g]++;
+    if (id[0] === "c") tally[o.c]++;
+    if (id[0] === "o") tally[o.o]++;
+  });
+  return {g: tally.crew > tally.qz ? "crew" : "qz", c: tally.cream > tally.navy ? "cream" : "navy", o: tally["1"] > tally.o ? "1" : "o"};
 }
 
 function finish(){
   stage = "done"; flush(); sset("waiac_merch_done", "1");
   setEpoch(null); backBtn.hidden = true;
   view.innerHTML = "";
-  var f = favorite();
-  var h = el("h1", null, "Thanks<span class=dot>.</span> Your pick:");
-  var card = el("div", "result");
-  var row = el("div", "imgs");
-  imgs(f).forEach(function(s, i){ var im = new Image(); im.src = s; im.alt = describe(f) + (i ? ", back" : ", front"); row.append(im); });
-  var p = el("p");
-  var strong = el("strong"); strong.textContent = DESIGNS[f.d].label;
-  p.append(strong, document.createTextNode(" on a " + describe(f).toLowerCase() + (f.d === "retro" && f.o === "one" ? ", one color." : ".")));
-  card.append(row, p);
-  var n = el("p", "done-note", "That's built from your taps, not just one vote. Pre-orders open once the vote closes; watch the WAIAC WhatsApp.");
+  var st = style();
+  view.append(el("h1", null, "Thanks<span class=dot>.</span> Your top 3:"));
+  (ans.top3 ? ans.top3.split(">") : []).forEach(function(k, i){
+    var o = item(k, C[k].crewOnly ? "crew" : st.g, st.c, st.o);
+    var card = el("div", "result"), row = el("div", "imgs");
+    imgs(o).forEach(function(s, j){ var im = new Image(); im.src = s; im.alt = C[k].label + (j ? ", back" : ", front"); row.append(im); });
+    var p = el("p"); var b = el("b"); b.textContent = String(i + 1);
+    p.append(b, document.createTextNode(C[k].label + ", " + describe(o).toLowerCase()));
+    card.append(row, p); view.append(card);
+  });
+  view.append(el("p", "done-note", "Shown in the cut and color your taps leaned toward. Pre-orders open once the vote closes; watch the WAIAC WhatsApp."));
   var again = el("button", "skip", "Change my answers"); again.type = "button";
-  again.addEventListener("click", function(){ buildSeq(); renderQ(); });
-  view.append(h, card, n, again);
-  window.scrollTo(0, 0);
+  again.addEventListener("click", start);
+  view.append(again); window.scrollTo(0, 0);
 }
 
 // ---------- results view (?results) ----------
@@ -386,12 +449,29 @@ function loadAll(){
   return get(0);
 }
 function pct(a, b){ return b ? Math.round(100*a/b) : 0; }
-function barRow(label, n, d, sub){
+function barRow(label, n, d, right){
   var r = el("div", "rrow");
   var l = el("div"); l.textContent = label;
-  var b = el("div", "rbar"); var i = el("i"); i.style.width = pct(n, d) + "%"; b.append(i);
-  var v = el("div", "rnum"); v.textContent = pct(n, d) + "% (" + n + (sub ? "/" + d : "") + ")";
+  var b = el("div", "rbar"); var i = el("i"); i.style.width = Math.max(0, Math.min(100, d ? 100*n/d : 0)) + "%"; b.append(i);
+  var v = el("div", "rnum"); v.textContent = right != null ? right : pct(n, d) + "% (" + n + "/" + d + ")";
   r.append(l, b, v); return r;
+}
+function nums(k){ var n = C[k].num; return [n.qz, n.crew].filter(function(x){ return x && x.indexOf("*") < 0; }).sort().join("/") + " "; }
+function bradleyTerry(comps, keys){
+  var w = {}, wins = {}, N = {};
+  keys.forEach(function(k){ w[k] = 1; wins[k] = 0; });
+  comps.forEach(function(c){ wins[c[0]]++; var a = c[0] < c[1] ? c[0] : c[1], b = c[0] < c[1] ? c[1] : c[0]; N[a+"|"+b] = (N[a+"|"+b] || 0) + 1; });
+  for (var it = 0; it < 300; it++){
+    var nw = {};
+    keys.forEach(function(i){
+      var den = 1/(w[i] + 1), num = wins[i] + 0.5;   // light prior: half a win against an average design
+      Object.keys(N).forEach(function(key){ var p = key.split("|"); if (p[0] === i) den += N[key]/(w[i] + w[p[1]]); else if (p[1] === i) den += N[key]/(w[i] + w[p[0]]); });
+      nw[i] = num/den;
+    });
+    var g = 0; keys.forEach(function(k){ g += Math.log(nw[k]); }); g = Math.exp(g/keys.length);
+    keys.forEach(function(k){ w[k] = nw[k]/g; });
+  }
+  return w;
 }
 function renderResults(){
   stage = "results"; setEpoch(null); backBtn.hidden = true;
@@ -405,60 +485,76 @@ function renderResults(){
     rows.forEach(function(r){ latest[r.voter + "|" + r.q] = r; });
     var A = {}; Object.keys(latest).forEach(function(k){ var r = latest[k]; (A[r.voter] = A[r.voter] || {})[r.q] = r; });
     var voters = Object.keys(A);
-    var finished = voters.filter(function(v){ return A[v].wtp; }).length;
-    info.textContent = "Updated " + new Date().toLocaleString() + ". Latest answer per person counts.";
-    var k = el("div", "kpis");
-    [[voters.length,"people started"],[finished,"finished"],[rows.length,"taps"]].forEach(function(x){ var d = el("div","kpi"); var b = el("b"); b.textContent = x[0]; var s = el("span"); s.textContent = x[1]; d.append(b, s); k.append(d); });
-    view.append(k);
+    var finished = voters.filter(function(v){ return A[v].top3 || A[v].wtp; }).length;
+    info.textContent = "Updated " + new Date().toLocaleString() + ". Latest answer per person counts. Numbers are the PDF options (* = moved to the other cut for the poll).";
+    var kp = el("div", "kpis");
+    [[voters.length,"people started"],[finished,"reached the end"],[rows.length,"taps"]].forEach(function(x){ var d = el("div","kpi"); var b = el("b"); b.textContent = x[0]; var s = el("span"); s.textContent = x[1]; d.append(b, s); kp.append(d); });
+    view.append(kp);
 
-    // designs
-    var D = ["models","network","pretrained","retro"], wins = {}, apps = {}, h2h = {};
-    D.forEach(function(a){ wins[a] = 0; apps[a] = 0; h2h[a] = {}; D.forEach(function(b){ h2h[a][b] = [0,0]; }); });
-    var dpos = [0,0];
+    // explicit top 3
+    var first = {}, borda = {}, nTop = 0; KEYS.forEach(function(k){ first[k] = 0; borda[k] = 0; });
+    voters.forEach(function(v){ var r = A[v].top3; if (!r) return; nTop++; r.pick.split(">").forEach(function(k, i){ if (first[k] == null) return; if (i === 0) first[k]++; borda[k] += 3 - i; }); });
+    var s0 = el("section", "rsec"); s0.append(el("h2", null, "Top 3 picks (3 points for 1st, 2 for 2nd, 1 for 3rd)"));
+    var maxB = Math.max.apply(null, KEYS.map(function(k){ return borda[k]; }).concat([1]));
+    KEYS.slice().sort(function(a,b){ return borda[b] - borda[a]; }).forEach(function(k){ s0.append(barRow(nums(k) + C[k].short, borda[k], maxB, borda[k] + " pts, " + first[k] + " #1")); });
+    s0.append(el("p", "small", nTop + " people ranked."));
+    view.append(s0);
+
+    // pairwise strength, all design and retro-version pairs
+    var comps = [], wins = {}, apps = {}, dpos = [0,0];
+    KEYS.forEach(function(k){ wins[k] = 0; apps[k] = 0; });
+    voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){
+      var r = A[v][q]; if (!/^[dlogc]\d+$/.test(q) || r.pick === "none" || !r.other) return;
+      if (r.pos === 0 || r.pos === 1) dpos[r.pos]++;
+      if (q[0] !== "d" && q[0] !== "l") return;
+      var a = parse(r.pick).k, b = parse(r.other).k; if (!C[a] || !C[b]) return;
+      comps.push([a, b]); wins[a]++; apps[a]++; apps[b]++;
+    }); });
+    var bt = bradleyTerry(comps, KEYS);
+    var s1 = el("section", "rsec"); s1.append(el("h2", null, "Head-to-head strength (chance to beat an average design)"));
+    KEYS.slice().sort(function(a,b){ return bt[b] - bt[a]; }).forEach(function(k){ var p = Math.round(100*bt[k]/(bt[k]+1)); s1.append(barRow(nums(k) + C[k].short, p, 100, p + "% · " + wins[k] + "/" + apps[k])); });
+    s1.append(el("p", "small", "Bradley-Terry fit over " + comps.length + " head-to-heads. Right column: wins / times shown."));
+    view.append(s1);
+
+    // agreement between taps and top pick
+    var agree = 0, both = 0;
     voters.forEach(function(v){
-      CORE.forEach(function(q){
-        var r = A[v][q.id]; if (!r || r.pick === "none") return;
-        if (r.pos === 0 || r.pos === 1) dpos[r.pos]++;
-        if (q.t !== "design") return;
-        var x = q.a.d, y = q.b.d, w = r.pick, l = w === x ? y : x;
-        wins[w]++; apps[x]++; apps[y]++;
-        h2h[w][l][0]++; h2h[w][l][1]++; h2h[l][w][1]++;
-      });
+      if (!A[v].top3) return;
+      var w = {}; Object.keys(A[v]).forEach(function(q){ var r = A[v][q]; if ((q[0] === "d" || q[0] === "l") && r.other && r.pick !== "none"){ var k = parse(r.pick).k; w[k] = (w[k] || 0) + 1; } });
+      var ks = Object.keys(w); if (!ks.length) return; both++;
+      var mx = Math.max.apply(null, ks.map(function(k){ return w[k]; }));
+      if (w[A[v].top3.pick.split(">")[0]] === mx) agree++;
     });
-    var s1 = el("section", "rsec"); s1.append(el("h2", null, "Design (win rate across head-to-heads)"));
-    D.slice().sort(function(a,b){ return (wins[b]/(apps[b]||1)) - (wins[a]/(apps[a]||1)); }).forEach(function(d){ s1.append(barRow(DESIGNS[d].name, wins[d], apps[d], true)); });
-    var t = el("table", "h2h"); var hr = el("tr"); hr.append(el("th", null, "Row beat column")); D.forEach(function(d){ var th = el("th"); th.textContent = d; hr.append(th); }); t.append(hr);
-    D.forEach(function(a){ var tr = el("tr"); var td0 = el("td"); td0.textContent = a; tr.append(td0); D.forEach(function(b){ var td = el("td"); td.textContent = a === b ? "–" : (h2h[a][b][1] ? pct(h2h[a][b][0], h2h[a][b][1]) + "%" : "–"); tr.append(td); }); t.append(tr); });
-    s1.append(t); view.append(s1);
+    view.append(el("p", "small", "Check: for " + pct(agree, both) + "% of " + both + " people, their #1 pick was also (tied for) their most-tapped design."));
 
-    function pairSection(title, ids, opts, names){
+    // retro versions, only the dedicated retro-round pairs
+    var rw = {}, ra = {}; RETRO.forEach(function(k){ rw[k] = 0; ra[k] = 0; });
+    voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){ var r = A[v][q]; if (q[0] !== "l" || !r.other || r.pick === "none") return; var a = parse(r.pick).k, b = parse(r.other).k; if (rw[a] == null || rw[b] == null) return; rw[a]++; ra[a]++; ra[b]++; }); });
+    var sr = el("section", "rsec"); sr.append(el("h2", null, "Retro versions (retro round only)"));
+    RETRO.slice().sort(function(a,b){ return (rw[b]/(ra[b]||1)) - (rw[a]/(ra[a]||1)); }).forEach(function(k){ sr.append(barRow(nums(k) + C[k].short, rw[k], ra[k])); });
+    view.append(sr);
+
+    function split(title, prefix, field, names){
       var s = el("section", "rsec"); s.append(el("h2", null, title));
-      var tot = {}, n = 0, both = 0, same = 0;
-      opts.forEach(function(o){ tot[o] = 0; });
+      var tot = {}, n = 0, twice = 0, same = 0;
+      Object.keys(names).forEach(function(k){ tot[k] = 0; });
       voters.forEach(function(v){
-        var picks = ids.map(function(id){ var r = A[v][id]; return r && r.pick !== "none" ? r.pick : null; });
-        picks.forEach(function(p){ if (p && tot[p] != null){ tot[p]++; n++; } });
-        if (picks[0] && picks[1]){ both++; if (picks[0] === picks[1]) same++; }
+        var picks = Object.keys(A[v]).filter(function(q){ return q[0] === prefix && /^\w\d+$/.test(q); }).map(function(q){ var r = A[v][q]; return r.pick === "none" ? null : parse(r.pick)[field]; }).filter(Boolean);
+        picks.forEach(function(p){ if (tot[p] != null){ tot[p]++; n++; } });
+        if (picks.length >= 2){ twice++; if (picks[0] === picks[1]) same++; }
       });
-      opts.forEach(function(o){ s.append(barRow(names[o], tot[o], n, true)); });
-      ids.forEach(function(id){
-        var c = {}; opts.forEach(function(o){ c[o] = 0; });
-        voters.forEach(function(v){ var r = A[v][id]; if (r && c[r.pick] != null) c[r.pick]++; });
-        var q = CORE.concat(EXTRA).filter(function(x){ return x.id === id; })[0];
-        var line = el("p", "small"); line.textContent = id + " (" + DESIGNS[q.a.d].name + "): " + opts.map(function(o){ return names[o] + " " + c[o]; }).join(", ");
-        s.append(line);
-      });
-      var cons = el("p", "small"); cons.textContent = both ? "Same answer both times: " + pct(same, both) + "% of " + both + " people" : "No one has answered both yet.";
-      s.append(cons); view.append(s);
+      Object.keys(names).forEach(function(k){ s.append(barRow(names[k], tot[k], n)); });
+      s.append(el("p", "small", twice ? "Same answer both times: " + pct(same, twice) + "% of " + twice + " people." : "No one has answered both yet."));
+      view.append(s);
     }
-    pairSection("Cut", ["g1","g2"], ["qz","crew"], {qz:"Quarter zip", crew:"Crewneck"});
-    pairSection("Color", ["c1","c2"], ["navy","cream"], {navy:"Navy", cream:"Cream"});
-    pairSection("Retro outline (only asked if they picked retro)", ["o1","o2"], ["outline","one"], {outline:"Red outline", one:"One color"});
+    split("Cut", "g", "g", {qz:"Quarter zip", crew:"Crewneck"});
+    split("Color", "c", "c", {navy:"Navy", cream:"Cream"});
+    split("Retro: red outline", "o", "o", {o:"Red outline", "1":"One color"});
 
     var s4 = el("section", "rsec"); s4.append(el("h2", null, "Would order"));
-    var wt = {}; WTP.forEach(function(c){ wt[c.v] = 0; });
-    voters.forEach(function(v){ var r = A[v].wtp; if (r && wt[r.pick] != null) wt[r.pick]++; });
-    WTP.forEach(function(c){ s4.append(barRow(c.t.replace(", depends on the final design",""), wt[c.v], finished, true)); });
+    var wt = {}, nw = 0; WTP.forEach(function(c){ wt[c.v] = 0; });
+    voters.forEach(function(v){ var r = A[v].wtp; if (r && wt[r.pick] != null){ wt[r.pick]++; nw++; } });
+    WTP.forEach(function(c){ s4.append(barRow(c.t.replace(", depends on the final design",""), wt[c.v], nw)); });
     view.append(s4);
 
     var s5 = el("section", "rsec"); s5.append(el("h2", null, "Notes"));
@@ -466,18 +562,15 @@ function renderResults(){
     voters.forEach(function(v){ var r = A[v].note; if (r){ any = true; var d = el("div"); d.textContent = r.pick; notes.append(d); } });
     if (!any) notes.append(el("p", "small", "None yet."));
     s5.append(notes); view.append(s5);
-
-    var pb = el("p", "small"); pb.textContent = "Check on layout bias: " + pct(dpos[0], dpos[0]+dpos[1]) + "% of picks were the top card (50% means no bias). Order and top/bottom are randomized per person.";
-    view.append(pb);
+    view.append(el("p", "small", "Layout check: " + pct(dpos[0], dpos[0] + dpos[1]) + "% of picks were the top card (about 50% means no bias). Pairs, order and top/bottom are randomized per person."));
   }).catch(function(){ info.textContent = "Couldn't load results. Refresh to try again."; });
 }
 
 if (params.has("results")) renderResults();
 else if (sget("waiac_merch_done") === "1" && !params.get("test")) {
   stage = "done-before"; view.innerHTML = "";
-  view.append(el("h1", null, "You already voted<span class=dot>.</span>"), el("p", "lead", "Thanks. You can change your answers if you want; your latest ones count."));
-  var again = el("button", "cta", "Change my answers"); again.addEventListener("click", function(){ buildSeq(); renderQ(); });
-  view.append(again);
+  var again = el("button", "cta", "Change my answers"); again.type = "button"; again.addEventListener("click", start);
+  view.append(el("h1", null, "You already voted<span class=dot>.</span>"), el("p", "lead", "Thanks. You can redo it if you want; your latest answers count."), again);
 } else renderIntro();
 })();
 </script>
