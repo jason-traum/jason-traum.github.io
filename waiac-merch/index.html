@@ -5,97 +5,97 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>WAIAC Merch Vote</title>
-<meta name="description" content="About 90 seconds. Pick the sweater you'd actually wear.">
+<meta name="description" content="About 2 minutes. Pick the sweater you'd actually wear.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="WAIAC merch: this or that">
-<meta property="og:description" content="About 90 seconds. Pick the sweater you'd actually wear.">
+<meta property="og:description" content="About 2 minutes. Pick the sweater you'd actually wear.">
 <meta property="og:image" content="https://jason-traum.github.io/waiac-merch/og.jpg">
 <meta property="og:url" content="https://jason-traum.github.io/waiac-merch/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14163a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f3f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f5f1e8; --card:#fffdf8; --ink:#1d1f47; --muted:#5f6282; --line:#e4ddcf;
-  --accent:#de5a35; --accent-ink:#ffffff; --track:#ddd5c5; --pick:#1d1f47; --shadow:0 1px 2px rgba(29,31,71,.06),0 6px 20px rgba(29,31,71,.06);
+  --bg:#f3f3f4; --card:#ffffff; --ink:#17181d; --muted:#62646e; --line:#e1e1e5; --chip:#ebebee;
+  --accent:#d9572f; --accent-ink:#ffffff; --track:#dddde2; --pick:#17181d; --shadow:0 1px 2px rgba(0,0,0,.05),0 6px 18px rgba(0,0,0,.05);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#14163a; --card:#1d2050; --ink:#f1ebdf; --muted:#a8aacb; --line:#2d3066;
-    --accent:#ef7650; --accent-ink:#14163a; --track:#2d3066; --pick:#f1ebdf; --shadow:none; }
+  :root{ --bg:#121214; --card:#1c1d21; --ink:#f2f2f3; --muted:#a3a4ad; --line:#2c2d33; --chip:#26272c;
+    --accent:#ef7650; --accent-ink:#121214; --track:#2c2d33; --pick:#f2f2f3; --shadow:none; }
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh;line-height:1.4}
 button{font:inherit;color:inherit}
 .mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
-.wrap{max-width:520px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}
+.wrap{max-width:520px;margin:0 auto;padding:12px 16px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:26px}
 .brand{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .epoch{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;color:var(--muted)}
 .bar{width:84px;height:5px;border-radius:3px;background:var(--track);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s ease}
-.back{background:none;border:0;padding:6px 0;font-size:13px;color:var(--muted);cursor:pointer}
+.back{background:none;border:0;padding:4px 0;font-size:13px;color:var(--muted);cursor:pointer}
 .back[hidden]{display:none}
-h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:28px 0 12px;font-weight:700}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:24px 0 12px;font-weight:700}
 h1 .dot{color:var(--accent)}
-.lead{font-size:16px;color:var(--muted);margin:0 0 20px}
-.how{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.lead{font-size:16px;color:var(--muted);margin:0 0 18px}
+.how{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
 .how li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
 .how b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;display:grid;place-items:center}
 .cta{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:600;background:var(--accent);color:var(--accent-ink);cursor:pointer}
 .cta:disabled{opacity:.4;cursor:default}
 .cta:active{transform:translateY(1px)}
 .fine{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
-.peek{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 22px}
-.peek img{width:100%;aspect-ratio:440/400;object-fit:cover;object-position:top;border-radius:10px;display:block}
-.q{margin-top:10px}
-.tag{font-size:10px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-top:4px}
-.qtitle{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:4px 0 2px}
-.hint{font-size:13px;color:var(--muted);margin:0 0 12px}
-.hint .mono{color:var(--accent);font-weight:700}
-.opt{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;padding:7px 7px 9px;border-radius:16px;background:var(--card);border:2px solid var(--line);cursor:pointer;text-align:left;box-shadow:var(--shadow);transition:border-color .15s, opacity .2s, transform .15s;position:relative}
-.opt img{width:100%;aspect-ratio:440/400;object-fit:cover;object-position:top;border-radius:10px;display:block;background:#e0e1e6}
-.opt .cap{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 4px 0}
-.opt .cap strong{font-size:15px;font-weight:600}
-.opt .cap span{font-size:12px;color:var(--muted);text-align:right}
+.peek{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 20px}
+.crop{position:relative;overflow:hidden;border-radius:12px;background:#e0e1e6;width:100%}
+.crop img{position:absolute;max-width:none;height:auto;display:block}
+.crop .side{position:absolute;left:8px;top:8px;font-size:10px;letter-spacing:.14em;font-weight:700;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.9);color:#17181d}
+.q{margin-top:4px}
+.tag{font-size:10px;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-top:2px}
+.qtitle{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:2px 0 6px}
+.held{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 10px;font-size:12px}
+.held .lbl{color:var(--muted);margin-right:2px}
+.held .chip{background:var(--chip);border-radius:999px;padding:3px 9px;font-weight:500}
+.held .diff{background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:3px 9px;font-weight:600}
+.opt{display:block;width:100%;padding:6px 6px 8px;border-radius:16px;background:var(--card);border:2px solid var(--line);cursor:pointer;text-align:left;box-shadow:var(--shadow);transition:border-color .15s, opacity .2s, transform .15s;position:relative}
+.opt .cap{display:block;padding:7px 4px 0;font-size:16px;font-weight:600}
 @media (hover:hover){ .opt:hover,.choice:hover,.rk:hover{border-color:var(--muted)} }
 .opt:focus-visible,.rk:focus-visible,.choice:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .opt.picked{border-color:var(--pick);transform:scale(1.01)}
-.opt.picked::after{content:"\2713";position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
+.opt.picked::after{content:"\2713";position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700}
 .opt.faded{opacity:.35}
-.or{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--muted);margin:6px 0}
-.skip{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.or{text-align:center;font-size:11px;letter-spacing:.2em;color:var(--muted);margin:5px 0}
+.skip{display:block;margin:10px auto 0;background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .choices{display:grid;gap:10px;margin-top:8px}
 .choice{width:100%;text-align:left;padding:15px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:500;cursor:pointer;box-shadow:var(--shadow)}
 .choice.picked{border-color:var(--pick);background:var(--ink);color:var(--bg)}
-.rankgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 86px}
-.rk{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px 5px 7px;border-radius:14px;border:2px solid var(--line);background:var(--card);cursor:pointer;text-align:left;box-shadow:var(--shadow)}
-.rk img{width:100%;aspect-ratio:440/400;object-fit:cover;object-position:top;border-radius:8px;display:block}
-.rk span{grid-column:1/-1;font-size:12.5px;font-weight:600;line-height:1.25;padding:2px 3px 0}
-.rk .num{position:absolute;top:-8px;left:-6px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px;display:none;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.ranklist{display:grid;gap:10px;margin:4px 0 90px}
+.rk{position:relative;display:block;width:100%;padding:6px 6px 8px;border-radius:16px;border:2px solid var(--line);background:var(--card);cursor:pointer;text-align:left;box-shadow:var(--shadow)}
+.rk .nm{display:block;font-size:15px;font-weight:600;padding:6px 4px 0}
+.rk .num{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:16px;display:none;place-items:center;z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .rk.on{border-color:var(--pick)}
 .rk.on .num{display:grid}
 .dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(0,0,0,0))}
-.dock .inner{max-width:488px;margin:0 auto;display:flex;gap:10px}
-.dock .cta{flex:1}
+.dock .inner{max-width:488px;margin:0 auto}
 textarea{width:100%;min-height:96px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px 14px;font:inherit;font-size:16px;resize:vertical}
 textarea:focus{outline:none;border-color:var(--ink)}
 .row{display:flex;gap:10px;margin-top:12px}
 .row .cta{flex:1}
 .ghost{flex:1;border:2px solid var(--line);background:transparent;border-radius:14px;padding:14px;font-size:16px;font-weight:600;cursor:pointer;color:var(--ink)}
-.result{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow);margin:10px 0}
-.result .imgs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.result img{width:100%;aspect-ratio:440/400;object-fit:cover;object-position:top;border-radius:12px;display:block}
+.result{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:6px 6px 8px;box-shadow:var(--shadow);margin:10px 0}
 .result p{margin:8px 4px 2px;font-size:15px}
-.result p b{color:var(--accent);margin-right:6px}
+.tops{font-size:15px;margin:12px 0}
+.tops b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.tops ol{margin:0;padding-left:22px}
 .done-note{font-size:15px;color:var(--muted)}
 .status{font-size:12px;color:var(--muted);text-align:center;margin-top:10px;min-height:16px}
 .rsec{margin:22px 0}
 .rsec h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:700}
-.rrow{display:grid;grid-template-columns:150px 1fr 74px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.rsec h3{font-size:13px;margin:14px 0 4px}
+.rrow{display:grid;grid-template-columns:150px 1fr 84px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .rbar{height:10px;border-radius:5px;background:var(--track);overflow:hidden}
 .rbar i{display:block;height:100%;background:var(--accent)}
 .rnum{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
@@ -106,7 +106,7 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .notes{display:grid;gap:8px}
 .notes div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
 .small{font-size:12px;color:var(--muted)}
-@media (max-height:700px){ h1{margin-top:16px} .qtitle{font-size:18px} }
+.combo{font-size:16px;font-weight:600}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -126,91 +126,167 @@ textarea:focus{outline:none;border-color:var(--ink)}
 var SB = "https://gbvovnaxcgcvtevzskyv.supabase.co/rest/v1/waiac_merch_votes";
 var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdidm92bmF4Y2djdnRldnpza3l2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2MTcxNTUsImV4cCI6MjEwNjE5MzE1NX0.FStvgIKNXTh-_2FoD7xWrNcV793M7xluO5CX0M_nR98";
 var HEAD = {"apikey":KEY,"Authorization":"Bearer "+KEY,"Content-Type":"application/json","Prefer":"return=minimal"};
+var META = {"f-RW-qz-cream":[0.6082,0.384,0.8966,0.4458],"f-RW-qz-cream-1":[0.6082,0.3848,0.8966,0.4466],"f-RW-crew-cream":[0.2207,0.384,0.7767,0.5067],"f-RW-crew-cream-1":[0.2207,0.3848,0.7767,0.5067],"f-RC-qz-cream":[0.5986,0.3753,0.9036,0.4759],"f-RC-qz-cream-1":[0.5986,0.3761,0.9036,0.4766],"f-RC-crew-cream":[0.2189,0.3753,0.7767,0.559],"f-RC-crew-cream-1":[0.2189,0.3761,0.7767,0.5598],"f-RF-qz-cream":[0.5891,0.3587,0.9062,0.4822],"f-RF-qz-cream-1":[0.5891,0.3579,0.9053,0.4806],"f-RF-crew-cream":[0.2016,0.35,0.7967,0.5867],"f-RF-crew-cream-1":[0.2016,0.3492,0.7958,0.5859],"f-BADGE-qz-cream":[0.6421,0.3515,0.8149,0.5091],"f-BADGE-crew-cream":[0.6412,0.3159,0.7993,0.4592],"f-BRAIN-qz-cream":[0.6507,0.3523,0.8071,0.4933],"f-BRAIN-crew-cream":[0.6429,0.3167,0.7993,0.4576],"f-PRE-crew-cream":[0.2328,0.308,0.8002,0.5534],"f-BOT-crew-cream":[0.6203,0.308,0.8332,0.4893],"f-BOT-qz-cream":[0.6203,0.3515,0.8332,0.5455],"f-BIG-qz-cream":[0.5882,0.3444,0.8141,0.5503],"f-BIG-crew-cream":[0.311,0.3254,0.6872,0.6683],"f-RW-qz-navy":[0.609,0.3848,0.8957,0.4458],"f-RW-qz-navy-1":[0.6082,0.3848,0.8966,0.4466],"f-RW-crew-navy":[0.2215,0.3848,0.7767,0.5067],"f-RW-crew-navy-1":[0.2207,0.3848,0.7767,0.5067],"f-RC-qz-navy":[0.5986,0.3761,0.9036,0.4759],"f-RC-qz-navy-1":[0.5986,0.3761,0.9036,0.4766],"f-RC-crew-navy":[0.2198,0.3761,0.7767,0.5598],"f-RC-crew-navy-1":[0.2198,0.3761,0.7767,0.5606],"f-RF-qz-navy":[0.5891,0.3595,0.9053,0.4822],"f-RF-qz-navy-1":[0.5891,0.3579,0.9062,0.4806],"f-RF-crew-navy":[0.2016,0.3515,0.7967,0.5867],"f-RF-crew-navy-1":[0.2016,0.3492,0.7958,0.5859],"f-BADGE-qz-navy":[0.1295,0.2597,0.8697,0.5091],"f-BADGE-crew-navy":[0.1295,0.2597,0.8697,0.4592],"f-BRAIN-qz-navy":[0.1295,0.2597,0.8697,0.4933],"f-BRAIN-crew-navy":[0.1295,0.2597,0.8697,0.4576],"f-PRE-crew-navy":[0.1295,0.2597,0.8697,0.5534],"f-BOT-crew-navy":[0.1295,0.2597,0.8697,0.4901],"f-BOT-qz-navy":[0.1295,0.2597,0.8697,0.5463],"f-BIG-qz-navy":[0.1295,0.2597,0.8697,0.5503],"f-BIG-crew-navy":[0.1295,0.2597,0.8697,0.6683],"b-BLANK-qz-cream":0,"b-BLANK-crew-cream":0,"b-NET-qz-cream":[0.1833,0.3579,0.8071,0.578],"b-NET-crew-cream":[0.1833,0.3579,0.8071,0.578],"b-MOD-qz-cream":[0.1851,0.3357,0.8106,0.5439],"b-MOD-crew-cream":[0.2103,0.3357,0.8106,0.5439],"b-TRAIN-crew-cream":[0.2398,0.331,0.7489,0.483],"b-TRAIN-qz-cream":[0.2398,0.331,0.7489,0.483],"b-FINE-crew-cream":[0.1651,0.3428,0.8323,0.384],"b-FINE-qz-cream":[0.1833,0.3428,0.8271,0.384],"b-HUMAN-crew-cream":[0.2737,0.3436,0.7159,0.3808],"b-HUMAN-qz-cream":[0.2737,0.3436,0.7159,0.3808],"b-HITL-crew-cream":[0.2841,0.3207,0.7081,0.5044],"b-HITL-qz-cream":[0.2841,0.3207,0.7081,0.5044],"b-BIGBACK-crew-cream":[0.2728,0.2985,0.7246,0.7102],"b-BIGBACK-qz-cream":[0.2728,0.3127,0.7246,0.7245],"b-BLANK-qz-navy":[0.1295,0.2597,0.8697,0.2684],"b-BLANK-crew-navy":[0.1295,0.2597,0.8697,0.2684],"b-NET-qz-navy":[0.1295,0.2597,0.8697,0.6033],"b-NET-crew-navy":[0.1295,0.2597,0.8697,0.6033],"b-MOD-qz-navy":[0.1295,0.2597,0.8697,0.5439],"b-MOD-crew-navy":[0.1295,0.2597,0.8697,0.5439],"b-TRAIN-crew-navy":[0.1295,0.2597,0.8697,0.483],"b-TRAIN-qz-navy":[0.1295,0.2597,0.8697,0.483],"b-FINE-crew-navy":[0.1295,0.2597,0.8697,0.384],"b-FINE-qz-navy":[0.1295,0.2597,0.8697,0.384],"b-HUMAN-crew-navy":[0.1295,0.2597,0.8697,0.3808],"b-HUMAN-qz-navy":[0.1295,0.2597,0.8697,0.3808],"b-HITL-crew-navy":[0.1295,0.2597,0.8697,0.5044],"b-HITL-qz-navy":[0.1295,0.2597,0.8697,0.5044],"b-BIGBACK-crew-navy":[0.1295,0.2597,0.8697,0.7102],"b-BIGBACK-qz-navy":[0.1295,0.2597,0.8697,0.7245],"_w":1000,"_h":1097};
+var IW = META._w, IH = META._h;
 
-// Every design in the Nov 18 mockup PDF. num = the PDF option number by cut (* = same design moved to the other cut for this poll).
-var C = {
-  RW:    {label:"Retro Wharton logo",              short:"Retro logo",        num:{qz:"01",crew:"02"}, retro:true, show:"crew"},
-  RC:    {label:"Retro logo + club name",          short:"Retro + club",      num:{qz:"03",crew:"04"}, retro:true, show:"crew"},
-  RF:    {label:"Full retro logo",                 short:"Full retro",        num:{qz:"05",crew:"06"}, retro:true, show:"crew"},
-  NET:   {label:"“just here to network.”",  short:"just here to network.", num:{qz:"07",crew:"07*"}, show:"qz"},
-  MOD:   {label:"“I know a lot of models.”", short:"I know a lot of models.", num:{qz:"08",crew:"08*"}, show:"qz"},
-  TRAIN: {label:"“still training.”",       short:"still training.",   num:{crew:"09",qz:"09*"}, show:"crew"},
-  PRE:   {label:"“pre-trained at Wharton.”", short:"pre-trained at Wharton.", num:{crew:"10"}, crewOnly:true, show:"crew"},
-  BOT:   {label:"“Not a bot” / “human verified.”", short:"Not a bot", num:{crew:"11",qz:"11*"}, show:"crew"},
-  HITL:  {label:"“Human in the loop”",      short:"Human in the loop", num:{crew:"12",qz:"12*"}, show:"crew"},
-  BADGE: {label:"Round club badge",                short:"Round badge",       num:{qz:"13",crew:"14"}, show:"crew"},
-  BIG:   {label:"Badge front, big badge back",     short:"Big back badge",    num:{crew:"15",qz:"16"}, show:"crew"}
+// Fronts and backs from the Nov 18 mockup PDF (nums = PDF option numbers).
+var FR = {
+  RW:    {label:"Retro logo, wordmark only",     ver:"Wordmark only",           nums:"01/02", retro:true},
+  RC:    {label:"Retro logo + club name",        ver:"Wordmark + club name",    nums:"03/04", retro:true},
+  RF:    {label:"Retro logo, full original",     ver:"Full original logo",      nums:"05/06", retro:true},
+  BADGE: {label:"Small club badge",              nums:"07 09 12 15 16"},
+  BRAIN: {label:"Brain W logo",                  nums:"08"},
+  BOT:   {label:"Badge + “Not a bot”", nums:"11"},
+  PRE:   {label:"Badge + “pre-trained at Wharton.”", nums:"10", crewOnly:true},
+  BIG:   {label:"Big club badge",                nums:"13/14"}
 };
-var KEYS = Object.keys(C);
-var RETRO = ["RW","RC","RF"];
-var CUT = {qz:"quarter zip", crew:"crewneck"};
+var BK = {
+  BLANK:   {label:"Nothing on the back",            nums:"01-06 13 14"},
+  NET:     {label:"“just here to network.”", nums:"07"},
+  MOD:     {label:"Club logo + “I know a lot of models.”", nums:"08"},
+  TRAIN:   {label:"“still training.”",       nums:"09"},
+  FINE:    {label:"“fine-tuning in progress_”", nums:"10"},
+  HUMAN:   {label:"“human verified.”",       nums:"11"},
+  HITL:    {label:"“Human in the loop”",     nums:"12"},
+  BIGBACK: {label:"Big club badge",                 nums:"15/16"}
+};
+var FAM = ["RETRO","BADGE","BRAIN","BOT","PRE","BIG"];      // front designs compared in round 2
+var FAMLABEL = {RETRO:"Retro Wharton logo", BADGE:"Small club badge", BRAIN:"Brain W logo", BOT:"Badge + “Not a bot”", PRE:"Badge + “pre-trained at Wharton.”", BIG:"Big club badge"};
+var BKK = Object.keys(BK), RETRO = ["RW","RC","RF"];
+var CUT = {qz:"Quarter zip", crew:"Crewneck"};
 var COLOR = {cream:"Cream", navy:"Navy"};
+var SIZE = {qz:"small, on the chest", crew:"big, center"};
+function fam(k){ return FR[k] && FR[k].retro ? "RETRO" : k; }
 
-function imgs(o){
-  var base = "img/" + o.k + "-" + o.g + "-" + o.c + "-";
-  return [base + (C[o.k].retro && o.o === "1" ? "f1" : "f") + ".jpg", base + "b.jpg"];
+function fname(it){ return (it.s === "f" ? "f-" : "b-") + it.k + "-" + it.g + "-" + it.c + (it.s === "f" && FR[it.k].retro && it.o === "1" ? "-1" : ""); }
+function code(it){ return it.s.toUpperCase() + ":" + it.k + "-" + it.g + "-" + it.c + (it.s === "f" && FR[it.k].retro ? "-" + (it.o || "o") : ""); }
+function parse(s){ var a = String(s).split(":"); if (a.length < 2) return null; var p = a[1].split("-"); return {s:a[0].toLowerCase(), k:p[0], g:p[1], c:p[2], o:p[3]}; }
+function mk(s, k, g, c, o){ return {s:s, k:k, g:(s === "f" && FR[k].crewOnly) ? "crew" : g, c:c, o:(s === "f" && FR[k].retro) ? (o || "o") : undefined}; }
+function label(it){ return it.s === "f" ? FR[it.k].label : BK[it.k].label; }
+
+// cropping: zoom each pair onto its artwork, same window for both options
+function cropFor(names, aspect, minW, include, padIn){
+  var u = null;
+  names.forEach(function(n){ var b = META[n]; if (!b) return; u = u ? [Math.min(u[0],b[0]),Math.min(u[1],b[1]),Math.max(u[2],b[2]),Math.max(u[3],b[3])] : b.slice(); });
+  (include || []).forEach(function(p){ if (!u) u = [p[0],p[1],p[0],p[1]]; u = [Math.min(u[0],p[0]),Math.min(u[1],p[1]),Math.max(u[2],p[0]),Math.max(u[3],p[1])]; });
+  if (!u) u = [0.25,0.3,0.75,0.55];
+  var pad = padIn == null ? 0.04 : padIn; u = [u[0]-pad, u[1]-pad, u[2]+pad, u[3]+pad];
+  var w = Math.max(u[2]-u[0], minW), h = u[3]-u[1];
+  var needH = w*IW/aspect/IH;
+  if (needH >= h) h = needH; else w = h*IH*aspect/IW;
+  if (w > 1){ w = 1; h = IW/aspect/IH; }
+  if (h > 1){ h = 1; w = IH*aspect/IW; }
+  var cx = (u[0]+u[2])/2, cy = (u[1]+u[3])/2;
+  var x0 = Math.min(Math.max(cx - w/2, 0), 1 - w), y0 = Math.min(Math.max(cy - h/2, 0), 1 - h);
+  return [x0, y0, x0 + w, y0 + h];
 }
-function code(o){ return o.k + "-" + o.g + "-" + o.c + (C[o.k].retro ? "-" + (o.o || "o") : ""); }
-function parse(s){ var p = String(s).split("-"); return {k:p[0], g:p[1], c:p[2], o:p[3]}; }
-function describe(o){ return COLOR[o.c] + " " + CUT[o.g]; }
+function cropEl(name, crop, aspect, side, alt){
+  var d = document.createElement("div"); d.className = "crop"; d.style.aspectRatio = String(aspect);
+  var im = new Image(); im.src = "img/" + name + ".jpg"; im.alt = alt || ""; im.decoding = "async";
+  var w = crop[2]-crop[0], h = crop[3]-crop[1];
+  im.style.width = (100/w) + "%"; im.style.left = (-crop[0]/w*100) + "%"; im.style.top = (-crop[1]/h*100) + "%";
+  d.appendChild(im);
+  if (side){ var t = document.createElement("span"); t.className = "side mono"; t.textContent = side === "f" ? "FRONT" : "BACK"; d.appendChild(t); }
+  return d;
+}
+function boxAspect(){
+  var w = Math.min(window.innerWidth, 520) - 32 - 16;
+  var h = (window.innerHeight - 320) / 2;
+  return Math.max(1.15, Math.min(2.1, w / Math.max(h, 120)));
+}
 
 function rnd(a){ return a[Math.floor(Math.random()*a.length)]; }
 function shuffle(a){ a = a.slice(); for (var i = a.length-1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function cutFor(k){ return C[k].crewOnly ? "crew" : rnd(["qz","crew"]); }
-function item(k, g, c, o){ return {k:k, g:g, c:c, o: C[k].retro ? (o || "o") : undefined}; }
-
-// One session: about 19 pairs, each pair differs in exactly one thing.
-function plan(){
-  var qs = [];
-  // retro round: every lockup against every other, plus the outline twice
-  [["RW","RC"],["RC","RF"],["RW","RF"]].forEach(function(p, i){
-    var g = rnd(["qz","crew"]), c = rnd(["cream","navy"]);
-    qs.push({id:"l"+(i+1), t:"lockup", a:item(p[0],g,c,"o"), b:item(p[1],g,c,"o")});
-  });
-  shuffle(RETRO).slice(0,2).forEach(function(k, i){
-    var g = rnd(["qz","crew"]), c = rnd(["cream","navy"]);
-    qs.push({id:"o"+(i+1), t:"outline", a:item(k,g,c,"o"), b:item(k,g,c,"1")});
-  });
-  // design pairs: balanced draw from every concept pair except retro vs retro (covered above)
+function balancedPairs(keys, n){
   var pool = [];
-  for (var i = 0; i < KEYS.length; i++) for (var j = i+1; j < KEYS.length; j++){
-    if (C[KEYS[i]].retro && C[KEYS[j]].retro) continue;
-    pool.push([KEYS[i], KEYS[j]]);
-  }
-  pool = shuffle(pool);
-  var seen = {}; KEYS.forEach(function(k){ seen[k] = 0; });
-  for (var n = 0; n < 10; n++){
+  for (var i = 0; i < keys.length; i++) for (var j = i+1; j < keys.length; j++) pool.push([keys[i], keys[j]]);
+  pool = shuffle(pool); var seen = {}; keys.forEach(function(k){ seen[k] = 0; }); var out = [];
+  for (var m = 0; m < n && pool.length; m++){
     pool.sort(function(x, y){ return (seen[x[0]] + seen[x[1]]) - (seen[y[0]] + seen[y[1]]); });
-    var p = pool.shift(); seen[p[0]]++; seen[p[1]]++;
-    var g = (C[p[0]].crewOnly || C[p[1]].crewOnly) ? "crew" : rnd(["qz","crew"]);
-    var c = rnd(["cream","navy"]);
-    qs.push({id:"d"+(n+1), t:"design", a:item(p[0],g,c,"o"), b:item(p[1],g,c,"o")});
+    var p = pool.shift(); seen[p[0]]++; seen[p[1]]++; out.push(p);
   }
-  // cut, twice on different designs
-  shuffle(KEYS.filter(function(k){ return !C[k].crewOnly; })).slice(0,2).forEach(function(k, i){
-    var c = rnd(["cream","navy"]);
-    qs.push({id:"g"+(i+1), t:"garment", a:item(k,"qz",c,"o"), b:item(k,"crew",c,"o")});
-  });
-  // color, twice on different designs
-  shuffle(KEYS).slice(0,2).forEach(function(k, i){
-    var g = cutFor(k);
-    qs.push({id:"c"+(i+1), t:"color", a:item(k,g,"cream","o"), b:item(k,g,"navy","o")});
-  });
-  return shuffle(qs).map(function(q){ return {q:q, flip: Math.random() < .5}; });
+  return out;
 }
 
-var TYPES = {
-  design:  {title:"Which would you wear?",            hint:"Same cut, same color. Only the <span class=mono>design</span> changes."},
-  lockup:  {title:"Which version of the retro logo?", hint:"Same retro logo. Only the <span class=mono>text with it</span> changes.", tag:"RETRO ROUND"},
-  outline: {title:"Outline or no outline?",           hint:"Same logo. Only the <span class=mono>red outline</span> changes.", tag:"RETRO ROUND"},
-  garment: {title:"Quarter zip or crewneck?",         hint:"Same design. Only the <span class=mono>cut</span> changes."},
-  color:   {title:"Cream or navy?",                   hint:"Same sweater. Only the <span class=mono>color</span> changes."}
-};
-function caption(t, o){
-  if (t === "design" || t === "lockup") return [C[o.k].label, describe(o)];
-  if (t === "outline") return [o.o === "1" ? "One color" : "Red outline", C[o.k].short + ", " + CUT[o.g]];
-  if (t === "garment") return [o.g === "qz" ? "Quarter zip" : "Crewneck", C[o.k].short + ", " + o.c];
-  return [COLOR[o.c], C[o.k].short + ", " + CUT[o.g]];
+// ---------- the four rounds. Every question changes one thing and says what stays the same. ----------
+var ROUNDS = ["Retro logo details", "Front design", "Back design", "Color and cut"];
+var ans = {};
+function pickOf(id){ var v = ans[id]; return v && v !== "none" ? parse(v) : null; }
+function favRetro(){
+  var w = {RW:0, RC:0, RF:0};
+  ["l1","l2","l3"].forEach(function(id){ var p = pickOf(id); if (p && w[p.k] != null) w[p.k]++; });
+  var mx = Math.max(w.RW, w.RC, w.RF);
+  return rnd(RETRO.filter(function(k){ return w[k] === mx; }));
+}
+function outlineFor(g){ var p = pickOf(g === "qz" ? "o1" : "o2"); return p ? p.o : "o"; }
+function rankFrom(ids, keyOf, keys){
+  var s = {}; keys.forEach(function(k){ s[k] = {w:0, l:0, r:Math.random()}; });
+  ids.forEach(function(id){
+    var v = ans[id], q = qById[id]; if (!v || v === "none" || !q) return;
+    var p = parse(v), a = keyOf(q.a), b = keyOf(q.b), win = keyOf(p), lose = win === a ? b : a;
+    if (s[win]) s[win].w++; if (s[lose]) s[lose].l++;
+  });
+  return keys.slice().sort(function(x, y){ return (s[y].w - s[y].l) - (s[x].w - s[x].l) || s[y].w - s[x].w || s[y].r - s[x].r; });
+}
+function guessFronts(){ return rankFrom(["f1","f2","f3","f4","f5","f6"], function(it){ return fam(it.k); }, FAM); }
+function guessBacks(){ return rankFrom(["b1","b2","b3","b4","b5","b6"], function(it){ return it.k; }, BKK); }
+function frontItem(f, g, c){ return f === "RETRO" ? (function(v){ return mk("f", v, g, c, outlineFor(mk("f", v, g, c).g)); })(retroPick) : mk("f", f, g, c); }
+var retroPick = "RC";
+
+function round(n){
+  var out = [];
+  if (n === 0){
+    [["RW","RC"],["RC","RF"],["RW","RF"]].forEach(function(p, i){
+      var g = rnd(["qz","crew"]), c = rnd(["cream","navy"]);
+      out.push({id:"l"+(i+1), t:"version", s:"f", a:mk("f",p[0],g,c,"o"), b:mk("f",p[1],g,c,"o"),
+        title:"Which version of the retro logo?", same:[COLOR[c], CUT[g], "Red outline"], diff:"Logo version"});
+    });
+    [["o1","qz"],["o2","crew"]].forEach(function(x){
+      var k = rnd(RETRO), c = rnd(["cream","navy"]);
+      out.push({id:x[0], t:"outline", s:"f", a:mk("f",k,x[1],c,"o"), b:mk("f",k,x[1],c,"1"),
+        title:"Red outline or no outline?", same:[COLOR[c], CUT[x[1]], FR[k].ver, "Logo " + SIZE[x[1]]], diff:"Red outline"});
+    });
+  }
+  if (n === 1){
+    retroPick = favRetro();
+    balancedPairs(FAM, 6).forEach(function(p, i){
+      var g = (p[0] === "PRE" || p[1] === "PRE") ? "crew" : rnd(["qz","crew"]), c = rnd(["cream","navy"]);
+      out.push({id:"f"+(i+1), t:"front", s:"f", a:frontItem(p[0],g,c), b:frontItem(p[1],g,c),
+        title:"Which front would you wear?", same:[COLOR[c], CUT[g], "Same back"], diff:"Front design"});
+    });
+  }
+  if (n === 2){
+    balancedPairs(BKK, 6).forEach(function(p, i){
+      var g = rnd(["qz","crew"]), c = rnd(["cream","navy"]);
+      out.push({id:"b"+(i+1), t:"back", s:"b", a:mk("b",p[0],g,c), b:mk("b",p[1],g,c),
+        title:"Which back would you wear?", same:[COLOR[c], CUT[g], "Same front"], diff:"Back design"});
+    });
+  }
+  if (n === 3){
+    var gf = guessFronts(), gb = guessBacks();
+    var f1 = gf[0], b1 = gb[0] === "BLANK" ? gb[1] : gb[0];
+    var fg = rnd(["qz","crew"]);
+    var fa = frontItem(f1, fg, "cream"), fb = frontItem(f1, fg, "navy");
+    out.push({id:"c1", t:"color", s:"f", a:fa, b:fb, title:"Cream or navy?", same:[CUT[fa.g], FAMLABEL[f1] + " front"], diff:"Color"});
+    var bg = rnd(["qz","crew"]);
+    out.push({id:"c2", t:"color", s:"b", a:mk("b",b1,bg,"cream"), b:mk("b",b1,bg,"navy"), title:"Cream or navy?", same:[CUT[bg], BK[b1].label + " on the back"], diff:"Color"});
+    var cutF = gf.filter(function(k){ return k !== "PRE"; });
+    [cutF[0], cutF[1]].forEach(function(f, i){
+      var c = rnd(["cream","navy"]);
+      out.push({id:"g"+(i+1), t:"cut", s:"f", a:frontItem(f,"qz",c), b:frontItem(f,"crew",c), title:"Quarter zip or crewneck?", same:[COLOR[c], FAMLABEL[f] + " front"], diff:"Cut"});
+    });
+  }
+  var flipped = shuffle(out).map(function(q){ q.round = n; qById[q.id] = q; return {q:q, flip: Math.random() < .5}; });
+  return flipped;
+}
+var qById = {};
+function caption(q, it){
+  if (q.t === "version") return FR[it.k].ver;
+  if (q.t === "outline") return it.o === "1" ? "No outline" : "Red outline";
+  if (q.t === "front") return label(it);
+  if (q.t === "back") return label(it);
+  if (q.t === "color") return COLOR[it.c];
+  return CUT[it.g];
 }
 var WTP = [
   {v:"yes_40", t:"Yes, at up to $40"},
@@ -233,7 +309,6 @@ var voter = sget("waiac_merch_voter");
 if (!voter || !/^[a-z0-9-]{8,64}$/.test(voter)) { voter = newId().toLowerCase(); sset("waiac_merch_voter", voter); }
 if (params.get("test")) voter = ("test-" + voter).slice(0,64);
 
-// sending, with a small retry queue
 var queue = [];
 var statusEl = document.getElementById("status");
 function flush(){
@@ -249,56 +324,45 @@ function send(q, pick, other, pos){
 }
 
 // state
-var seq = [], idx = 0, ans = {}, busy = false, stage = "intro";
-function totalSteps(){ return seq.length + 2; }
+var seq = [], idx = 0, roundNo = 0, busy = false, stage = "intro";
+var TOTAL_Q = 21;
 var epochEl = document.getElementById("epoch");
 function setEpoch(n){
   if (n == null){ epochEl.innerHTML = ""; return; }
-  var tot = totalSteps();
+  var tot = TOTAL_Q + 2;
   epochEl.innerHTML = "EPOCH " + n + " / " + tot + ' <span class="bar"><i style="width:' + Math.round(100*n/tot) + '%"></i></span>';
 }
 var view = document.getElementById("view");
 var backBtn = document.getElementById("back");
 backBtn.addEventListener("click", function(){
   if (busy) return;
-  if (stage === "rank") { idx = seq.length - 1; renderQ(); return; }
-  if (stage === "wtp") { renderRank(); return; }
+  if (stage === "guess") { idx = seq.length - 1; renderQ(); return; }
+  if (stage === "rankf") { renderGuess(); return; }
+  if (stage === "rankb") { renderRank("f"); return; }
+  if (stage === "wtp") { renderGuess(); return; }
   if (stage === "note") { renderWtp(); return; }
   if (idx > 0) { idx--; renderQ(); }
 });
 function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
-function start(){ seq = plan(); idx = 0; ans = {}; renderQ(); }
+function start(){ ans = {}; qById = {}; roundNo = 0; seq = round(0); idx = 0; renderQ(); }
 
 function renderIntro(){
   stage = "intro"; setEpoch(null); backBtn.hidden = true;
   view.innerHTML = "";
   var peek = el("div", "peek");
-  [item("MOD","qz","navy"), item("RC","crew","cream","o"), item("PRE","crew","navy"), item("BIG","crew","cream")].forEach(function(o){
-    var i = new Image(); i.src = imgs(o)[0]; i.alt = C[o.k].label; peek.appendChild(i);
+  [mk("f","RC","crew","cream"), mk("b","NET","qz","navy"), mk("f","PRE","crew","navy"), mk("b","BIGBACK","crew","cream")].forEach(function(it){
+    var n = fname(it); peek.appendChild(cropEl(n, cropFor([n], 1.25, 0.5), 1.25, it.s, label(it)));
   });
-  var go = el("button", "cta", "Start"); go.type = "button";
-  go.addEventListener("click", start);
+  var go = el("button", "cta", "Start"); go.type = "button"; go.addEventListener("click", start);
   view.append(
     el("h1", null, "Pick our merch<span class=dot>.</span>"),
-    el("p", "lead", "Eleven designs, two colors, quarter zip or crewneck. Help us find the one people will actually wear."),
+    el("p", "lead", "We mocked up 16 options. Help us find the one people will actually wear."),
     peek,
     el("ul", "how",
-      "<li><b>1</b><span>You'll see two sweaters at a time. Tap the one you'd rather wear.</span></li>" +
-      "<li><b>2</b><span>Each pair differs in just one thing: the design, the cut, the color or a logo detail.</span></li>" +
-      "<li><b>3</b><span>About 20 taps, then your top 3. Around 90 seconds, anonymous, and every tap saves.</span></li>"),
-    go,
-    el("p", "fine", "Pre-orders open after the vote."));
-}
-
-function optionButton(q, o){
-  var b = el("button", "opt"); b.type = "button";
-  var im = imgs(o), cap = caption(q.t, o);
-  var f = new Image(); f.src = im[0]; f.alt = describe(o) + ", front"; f.decoding = "async";
-  var k = new Image(); k.src = im[1]; k.alt = describe(o) + ", back"; k.decoding = "async";
-  var c = el("div", "cap"); var s = el("strong"); s.textContent = cap[0]; var d = el("span"); d.textContent = cap[1];
-  c.append(s, d); b.append(f, k, c);
-  b.setAttribute("aria-label", cap[0] + ", " + cap[1]);
-  return b;
+      "<li><b>1</b><span>Two options at a time. Tap the one you'd rather wear.</span></li>" +
+      "<li><b>2</b><span>Everything else stays the same; we show you the one thing that changes.</span></li>" +
+      "<li><b>3</b><span>Four short rounds: retro logo details, front, back, then color and cut. About 2 minutes, anonymous.</span></li>"),
+    go, el("p", "fine", "At the end we'll guess your favorites. Pre-orders open after the vote."));
 }
 
 function renderQ(){
@@ -307,10 +371,26 @@ function renderQ(){
   setEpoch(idx + 1); backBtn.hidden = idx === 0;
   view.innerHTML = "";
   var w = el("div", "q");
-  if (TYPES[q.t].tag) w.append(el("div", "tag mono", TYPES[q.t].tag));
-  w.append(el("div", "qtitle", TYPES[q.t].title), el("p", "hint", TYPES[q.t].hint));
+  w.append(el("div", "tag mono", "ROUND " + (q.round + 1) + " OF 4 · " + ROUNDS[q.round].toUpperCase()), el("div", "qtitle", q.title));
+  var held = el("div", "held");
+  held.append(el("span", "lbl", "Same:"));
+  q.same.forEach(function(s){ var c = el("span", "chip"); c.textContent = s; held.append(c); });
+  held.append(el("span", "lbl", " Changes:"));
+  var d = el("span", "diff"); d.textContent = q.diff; held.append(d);
+  w.append(held);
   var first = it.flip ? q.b : q.a, second = it.flip ? q.a : q.b;
-  var b1 = optionButton(q, first), b2 = optionButton(q, second);
+  var aspect = boxAspect();
+  var crop = q.t === "cut" ? cropFor([fname(first), fname(second)], aspect, 0.7, [[0.5,0.14],[0.5,0.45]])
+                           : cropFor([fname(first), fname(second)], aspect, 0.46);
+  function box(o){
+    var b = el("button", "opt"); b.type = "button";
+    var cap = caption(q, o);
+    b.append(cropEl(fname(o), crop, aspect, q.s, cap));
+    var c = el("span", "cap"); c.textContent = cap; b.append(c);
+    b.setAttribute("aria-label", cap);
+    return b;
+  }
+  var b1 = box(first), b2 = box(second);
   if (ans[q.id] === code(first)) b1.classList.add("picked");
   if (ans[q.id] === code(second)) b2.classList.add("picked");
   function choose(btn, other, o, oo, pos){
@@ -325,65 +405,114 @@ function renderQ(){
   skip.addEventListener("click", function(){ if (busy) return; busy = true; ans[q.id] = "none"; send(q.id, "none", null, null); next(); });
   w.append(b1, el("div", "or mono", "OR"), b2, skip);
   view.append(w); window.scrollTo(0, 0);
-  var nx = seq[idx+1]; if (nx){ imgs(nx.q.a).concat(imgs(nx.q.b)).forEach(function(s){ var i = new Image(); i.src = s; }); }
+  var nx = seq[idx+1]; if (nx){ [nx.q.a, nx.q.b].forEach(function(o){ var i = new Image(); i.src = "img/" + fname(o) + ".jpg"; }); }
 }
-function next(){ if (idx < seq.length - 1){ idx++; renderQ(); } else renderRank(); }
+function next(){
+  if (idx < seq.length - 1){ idx++; renderQ(); return; }
+  if (roundNo < 3){
+    roundNo++;
+    // rounds 2 to 4 are built from the answers so far (your retro version, your top front and back)
+    seq = seq.slice(0, idx + 1).concat(round(roundNo));
+    idx++; renderQ(); return;
+  }
+  renderGuess();
+}
 
-function renderRank(){
-  stage = "rank"; busy = false;
-  setEpoch(seq.length + 1); backBtn.hidden = false;
+function sweaterCards(fk, bk){
+  var st = style();
+  var f = frontItem(fk, st.g, st.c);
+  var b = bk ? mk("b", bk, f.g, st.c) : null;
+  [f, b].forEach(function(o){
+    if (!o) return;
+    var n = fname(o), card = el("div", "result");
+    card.append(cropEl(n, cropFor([n], 1.8, 0.6), 1.8, o.s, label(o)));
+    var p = el("p"); p.textContent = label(o) + " · " + COLOR[o.c] + " " + CUT[o.g].toLowerCase();
+    card.append(p); view.append(card);
+  });
+}
+function style(){
+  var t = {qz:0, crew:0, cream:0, navy:0};
+  ["g1","g2","c1","c2"].forEach(function(id){ var p = pickOf(id); if (!p) return; if (id[0] === "g") t[p.g]++; else t[p.c]++; });
+  return {g: t.crew > t.qz ? "crew" : "qz", c: t.cream > t.navy ? "cream" : "navy"};
+}
+function topList(title, keys, labels){
+  var d = el("div", "tops"); d.append(el("b", null, title));
+  var ol = el("ol"); keys.slice(0,3).forEach(function(k){ var li = el("li"); li.textContent = labels(k); ol.append(li); });
+  d.append(ol); return d;
+}
+function retroLabel(k){ return k === "RETRO" ? FR[retroPick].label + (outlineFor(style().g) === "1" ? ", no outline" : ", red outline") : FAMLABEL[k]; }
+
+function renderGuess(){
+  stage = "guess"; busy = false; setEpoch(TOTAL_Q + 1); backBtn.hidden = false;
   view.innerHTML = "";
-  var order = ans.top3 ? ans.top3.split(">") : [];
+  var gf = guessFronts(), gb = guessBacks();
+  ans.guessf = gf.slice(0,3).join(">"); ans.guessb = gb.slice(0,3).join(">");
+  view.append(el("div", "tag mono", "OUR GUESS"), el("h1", null, "Here's what we think you'd wear<span class=dot>.</span>"));
+  sweaterCards(gf[0], gb[0]);
+  view.append(topList("Your top fronts (our guess)", gf, retroLabel), topList("Your top backs (our guess)", gb, function(k){ return BK[k].label; }));
+  var row = el("div", "row");
+  var no = el("button", "ghost", "Not quite"); no.type = "button";
+  var yes = el("button", "cta", "Yes, that's it"); yes.type = "button";
+  yes.addEventListener("click", function(){ if (busy) return; busy = true; send("guessf", ans.guessf); send("guessb", ans.guessb); send("guessok", "yes"); ans.guessok = "yes"; renderWtp(); });
+  no.addEventListener("click", function(){ if (busy) return; send("guessf", ans.guessf); send("guessb", ans.guessb); send("guessok", "no"); ans.guessok = "no"; renderRank("f"); });
+  row.append(no, yes); view.append(row); window.scrollTo(0, 0);
+}
+
+function renderRank(side){
+  stage = side === "f" ? "rankf" : "rankb"; busy = false; backBtn.hidden = false;
+  view.innerHTML = "";
+  var keyAns = side === "f" ? "topf" : "topb";
+  var order = ans[keyAns] ? ans[keyAns].split(">") : [];
+  var keys = side === "f" ? FAM : BKK;
+  var shown = shuffle(keys);
   var w = el("div", "q");
-  w.append(el("div", "qtitle", "Now pick your top 3, in order."), el("p", "hint", "Tap your favorite first. Tap again to undo."));
-  var grid = el("div", "rankgrid"), cards = {};
-  var showOrder = sget("waiac_rank_order");
-  var keys = showOrder && showOrder.split(",").length === KEYS.length ? showOrder.split(",") : shuffle(KEYS);
-  sset("waiac_rank_order", keys.join(","));
-  keys.forEach(function(k){
-    var o = item(k, C[k].show, "navy", "o");
+  w.append(el("div", "tag mono", side === "f" ? "FIX OUR GUESS · THE FRONT" : "FIX OUR GUESS · THE BACK"),
+           el("div", "qtitle", side === "f" ? "Tap your top 3 fronts, in order." : "Tap your top 3 backs, in order."),
+           el("p", "small", "Favorite first. Tap again to undo. Scroll to see all " + keys.length + "."));
+  var list = el("div", "ranklist"), cards = {};
+  var st = style();
+  shown.forEach(function(k){
+    var o = side === "f" ? frontItem(k, k === "PRE" ? "crew" : "crew", "navy") : mk("b", k, "crew", "navy");
+    var n = fname(o);
     var b = el("button", "rk"); b.type = "button";
-    var im = imgs(o);
-    var f = new Image(); f.src = im[0]; f.alt = C[k].label + ", front";
-    var bk = new Image(); bk.src = im[1]; bk.alt = C[k].label + ", back";
-    var nm = el("span"); nm.textContent = C[k].label;
     var num = el("i", "num");
-    b.append(num, f, bk, nm);
+    var nm = el("span", "nm"); nm.textContent = side === "f" ? retroLabel(k) : BK[k].label;
+    b.append(num, cropEl(n, cropFor([n], 2, 0.55, null, 0.07), 2, side, nm.textContent), nm);
     b.addEventListener("click", function(){
       var at = order.indexOf(k);
       if (at > -1) order.splice(at, 1); else if (order.length < 3) order.push(k);
       paint();
     });
-    cards[k] = b; grid.append(b);
+    cards[k] = b; list.append(b);
   });
-  var dock = el("div", "dock"); var inner = el("div", "inner");
-  var go = el("button", "cta", "Next"); go.type = "button";
+  var dock = el("div", "dock"), inner = el("div", "inner"), go = el("button", "cta"); go.type = "button";
   inner.append(go); dock.append(inner);
   function paint(){
-    keys.forEach(function(k){ var at = order.indexOf(k); cards[k].classList.toggle("on", at > -1); cards[k].firstChild.textContent = at > -1 ? at + 1 : ""; });
+    shown.forEach(function(k){ var at = order.indexOf(k); cards[k].classList.toggle("on", at > -1); cards[k].firstChild.textContent = at > -1 ? String(at + 1) : ""; });
     go.disabled = order.length === 0;
     go.textContent = order.length === 3 ? "Next" : order.length === 0 ? "Pick up to 3" : "Next (" + order.length + " picked)";
   }
   go.addEventListener("click", function(){
     if (!order.length || busy) return; busy = true;
-    ans.top3 = order.join(">"); send("top3", ans.top3, null, null); renderWtp();
+    ans[keyAns] = order.join(">"); send(keyAns, ans[keyAns]);
+    if (side === "f") renderRank("b"); else renderWtp();
   });
-  w.append(grid); view.append(w, dock); paint(); window.scrollTo(0, 0);
+  w.append(list); view.append(w, dock); paint(); window.scrollTo(0, 0);
 }
 
 function renderWtp(){
   stage = "wtp"; busy = false;
-  setEpoch(totalSteps()); backBtn.hidden = false;
+  setEpoch(TOTAL_Q + 2); backBtn.hidden = false;
   view.innerHTML = "";
   var w = el("div", "q");
-  w.append(el("div", "qtitle", "Would you order your favorite?"), el("p", "hint", "Rough price range is fine. This tells us how many to make."));
+  w.append(el("div", "qtitle", "Would you order your favorite?"), el("p", "small", "Rough price range is fine. This tells us how many to make."));
   var box = el("div", "choices");
   WTP.forEach(function(c){
     var b = el("button", "choice"); b.type = "button"; b.textContent = c.t;
     if (ans.wtp === c.v) b.classList.add("picked");
     b.addEventListener("click", function(){
       if (busy) return; busy = true;
-      b.classList.add("picked"); ans.wtp = c.v; send("wtp", c.v, null, null);
+      b.classList.add("picked"); ans.wtp = c.v; send("wtp", c.v);
       setTimeout(renderNote, 250);
     });
     box.append(b);
@@ -393,48 +522,29 @@ function renderWtp(){
 
 function renderNote(){
   stage = "note"; busy = false;
-  setEpoch(totalSteps()); backBtn.hidden = false;
+  setEpoch(TOTAL_Q + 2); backBtn.hidden = false;
   view.innerHTML = "";
   var w = el("div", "q");
-  w.append(el("div", "qtitle", "Anything we missed?"), el("p", "hint", "Optional. A hoodie, a color, a slogan, a size note."));
+  w.append(el("div", "qtitle", "Anything we missed?"), el("p", "small", "Optional. A hoodie, a color, a slogan, a size note."));
   var ta = el("textarea"); ta.maxLength = 300; ta.placeholder = "e.g. would buy the retro one as a hoodie"; ta.setAttribute("aria-label", "Anything we missed");
   var row = el("div", "row");
   var skip = el("button", "ghost", "Skip"); skip.type = "button";
   var go = el("button", "cta", "Done"); go.type = "button";
   skip.addEventListener("click", finish);
-  go.addEventListener("click", function(){ var v = ta.value.trim(); if (v) send("note", v, null, null); finish(); });
+  go.addEventListener("click", function(){ var v = ta.value.trim(); if (v) send("note", v); finish(); });
   row.append(skip, go); w.append(ta, row); view.append(w); window.scrollTo(0, 0);
-}
-
-function style(){
-  var tally = {qz:0, crew:0, cream:0, navy:0, o:0, "1":0};
-  Object.keys(ans).forEach(function(id){
-    var v = ans[id]; if (!v || v === "none" || v.indexOf("-") < 0) return;
-    var o = parse(v);
-    if (id[0] === "g") tally[o.g]++;
-    if (id[0] === "c") tally[o.c]++;
-    if (id[0] === "o") tally[o.o]++;
-  });
-  return {g: tally.crew > tally.qz ? "crew" : "qz", c: tally.cream > tally.navy ? "cream" : "navy", o: tally["1"] > tally.o ? "1" : "o"};
 }
 
 function finish(){
   stage = "done"; flush(); sset("waiac_merch_done", "1");
   setEpoch(null); backBtn.hidden = true;
   view.innerHTML = "";
-  var st = style();
-  view.append(el("h1", null, "Thanks<span class=dot>.</span> Your top 3:"));
-  (ans.top3 ? ans.top3.split(">") : []).forEach(function(k, i){
-    var o = item(k, C[k].crewOnly ? "crew" : st.g, st.c, st.o);
-    var card = el("div", "result"), row = el("div", "imgs");
-    imgs(o).forEach(function(s, j){ var im = new Image(); im.src = s; im.alt = C[k].label + (j ? ", back" : ", front"); row.append(im); });
-    var p = el("p"); var b = el("b"); b.textContent = String(i + 1);
-    p.append(b, document.createTextNode(C[k].label + ", " + describe(o).toLowerCase()));
-    card.append(row, p); view.append(card);
-  });
-  view.append(el("p", "done-note", "Shown in the cut and color your taps leaned toward. Pre-orders open once the vote closes; watch the WAIAC WhatsApp."));
-  var again = el("button", "skip", "Change my answers"); again.type = "button";
-  again.addEventListener("click", start);
+  var tf = ans.topf ? ans.topf.split(">") : (ans.guessf || "").split(">").filter(Boolean);
+  var tb = ans.topb ? ans.topb.split(">") : (ans.guessb || "").split(">").filter(Boolean);
+  view.append(el("h1", null, "Thanks<span class=dot>.</span> Your sweater:"));
+  if (tf.length) sweaterCards(tf[0], tb[0]);
+  view.append(el("p", "done-note", "Pre-orders open once the vote closes; watch the WAIAC WhatsApp."));
+  var again = el("button", "skip", "Change my answers"); again.type = "button"; again.addEventListener("click", start);
   view.append(again); window.scrollTo(0, 0);
 }
 
@@ -449,14 +559,13 @@ function loadAll(){
   return get(0);
 }
 function pct(a, b){ return b ? Math.round(100*a/b) : 0; }
-function barRow(label, n, d, right){
+function barRow(lab, n, d, right){
   var r = el("div", "rrow");
-  var l = el("div"); l.textContent = label;
+  var l = el("div"); l.textContent = lab;
   var b = el("div", "rbar"); var i = el("i"); i.style.width = Math.max(0, Math.min(100, d ? 100*n/d : 0)) + "%"; b.append(i);
   var v = el("div", "rnum"); v.textContent = right != null ? right : pct(n, d) + "% (" + n + "/" + d + ")";
   r.append(l, b, v); return r;
 }
-function nums(k){ var n = C[k].num; return [n.qz, n.crew].filter(function(x){ return x && x.indexOf("*") < 0; }).sort().join("/") + " "; }
 function bradleyTerry(comps, keys){
   var w = {}, wins = {}, N = {};
   keys.forEach(function(k){ w[k] = 1; wins[k] = 0; });
@@ -464,7 +573,7 @@ function bradleyTerry(comps, keys){
   for (var it = 0; it < 300; it++){
     var nw = {};
     keys.forEach(function(i){
-      var den = 1/(w[i] + 1), num = wins[i] + 0.5;   // light prior: half a win against an average design
+      var den = 1/(w[i] + 1), num = wins[i] + 0.5;
       Object.keys(N).forEach(function(key){ var p = key.split("|"); if (p[0] === i) den += N[key]/(w[i] + w[p[1]]); else if (p[1] === i) den += N[key]/(w[i] + w[p[0]]); });
       nw[i] = num/den;
     });
@@ -485,85 +594,80 @@ function renderResults(){
     rows.forEach(function(r){ latest[r.voter + "|" + r.q] = r; });
     var A = {}; Object.keys(latest).forEach(function(k){ var r = latest[k]; (A[r.voter] = A[r.voter] || {})[r.q] = r; });
     var voters = Object.keys(A);
-    var finished = voters.filter(function(v){ return A[v].top3 || A[v].wtp; }).length;
-    info.textContent = "Updated " + new Date().toLocaleString() + ". Latest answer per person counts. Numbers are the PDF options (* = moved to the other cut for the poll).";
+    var finished = voters.filter(function(v){ return A[v].guessok || A[v].wtp; }).length;
+    info.textContent = "Updated " + new Date().toLocaleString() + ". Latest answer per person counts. Numbers are the PDF options.";
     var kp = el("div", "kpis");
     [[voters.length,"people started"],[finished,"reached the end"],[rows.length,"taps"]].forEach(function(x){ var d = el("div","kpi"); var b = el("b"); b.textContent = x[0]; var s = el("span"); s.textContent = x[1]; d.append(b, s); kp.append(d); });
     view.append(kp);
+    function each(prefix, fn){ voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){ if (q[0] === prefix && /^[a-z]\d+$/.test(q)){ var r = A[v][q]; if (r.pick === "none" || !r.other) return; var a = parse(r.pick), b = parse(r.other); if (a && b) fn(a, b, v); } }); }); }
+    var dpos = [0,0];
+    voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){ var r = A[v][q]; if (r.other && (r.pos === 0 || r.pos === 1)) dpos[r.pos]++; }); });
+    function sec(t){ var s = el("section", "rsec"); s.append(el("h2", null, t)); view.append(s); return s; }
+    function tally(prefix, field, keys, filter){ var t = {}, n = 0; keys.forEach(function(k){ t[k] = 0; }); each(prefix, function(a, b){ if (filter && !filter(a)) return; if (t[a[field]] != null){ t[a[field]]++; n++; } }); return {t:t, n:n}; }
 
-    // explicit top 3
-    var first = {}, borda = {}, nTop = 0; KEYS.forEach(function(k){ first[k] = 0; borda[k] = 0; });
-    voters.forEach(function(v){ var r = A[v].top3; if (!r) return; nTop++; r.pick.split(">").forEach(function(k, i){ if (first[k] == null) return; if (i === 0) first[k]++; borda[k] += 3 - i; }); });
-    var s0 = el("section", "rsec"); s0.append(el("h2", null, "Top 3 picks (3 points for 1st, 2 for 2nd, 1 for 3rd)"));
-    var maxB = Math.max.apply(null, KEYS.map(function(k){ return borda[k]; }).concat([1]));
-    KEYS.slice().sort(function(a,b){ return borda[b] - borda[a]; }).forEach(function(k){ s0.append(barRow(nums(k) + C[k].short, borda[k], maxB, borda[k] + " pts, " + first[k] + " #1")); });
-    s0.append(el("p", "small", nTop + " people ranked."));
-    view.append(s0);
-
-    // pairwise strength, all design and retro-version pairs
-    var comps = [], wins = {}, apps = {}, dpos = [0,0];
-    KEYS.forEach(function(k){ wins[k] = 0; apps[k] = 0; });
-    voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){
-      var r = A[v][q]; if (!/^[dlogc]\d+$/.test(q) || r.pick === "none" || !r.other) return;
-      if (r.pos === 0 || r.pos === 1) dpos[r.pos]++;
-      if (q[0] !== "d" && q[0] !== "l") return;
-      var a = parse(r.pick).k, b = parse(r.other).k; if (!C[a] || !C[b]) return;
-      comps.push([a, b]); wins[a]++; apps[a]++; apps[b]++;
-    }); });
-    var bt = bradleyTerry(comps, KEYS);
-    var s1 = el("section", "rsec"); s1.append(el("h2", null, "Head-to-head strength (chance to beat an average design)"));
-    KEYS.slice().sort(function(a,b){ return bt[b] - bt[a]; }).forEach(function(k){ var p = Math.round(100*bt[k]/(bt[k]+1)); s1.append(barRow(nums(k) + C[k].short, p, 100, p + "% · " + wins[k] + "/" + apps[k])); });
-    s1.append(el("p", "small", "Bradley-Terry fit over " + comps.length + " head-to-heads. Right column: wins / times shown."));
-    view.append(s1);
-
-    // agreement between taps and top pick
-    var agree = 0, both = 0;
-    voters.forEach(function(v){
-      if (!A[v].top3) return;
-      var w = {}; Object.keys(A[v]).forEach(function(q){ var r = A[v][q]; if ((q[0] === "d" || q[0] === "l") && r.other && r.pick !== "none"){ var k = parse(r.pick).k; w[k] = (w[k] || 0) + 1; } });
-      var ks = Object.keys(w); if (!ks.length) return; both++;
-      var mx = Math.max.apply(null, ks.map(function(k){ return w[k]; }));
-      if (w[A[v].top3.pick.split(">")[0]] === mx) agree++;
+    // round 1: retro details
+    var s1 = sec("Round 1 · Retro logo version");
+    var rv = {}, ra = {}; RETRO.forEach(function(k){ rv[k] = 0; ra[k] = 0; });
+    each("l", function(a, b){ rv[a.k]++; ra[a.k]++; ra[b.k]++; });
+    RETRO.slice().sort(function(x,y){ return rv[y]/(ra[y]||1) - rv[x]/(ra[x]||1); }).forEach(function(k){ s1.append(barRow(FR[k].nums + " " + FR[k].ver, rv[k], ra[k])); });
+    var s2 = sec("Round 1 · Red outline, by logo size and color");
+    [["All", null], ["Small logo (quarter zip)", function(a){ return a.g === "qz"; }], ["Big logo (crewneck)", function(a){ return a.g === "crew"; }], ["On cream", function(a){ return a.c === "cream"; }], ["On navy", function(a){ return a.c === "navy"; }]].forEach(function(x){
+      var r = tally("o", "o", ["o","1"], x[1]); s2.append(barRow(x[0] + ": red outline", r.t.o, r.n));
     });
-    view.append(el("p", "small", "Check: for " + pct(agree, both) + "% of " + both + " people, their #1 pick was also (tied for) their most-tapped design."));
+    var both = 0, split = 0;
+    voters.forEach(function(v){ var a = A[v].o1, b = A[v].o2; if (!a || !b || a.pick === "none" || b.pick === "none") return; var pa = parse(a.pick), pb = parse(b.pick); if (!pa || !pb) return; both++; if (pa.o === "1" && pb.o === "o") split++; });
+    s2.append(el("p", "small", both ? pct(split, both) + "% of " + both + " people want no outline on the small logo but the red outline on the big one." : "No one has answered both outline questions yet."));
 
-    // retro versions, only the dedicated retro-round pairs
-    var rw = {}, ra = {}; RETRO.forEach(function(k){ rw[k] = 0; ra[k] = 0; });
-    voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){ var r = A[v][q]; if (q[0] !== "l" || !r.other || r.pick === "none") return; var a = parse(r.pick).k, b = parse(r.other).k; if (rw[a] == null || rw[b] == null) return; rw[a]++; ra[a]++; ra[b]++; }); });
-    var sr = el("section", "rsec"); sr.append(el("h2", null, "Retro versions (retro round only)"));
-    RETRO.slice().sort(function(a,b){ return (rw[b]/(ra[b]||1)) - (rw[a]/(ra[a]||1)); }).forEach(function(k){ sr.append(barRow(nums(k) + C[k].short, rw[k], ra[k])); });
-    view.append(sr);
-
-    function split(title, prefix, field, names){
-      var s = el("section", "rsec"); s.append(el("h2", null, title));
-      var tot = {}, n = 0, twice = 0, same = 0;
-      Object.keys(names).forEach(function(k){ tot[k] = 0; });
-      voters.forEach(function(v){
-        var picks = Object.keys(A[v]).filter(function(q){ return q[0] === prefix && /^\w\d+$/.test(q); }).map(function(q){ var r = A[v][q]; return r.pick === "none" ? null : parse(r.pick)[field]; }).filter(Boolean);
-        picks.forEach(function(p){ if (tot[p] != null){ tot[p]++; n++; } });
-        if (picks.length >= 2){ twice++; if (picks[0] === picks[1]) same++; }
-      });
-      Object.keys(names).forEach(function(k){ s.append(barRow(names[k], tot[k], n)); });
-      s.append(el("p", "small", twice ? "Same answer both times: " + pct(same, twice) + "% of " + twice + " people." : "No one has answered both yet."));
-      view.append(s);
+    // rounds 2 and 3
+    function strength(title, prefix, keys, keyOf, labelOf){
+      var s = sec(title);
+      var comps = [], wins = {}, apps = {}; keys.forEach(function(k){ wins[k] = 0; apps[k] = 0; });
+      each(prefix, function(a, b){ var x = keyOf(a), y = keyOf(b); if (wins[x] == null || wins[y] == null || x === y) return; comps.push([x, y]); wins[x]++; apps[x]++; apps[y]++; });
+      var bt = bradleyTerry(comps, keys);
+      var order = keys.slice().sort(function(a,b){ return bt[b] - bt[a]; });
+      order.forEach(function(k){ var p = Math.round(100*bt[k]/(bt[k]+1)); s.append(barRow(labelOf(k), p, 100, p + "% · " + wins[k] + "/" + apps[k])); });
+      s.append(el("p", "small", "Chance to beat an average option, from " + comps.length + " head-to-heads (wins / times shown)."));
+      return order;
     }
-    split("Cut", "g", "g", {qz:"Quarter zip", crew:"Crewneck"});
-    split("Color", "c", "c", {navy:"Navy", cream:"Cream"});
-    split("Retro: red outline", "o", "o", {o:"Red outline", "1":"One color"});
+    var topF = strength("Round 2 · Front design", "f", FAM, function(a){ return fam(a.k); }, function(k){ return k === "RETRO" ? "01-06 Retro logo (each person's version)" : FR[k].nums + " " + FAMLABEL[k]; });
+    var topB = strength("Round 3 · Back design", "b", BKK, function(a){ return a.k; }, function(k){ return BK[k].nums + " " + BK[k].label; });
 
-    var s4 = el("section", "rsec"); s4.append(el("h2", null, "Would order"));
-    var wt = {}, nw = 0; WTP.forEach(function(c){ wt[c.v] = 0; });
+    // round 4
+    var s4 = sec("Round 4 · Color and cut");
+    var c = tally("c", "c", ["navy","cream"]); s4.append(barRow("Navy", c.t.navy, c.n)); s4.append(barRow("Cream", c.t.cream, c.n));
+    var cf = tally("c", "c", ["navy","cream"], function(a){ return a.s === "f"; }), cb = tally("c", "c", ["navy","cream"], function(a){ return a.s === "b"; });
+    s4.append(el("p", "small", "Navy on their favorite front: " + pct(cf.t.navy, cf.n) + "% of " + cf.n + "; on their favorite back: " + pct(cb.t.navy, cb.n) + "% of " + cb.n + "."));
+    var g = tally("g", "g", ["qz","crew"]); s4.append(barRow("Quarter zip", g.t.qz, g.n)); s4.append(barRow("Crewneck", g.t.crew, g.n));
+
+    // guesses
+    var s5 = sec("Our guess vs. what people said");
+    var ok = 0, asked = 0, firstF = {}, firstB = {};
+    voters.forEach(function(v){
+      var r = A[v].guessok; if (!r) return; asked++; if (r.pick === "yes") ok++;
+      var f = (A[v].topf || A[v].guessf || {}).pick, b = (A[v].topb || A[v].guessb || {}).pick;
+      if (f){ var k = f.split(">")[0]; firstF[k] = (firstF[k] || 0) + 1; }
+      if (b){ var k2 = b.split(">")[0]; firstB[k2] = (firstB[k2] || 0) + 1; }
+    });
+    s5.append(el("p", "small", asked ? pct(ok, asked) + "% of " + asked + " people said our guess was right." : "No one has reached the end yet."));
+    s5.append(el("h3", null, "#1 front (confirmed or corrected)"));
+    FAM.slice().sort(function(a,b){ return (firstF[b]||0) - (firstF[a]||0); }).forEach(function(k){ s5.append(barRow(k === "RETRO" ? "Retro logo" : FAMLABEL[k], firstF[k] || 0, asked)); });
+    s5.append(el("h3", null, "#1 back (confirmed or corrected)"));
+    BKK.slice().sort(function(a,b){ return (firstB[b]||0) - (firstB[a]||0); }).forEach(function(k){ s5.append(barRow(BK[k].label, firstB[k] || 0, asked)); });
+    var combo = el("p", "combo"); combo.textContent = "Leading combo: " + (topF[0] === "RETRO" ? "Retro logo" : FAMLABEL[topF[0]]) + " front, " + BK[topB[0]].label + " back, " + (c.t.navy >= c.t.cream ? "navy" : "cream") + ", " + (topF[0] === "PRE" ? "crewneck (only cut it works on)" : (g.t.qz >= g.t.crew ? "quarter zip" : "crewneck")) + ".";
+    view.append(combo);
+
+    var s6 = sec("Would order");
+    var wt = {}, nw = 0; WTP.forEach(function(x){ wt[x.v] = 0; });
     voters.forEach(function(v){ var r = A[v].wtp; if (r && wt[r.pick] != null){ wt[r.pick]++; nw++; } });
-    WTP.forEach(function(c){ s4.append(barRow(c.t.replace(", depends on the final design",""), wt[c.v], nw)); });
-    view.append(s4);
+    WTP.forEach(function(x){ s6.append(barRow(x.t.replace(", depends on the final design",""), wt[x.v], nw)); });
 
-    var s5 = el("section", "rsec"); s5.append(el("h2", null, "Notes"));
+    var s7 = sec("Notes");
     var notes = el("div", "notes"), any = false;
     voters.forEach(function(v){ var r = A[v].note; if (r){ any = true; var d = el("div"); d.textContent = r.pick; notes.append(d); } });
     if (!any) notes.append(el("p", "small", "None yet."));
-    s5.append(notes); view.append(s5);
-    view.append(el("p", "small", "Layout check: " + pct(dpos[0], dpos[0] + dpos[1]) + "% of picks were the top card (about 50% means no bias). Pairs, order and top/bottom are randomized per person."));
-  }).catch(function(){ info.textContent = "Couldn't load results. Refresh to try again."; });
+    s7.append(notes);
+    view.append(el("p", "small", "Layout check: " + pct(dpos[0], dpos[0] + dpos[1]) + "% of picks were the top card (about 50% means no bias). Pairs, colors, cuts and top/bottom are randomized per person."));
+  }).catch(function(e){ info.textContent = "Couldn't load results. Refresh to try again."; if (window.console) console.error(e); });
 }
 
 if (params.has("results")) renderResults();
