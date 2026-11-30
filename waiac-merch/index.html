@@ -121,6 +121,9 @@ textarea:focus{outline:none;border-color:var(--ink)}
 .back{font-size:20px;line-height:1;padding:2px 6px 2px 0}
 .sub{font-size:14px;color:var(--muted);margin:0 0 12px}
 .sub b{color:var(--ink);font-weight:600}
+.alt{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.altb{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
+.altb.on{border-color:var(--ink);color:var(--ink)}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 </style>
 </head>
@@ -236,7 +239,7 @@ function result(id, keyOf){
   var q = qById[id], v = ans[id]; if (!q || !v) return null;
   var a = keyOf(q.s === "b" ? q.a : q.a), b = keyOf(q.b);
   if (q.t === "combo"){ a = q.a.b.k; b = q.b.b.k; }
-  if (v === "none"){ if (!q.coin) q.coin = Math.random() < .5 ? a : b; return {w:q.coin, l: q.coin === a ? b : a}; }
+  if (v === "none" || v === "neither"){ if (!q.coin) q.coin = Math.random() < .5 ? a : b; return {w:q.coin, l: q.coin === a ? b : a}; }
   var w = q.t === "combo" ? parseBack(v).k : keyOf(parse(v));
   return {w:w, l: w === a ? b : a};
 }
@@ -516,9 +519,15 @@ function renderQ(){
   }
   b1.addEventListener("click", function(){ choose(b1, b2, cf, cs, 0); });
   b2.addEventListener("click", function(){ choose(b2, b1, cs, cf, 1); });
-  var skip = el("button", "skip", "No preference"); skip.type = "button";
-  skip.addEventListener("click", function(){ if (busy) return; busy = true; ans[q.id] = "none"; send(q.id, "none"); next(); });
-  w.append(b1, el("div", "or mono", "OR"), b2, skip);
+  var pairCode = q.t === "combo" ? code(q.a.b) + "|" + code(q.b.b) : code(q.a) + "|" + code(q.b);
+  var alt = el("div", "alt");
+  [["none","No preference"],["neither","Neither"]].forEach(function(x){
+    var b = el("button", "altb", x[1]); b.type = "button";
+    if (ans[q.id] === x[0]) b.classList.add("on");
+    b.addEventListener("click", function(){ if (busy) return; busy = true; b.classList.add("on"); ans[q.id] = x[0]; send(q.id, x[0], pairCode); setTimeout(next, 200); });
+    alt.append(b);
+  });
+  w.append(b1, el("div", "or mono", "OR"), b2, alt);
   view.append(w); window.scrollTo(0, 0);
   var nx = seq[idx+1]; if (nx && nx.q.t !== "combo"){ [nx.q.a, nx.q.b].forEach(function(o){ var i = new Image(); i.src = "img/" + fname(o) + ".jpg"; }); }
 }
@@ -710,7 +719,7 @@ function renderResults(){
     var kp = el("div", "kpis");
     [[voters.length,"people started"],[finished,"reached the end"],[rows.length,"taps"]].forEach(function(x){ var d = el("div","kpi"); var b = el("b"); b.textContent = x[0]; var s = el("span"); s.textContent = x[1]; d.append(b, s); kp.append(d); });
     view.append(kp);
-    function get(v, q){ var r = A[v][q]; if (!r || r.pick === "none" || !r.other) return null; return {p:parse(r.pick), o:parse(r.other), pb:parseBack(r.pick), ob:parseBack(r.other)}; }
+    function get(v, q){ var r = A[v][q]; if (!r || r.pick === "none" || r.pick === "neither" || !r.other) return null; return {p:parse(r.pick), o:parse(r.other), pb:parseBack(r.pick), ob:parseBack(r.other)}; }
     function each(re, fn){ voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){ if (re.test(q)){ var x = get(v, q); if (x && x.p && x.o) fn(x, v, q); } }); }); }
     var dpos = [0,0];
     voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){ var r = A[v][q]; if (r.other && (r.pos === 0 || r.pos === 1)) dpos[r.pos]++; }); });
@@ -781,6 +790,26 @@ function renderResults(){
     FAM.slice().sort(function(a,b){ return (firstF[b]||0) - (firstF[a]||0); }).forEach(function(k){ s5.append(barRow(FAMLABEL[k], firstF[k] || 0, asked)); });
     s5.append(el("h3", null, "Their #1 back"));
     BKK.slice().sort(function(a,b){ return (firstB[b]||0) - (firstB[a]||0); }).forEach(function(k){ s5.append(barRow(BK[k].label, firstB[k] || 0, asked)); });
+
+    // turned down: how often a design was in a pair where the person tapped Neither
+    var s8 = sec("Turned down (tapped Neither)");
+    var nf = {}, af = {}, nb = {}, ab = {};
+    voters.forEach(function(v){ Object.keys(A[v]).forEach(function(q){
+      var r = A[v][q]; if (!/^[a-z]\d$/.test(q) || !r.other) return;
+      var items;
+      if (r.pick === "none" || r.pick === "neither"){ var pr = r.other.split("|"); items = [parse(pr[0]), parse(pr[1])]; }
+      else if (q[0] === "k"){ items = [parseBack(r.pick), parseBack(r.other)]; }
+      else items = [parse(r.pick), parse(r.other)];
+      items.forEach(function(it){ if (!it) return;
+        if (it.s === "f"){ var k = fam(it.k); af[k] = (af[k] || 0) + 1; if (r.pick === "neither") nf[k] = (nf[k] || 0) + 1; }
+        else if (it.s === "b"){ ab[it.k] = (ab[it.k] || 0) + 1; if (r.pick === "neither") nb[it.k] = (nb[it.k] || 0) + 1; }
+      });
+    }); });
+    s8.append(el("h3", null, "Fronts"));
+    FAM.slice().sort(function(a,b){ return (nf[b]||0)/(af[b]||1) - (nf[a]||0)/(af[a]||1); }).forEach(function(k){ s8.append(barRow(FAMLABEL[k], nf[k] || 0, af[k] || 0)); });
+    s8.append(el("h3", null, "Backs"));
+    BKK.slice().sort(function(a,b){ return (nb[b]||0)/(ab[b]||1) - (nb[a]||0)/(ab[a]||1); }).forEach(function(k){ s8.append(barRow(BK[k].label, nb[k] || 0, ab[k] || 0)); });
+    s8.append(el("p", "small", "Share of the times a design was shown that the person said Neither."));
 
     var s7 = sec("Notes");
     var notes = el("div", "notes"), any = false;
