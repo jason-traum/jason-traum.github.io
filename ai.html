@@ -1301,7 +1301,6 @@ details.more > summary { padding-block: 10px; margin-block: -6px; }
 details.more[open] > summary { margin-bottom: 4px; }
 .vg-list summary, .d-tog button, .kswitch, .d-go, .cta, .chip, .kchip, .pw-sort, .pw-all, .gal-run, .gal-send, .mx-sw { min-height: 44px; box-sizing: border-box; }
 .pg-prev, .pg-next, .r-t, a.email, .h2-l, .who .sn, .mx-link { padding-block: 12px; margin-block: -12px; }
-.ez-x { padding: 6px; margin: -6px; box-sizing: content-box; }
 .tube { width: 44px; height: 44px; padding: 11px; top: 2px; right: 2px; }
 input[type="range"] { min-height: 44px; }
 .pw-seg button, .vg-mode button, .vg-find, .vg-play, .vg-in { min-height: 44px; box-sizing: border-box; }
@@ -2292,14 +2291,17 @@ details.more > p + p { margin-top: 12px; }
 @media (min-width: 960px) { .outside { grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 44px; } }
 .easel { margin: 0; display: grid; gap: 12px; }
 .ez-c { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 3px; background: var(--gal-mat); box-shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 12px 28px rgba(0, 0, 0, .35); touch-action: none; cursor: crosshair; }
-.ez-tray { display: grid; grid-template-columns: repeat(10, minmax(0, 40px)); justify-content: space-between; align-items: center; gap: 2px; }
+.ez-tray { display: grid; grid-template-columns: repeat(11, minmax(0, 40px)); justify-content: space-between; align-items: center; gap: 2px; }
 .ez-p { appearance: none; background: none; border: 0; padding: 2px; width: 100%; aspect-ratio: 36 / 34; cursor: pointer; border-radius: 10px; }
 .ez-p svg { width: 100%; height: 100%; display: block; }
 .ez-p[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
-.ez-p:focus-visible, .ez-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.ez-x { appearance: none; background: none; border: 0; width: 100%; aspect-ratio: 1; padding: 22%; color: var(--muted); cursor: pointer; border-radius: 8px; }
-.ez-x svg { width: 100%; height: 100%; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.ez-x:hover { color: var(--ink); }
+.ez-p:focus-visible, .ez-u:focus-visible, .ez-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.ez-u, .ez-x { appearance: none; background: none; border: 0; box-sizing: border-box; width: 100%; aspect-ratio: 36 / 34; padding: 0; display: grid; place-items: center; color: var(--muted); cursor: pointer; border-radius: 10px; }
+:is(.ez-u, .ez-x) svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:is(.ez-u, .ez-x):hover { color: var(--ink); }
+:is(.ez-u, .ez-x):disabled { opacity: .35; color: var(--muted); cursor: default; }
+
+@media (max-width: 479px) { .ez-tray { grid-template-columns: repeat(6, minmax(0, 52px)); gap: 6px 2px; } .ez-u { grid-column: 5; } }
 
 .hm-body { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px 32px; }
 .hm-wheel { margin: 0; width: 240px; display: grid; gap: 10px; padding-top: 30px; }
@@ -3842,18 +3844,15 @@ function easelPastel() {
   var cv = ez.querySelector('canvas'), ctx = cv.getContext && cv.getContext('2d');
   if (!ctx) return;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   var cw = cv.getBoundingClientRect().width || 400, dpr = Math.min(2, window.devicePixelRatio || 1);
-  var W = Math.max(320, Math.min(1000, Math.round(cw * dpr))), H = Math.round(W * 3 / 4);
+  var W = Math.max(320, Math.min(1000, Math.round(cw * dpr))), H = Math.round(W * 3 / 4), S = W / 400;
   cv.width = W; cv.height = H;
-  var S = W / 400;
-  var N = 38, B = T.B, CMF = T.CMF, M = T.M;
+
+  var N = 38, B = T.B, CMF = T.CMF, M = T.M, cache = new Map();
   function unc(x) { x /= 255; return x > 0.04045 ? Math.pow((x + 0.055) / 1.055, 2.4) : x / 12.92; }
   function cmp(x) { x = x > 0.0031308 ? 1.055 * Math.pow(x, 1 / 2.4) - 0.055 : x * 12.92; return x <= 0 ? 0 : x >= 1 ? 255 : x * 255; }
-  var cache = new Map();
   function spec(r, g, b) {
-
-    r = Math.round(r); g = Math.round(g); b = Math.round(b);
+    r = Math.round(r / 3) * 3; g = Math.round(g / 3) * 3; b = Math.round(b / 3) * 3;
     var key = (r << 16) | (g << 8) | b, o = cache.get(key);
     if (o) return o;
     var lr = unc(r), lg = unc(g), lb = unc(b), w = Math.min(lr, lg, lb);
@@ -3866,54 +3865,53 @@ function easelPastel() {
       ks[i] = (1 - R) * (1 - R) / (2 * R); lum += CMF[1][i] * R;
     }
     o = { ks: ks, lum: Math.max(1e-6, lum) };
-    if (cache.size > 60000) cache.clear();
+    if (cache.size > 20000) cache.clear();
     cache.set(key, o); return o;
   }
 
-  function mix(a, b, t, out) {
-    if (t <= 0.002) { out[0] = a[0]; out[1] = a[1]; out[2] = a[2]; return out; }
-    if (t >= 0.998) { out[0] = b[0]; out[1] = b[1]; out[2] = b[2]; return out; }
+  function mix(a, b, q, out, k) {
     var A = spec(a[0], a[1], a[2]), Bc = spec(b[0], b[1], b[2]);
-    var ca = (1 - t) * (1 - t) * A.lum, cb = t * t * Bc.lum, tot = ca + cb, X = 0, Y = 0, Z = 0;
+    var ca = (1 - q) * A.lum, cb = q * Bc.lum, tot = ca + cb, X = 0, Y = 0, Z = 0;
     for (var i = 0; i < N; i++) {
-      var k = (A.ks[i] * ca + Bc.ks[i] * cb) / tot, R = 1 + k - Math.sqrt(k * k + 2 * k);
+      var v = (A.ks[i] * ca + Bc.ks[i] * cb) / tot, R = 1 + v - Math.sqrt(v * v + 2 * v);
       X += CMF[0][i] * R; Y += CMF[1][i] * R; Z += CMF[2][i] * R;
     }
-    out[0] = cmp(M[0][0] * X + M[0][1] * Y + M[0][2] * Z);
-    out[1] = cmp(M[1][0] * X + M[1][1] * Y + M[1][2] * Z);
-    out[2] = cmp(M[2][0] * X + M[2][1] * Y + M[2][2] * Z);
-    return out;
+    out[k] = cmp(M[0][0] * X + M[0][1] * Y + M[0][2] * Z);
+    out[k + 1] = cmp(M[1][0] * X + M[1][1] * Y + M[1][2] * Z);
+    out[k + 2] = cmp(M[2][0] * X + M[2][1] * Y + M[2][2] * Z);
   }
-
-  function lay(s) { var a = Math.sqrt(s), b = Math.sqrt(1 - s); return a / (a + b); }
 
   var seed = 7;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  function octave(cell) {
-    var gw = Math.ceil(W / cell) + 2, gh = Math.ceil(H / cell) + 2, L = new Float32Array(gw * gh), out = new Float32Array(W * H);
+  function octave(cell, sx) {
+    var cx = cell * (sx || 1), gw = Math.ceil(W / cx) + 2, gh = Math.ceil(H / cell) + 2, L = new Float32Array(gw * gh), out = new Float32Array(W * H);
     for (var k = 0; k < L.length; k++) L[k] = rnd();
     for (var y = 0; y < H; y++) {
       var fy = y / cell, iy = fy | 0, ty = fy - iy; ty = ty * ty * (3 - 2 * ty);
       for (var x = 0; x < W; x++) {
-        var fx = x / cell, ix = fx | 0, tx = fx - ix; tx = tx * tx * (3 - 2 * tx);
+        var fx = x / cx, ix = fx | 0, tx = fx - ix; tx = tx * tx * (3 - 2 * tx);
         var a = L[iy * gw + ix], b = L[iy * gw + ix + 1], c = L[(iy + 1) * gw + ix], d = L[(iy + 1) * gw + ix + 1];
         out[y * W + x] = (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty;
       }
     }
     return out;
   }
-  var g1 = octave(1.2 * S), g2 = octave(2.6 * S), g3 = octave(8 * S), grain = new Float32Array(W * H);
-  for (var gi = 0; gi < grain.length; gi++) {
-    var v = 0.5 * g1[gi] + 0.35 * g2[gi] + 0.15 * g3[gi];
-    v = (v - 0.5) * 2.2 + 0.5; grain[gi] = v < 0 ? 0 : v > 1 ? 1 : v;
+  var tooth = new Float32Array(W * H), col = new Uint8ClampedArray(W * H * 3), wax = new Float32Array(W * H);
+  (function () {
+    var a = octave(0.8 * S), b = octave(1.5 * S), c = octave(3.2 * S, 1.3);
+    for (var i = 0; i < tooth.length; i++) { var v = (0.42 * a[i] + 0.36 * b[i] + 0.22 * c[i] - 0.5) * 2.1 + 0.5; tooth[i] = v < 0 ? 0 : v > 1 ? 1 : v; }
+  })();
+  var PAPER = [246, 243, 236];
+  function blank() {
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var i = y * W + x, e = (tooth[i] - tooth[y < H - 1 && x < W - 1 ? i + W + 1 : i]) * 9 * Math.min(1, 0.4 + 0.3 * S) - (1 - tooth[i]) * 5;
+      col[i * 3] = PAPER[0] + e; col[i * 3 + 1] = PAPER[1] + e; col[i * 3 + 2] = PAPER[2] + e;
+    }
+    wax.fill(0);
   }
-  g1 = g2 = g3 = null;
-  var PAPER = [244, 241, 234];
-  var col = new Float32Array(W * H * 3), wax = new Float32Array(W * H);
+  blank();
 
-  var base = new Float32Array(W * H), sid = new Uint16Array(W * H), stroke = 0;
-  var img = ctx.createImageData(W, H), px = img.data;
-  var dirty = [0, 0, W, H], queued = false;
+  var img = ctx.createImageData(W, H), px = img.data, dirty = null, queued = false;
   function mark(x0, y0, x1, y1) {
     if (!dirty) dirty = [x0, y0, x1, y1];
     else { dirty[0] = Math.min(dirty[0], x0); dirty[1] = Math.min(dirty[1], y0); dirty[2] = Math.max(dirty[2], x1); dirty[3] = Math.max(dirty[3], y1); }
@@ -3921,151 +3919,182 @@ function easelPastel() {
   }
   function render() {
     queued = false; if (!dirty) return;
-    var x0 = Math.max(0, dirty[0] - 2), y0 = Math.max(0, dirty[1] - 2), x1 = Math.min(W, dirty[2] + 2), y1 = Math.min(H, dirty[3] + 2);
-    dirty = null;
+    var x0 = Math.max(0, dirty[0] - 2), y0 = Math.max(0, dirty[1] - 2), x1 = Math.min(W, dirty[2] + 2), y1 = Math.min(H, dirty[3] + 2); dirty = null;
     for (var y = y0; y < y1; y++) for (var x = x0; x < x1; x++) {
-      var i = y * W + x, j = i * 3, q = i * 4, g = grain[i], h = wax[i];
-
-      var pr = PAPER[0] - (1 - g) * 14, pg = PAPER[1] - (1 - g) * 14, pb = PAPER[2] - (1 - g) * 12;
-      if (h <= 0) { px[q] = pr; px[q + 1] = pg; px[q + 2] = pb; px[q + 3] = 255; continue; }
-
-      var a = h > 0.25 ? 1 : h / 0.25; a = a * a * (3 - 2 * a);
-
-      var tex = (g - 0.5) * 30 * Math.max(0, 1 - h * 1.4);
-      var sh = 0;
-      if (x > 0 && y > 0 && x < W - 1 && y < H - 1) sh = (wax[i - 1] - wax[i + 1] + wax[i - W] - wax[i + W]) * 22 / S;
-      var lit = tex + sh;
-      px[q] = pr * (1 - a) + (col[j] + lit) * a;
-      px[q + 1] = pg * (1 - a) + (col[j + 1] + lit) * a;
-      px[q + 2] = pb * (1 - a) + (col[j + 2] + lit) * a;
-      px[q + 3] = 255;
+      var i = y * W + x, j = i * 3, q = i * 4, h = wax[i], lit = 0;
+      if (x > 0 && y > 0 && x < W - 1 && y < H - 1) lit = (h - wax[i - W - 1] + (wax[i + W + 1] - h)) * 34;
+      if (h > 0) lit += (tooth[i] - 0.5) * 12 * Math.min(1, h * 2);
+      px[q] = col[j] + lit; px[q + 1] = col[j + 1] + lit; px[q + 2] = col[j + 2] + lit; px[q + 3] = 255;
     }
     ctx.putImageData(img, 0, 0, x0, y0, x1 - x0, y1 - y0);
   }
+
   function hex(h) { return [1, 3, 5].map(function (k) { return parseInt(h.slice(k, k + 2), 16); }); }
-
-  var R = 10 * S, stick = { c: hex('#3296FE'), tip: hex('#3296FE') }, tmp = [0, 0, 0], drag = [0, 0, 0], press = 0.85;
-  var RN = 64, ridge = new Float32Array(RN);
-  function newRidges() {
-    var v = 0;
-    for (var k = 0; k < RN; k++) { v = v * 0.55 + (Math.random() - 0.5); ridge[k] = v; }
+  var R = 10.5 * S, LN = Math.ceil(R * 2) + 1, color = hex('#3296FE');
+  var rough = new Float32Array(LN), grab = new Float32Array(LN), load = new Float32Array(LN), held = new Float32Array(LN * 3), lane = new Float32Array(LN * 3);
+  var und = new Uint8ClampedArray(W * H * 3), cov = new Float32Array(W * H), was = new Float32Array(W * H), sid = new Uint16Array(W * H), at0 = new Float32Array(W * H);
+  var stroke = 0, run = 0, pts = [], press = 1, box = null, hist = [], bytes = 0, keepC = new Uint8ClampedArray(W * H * 3), keepW = new Float32Array(W * H);
+  function ink(k) {
+    var t = load[k];
+    if (t < 0.02) { lane[k * 3] = color[0]; lane[k * 3 + 1] = color[1]; lane[k * 3 + 2] = color[2]; return; }
+    mix(color, [held[k * 3], held[k * 3 + 1], held[k * 3 + 2]], t, lane, k * 3);
   }
-  newRidges();
-  function dab(cx, cy, ux, uy) {
-    var r = R * (0.8 + 0.35 * press), x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(W - 1, Math.ceil(cx + r));
-    var y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(H - 1, Math.ceil(cy + r));
-    var sr = 0, sg = 0, sb = 0, sw = 0, seen = 0, back = r * 0.45;
-    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
-      var ox = x - cx, oy = y - cy, d = Math.sqrt(ox * ox + oy * oy) / r;
-      if (d >= 1) continue;
-      var i = y * W + x, j = i * 3, h = wax[i], gr = grain[i];
-      if (sid[i] !== stroke) { sid[i] = stroke; base[i] = h; }
+  function fresh() {
+    var a = 0, b = 0, k, take = 1 - 0.42 * (0.3 * color[0] + 0.6 * color[1] + 0.1 * color[2]) / 255;
+    for (k = 0; k < LN; k++) { a = a * 0.45 + (Math.random() - 0.5); b = b * 0.76 + (Math.random() - 0.5) * 0.6; rough[k] = Math.max(-1, Math.min(1, a * 1.1 + b * 0.9)); grab[k] = take * Math.pow(Math.max(0, Math.min(1, 0.45 + b * 0.8 + a * 0.75)), 2.6); load[k] = 0; ink(k); }
+  }
 
-      var p = d < 0.55 ? 1 : 1 - (d - 0.55) / 0.45; p = p * p * (3 - 2 * p) * press;
-
-      var across = (-ox * uy + oy * ux) / r, rk = ridge[Math.max(0, Math.min(RN - 1, Math.round((across + 1) * 0.5 * (RN - 1))))];
-
-      var reach = p * 1.6 + Math.min(base[i], 1) * 0.8 - (1 - gr) * 0.75;
-      var fill = reach <= 0 ? 0 : reach >= 0.3 ? 1 : reach / 0.3;
-      seen += p;
-      if (h > 0.02) { var wgt = p * Math.min(h, 1); sr += col[j] * wgt; sg += col[j + 1] * wgt; sb += col[j + 2] * wgt; sw += wgt; }
-
-      if (h > 0.05 && p > 0.2) {
-        var bx = Math.round(x - ux * back), by = Math.round(y - uy * back);
-        if (bx >= 0 && by >= 0 && bx < W && by < H) {
-          var bi = by * W + bx;
-          if (wax[bi] > 0.05) {
-            var bj = bi * 3, sm = 0.14 * p;
-            drag[0] = col[bj]; drag[1] = col[bj + 1]; drag[2] = col[bj + 2];
-            tmp[0] = col[j]; tmp[1] = col[j + 1]; tmp[2] = col[j + 2]; mix(tmp, drag, sm, tmp);
-            col[j] = tmp[0]; col[j + 1] = tmp[1]; col[j + 2] = tmp[2];
-          }
+  function drag(cx, cy, ux, uy, step) {
+    for (var k = 0; k < LN; k++) {
+      var u = (k / (LN - 1)) * 2 - 1, f = Math.sqrt(Math.max(0, 1 - u * u)) * R * 0.96 + 1;
+      var x = Math.round(cx + ux * f - uy * u * R * side), y = Math.round(cy + uy * f + ux * u * R * side), t = load[k] * Math.exp(-step / (R * 1.5));
+      if (x >= 0 && y >= 0 && x < W && y < H) {
+        var i = y * W + x, j = i * 3;
+        if (wax[i] > 0.12 && (sid[i] !== stroke || run - at0[i] > R * 2.4)) {
+          var g = grab[k] * 0.13 * step / (R * 0.25), w = t + g > 0 ? g / (t + g) : 1;
+          held[k * 3] += (col[j] - held[k * 3]) * w; held[k * 3 + 1] += (col[j + 1] - held[k * 3 + 1]) * w; held[k * 3 + 2] += (col[j + 2] - held[k * 3 + 2]) * w;
+          t = Math.min(0.33 * grab[k], t + g);
         }
       }
-      var dep = base[i] + fill * (0.55 + 0.16 * rk) - h;
-      if (dep <= 0.002) continue;
-      dep = Math.min(dep, 0.14);
-      if (h < 0.03) { col[j] = stick.tip[0]; col[j + 1] = stick.tip[1]; col[j + 2] = stick.tip[2]; }
-      else {
-
-        var share = dep * 2.4 / (h + dep * 2.4) * Math.min(1, 0.55 + 0.9 * gr);
-        tmp[0] = col[j]; tmp[1] = col[j + 1]; tmp[2] = col[j + 2]; mix(tmp, stick.tip, lay(share), tmp);
-        col[j] = tmp[0]; col[j + 1] = tmp[1]; col[j + 2] = tmp[2];
-      }
-      wax[i] = Math.min(2.2, h + dep);
+      load[k] = t; ink(k);
     }
+  }
+  function seg(ax, ay, bx, by) {
+    var dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy), ux = L > 0 ? dx / L : dir[0], uy = L > 0 ? dy / L : dir[1];
+    if (ux * dir[0] + uy * dir[1] < 0) side = -side;
+    drag(bx, by, ux, uy, L || R * 0.25);
+    var x0 = Math.max(0, Math.floor(Math.min(ax, bx) - R - 1)), x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx) + R + 1)), y0 = Math.max(0, Math.floor(Math.min(ay, by) - R - 1)), y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by) + R + 1));
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      var ox = x - ax, oy = y - ay, t = L > 0 ? Math.max(0, Math.min(L, ox * ux + oy * uy)) : 0, nx = ox - ux * t, ny = oy - uy * t, d = Math.sqrt(nx * nx + ny * ny) / R;
+      if (d >= 1) continue;
+      var i = y * W + x, j = i * 3, s = run + t;
+      if (sid[i] !== stroke || s - at0[i] > R * 2.4) { sid[i] = stroke; cov[i] = 0; was[i] = wax[i]; und[j] = col[j]; und[j + 1] = col[j + 1]; und[j + 2] = col[j + 2]; }
+      at0[i] = s;
+      var u = (nx * -uy + ny * ux) / R * side, lk = Math.max(0, Math.min(LN - 1, Math.round((u + 1) * 0.5 * (LN - 1)))), rk = rough[lk];
+      var p = d < 0.7 ? 1 : 1 - (d - 0.7) / 0.3; p = p * p * (3 - 2 * p);
 
-    var cover = seen > 0 ? Math.min(1, sw / seen) : 0, k1 = 0.012 * cover, k2 = 0.04 + 0.12 * (1 - cover);
-    for (var c3 = 0; c3 < 3; c3++) {
-      if (sw > 0) stick.tip[c3] += ([sr, sg, sb][c3] / sw - stick.tip[c3]) * k1;
-      stick.tip[c3] += (stick.c[c3] - stick.tip[c3]) * k2;
+      var full = Math.min(1, was[i] * 1.1), c = (p * 1.62 * press + rk * 0.26 * p - (1 - tooth[i]) * (1.05 - 0.72 * full)) / 0.5;
+      c = c <= 0 ? 0 : c >= 1 ? 1 : c * c * (3 - 2 * c);
+      if (was[i] > 0.12) c *= 0.8 + 0.2 * Math.min(1, Math.max(0, rk * 1.6 + 1.1));
+      if (c <= cov[i]) continue;
+      cov[i] = c;
+      col[j] = und[j] + (lane[lk * 3] - und[j]) * c; col[j + 1] = und[j + 1] + (lane[lk * 3 + 1] - und[j + 1]) * c; col[j + 2] = und[j + 2] + (lane[lk * 3 + 2] - und[j + 2]) * c;
+      wax[i] = Math.round(Math.min(1.6, was[i] * (1 - 0.35 * c) + c * (0.5 + 0.2 * rk)) * 150) / 150;
     }
+    run += L; dir = [ux, uy];
+    if (!box) box = [x0, y0, x1, y1]; else { box[0] = Math.min(box[0], x0); box[1] = Math.min(box[1], y0); box[2] = Math.max(box[2], x1); box[3] = Math.max(box[3], y1); }
     mark(x0, y0, x1 + 1, y1 + 1);
   }
-  var last = null;
-  function to(x, y) {
-    if (!last) { last = [x, y]; dab(x, y, 1, 0); return; }
-    var dx = x - last[0], dy = y - last[1], L = Math.sqrt(dx * dx + dy * dy), step = Math.max(1, R * 0.22);
-    if (L < step) return;
-    var ux = dx / L, uy = dy / L, n = Math.floor(L / step);
-    for (var s = 1; s <= n; s++) dab(last[0] + ux * s * step, last[1] + uy * s * step, ux, uy);
-    last = [last[0] + ux * n * step, last[1] + uy * n * step];
+  var dir = [1, 0], side = 1, dot = null;
+  function lift() {
+    for (var y = dot[1]; y <= dot[3]; y++) for (var x = dot[0]; x <= dot[2]; x++) { var i = y * W + x, j = i * 3; if (sid[i] !== stroke) continue; col[j] = und[j]; col[j + 1] = und[j + 1]; col[j + 2] = und[j + 2]; wax[i] = was[i]; sid[i] = 0; }
+    dot = null;
   }
-  function at(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
-  function pressure(e) { return e.pointerType === 'pen' && e.pressure > 0 ? 0.45 + 0.6 * e.pressure : 0.85; }
-  var down = false, touched = false;
-  cv.addEventListener('pointerdown', function (e) {
-    down = true; touched = true; last = null; press = pressure(e); stroke = (stroke + 1) % 65535 || 1; newRidges();
+  function curve(a, c, b) {
+    var L = Math.hypot(c[0] - a[0], c[1] - a[1]) + Math.hypot(b[0] - c[0], b[1] - c[1]), n = Math.max(1, Math.ceil(L / (R * 0.25))), x = a[0], y = a[1];
+    for (var k = 1; k <= n; k++) { var t = k / n, v = 1 - t, nx = v * v * a[0] + 2 * v * t * c[0] + t * t * b[0], ny = v * v * a[1] + 2 * v * t * c[1] + t * t * b[1]; seg(x, y, nx, ny); x = nx; y = ny; }
+  }
+  function start(x, y) {
+    stroke = (stroke + 1) % 65535 || 1; run = 0; box = null; fresh(); keepC.set(col); keepW.set(wax);
+    pts = [[x, y]]; dir = [1, 0]; side = 1; seg(x, y, x, y);
+    dot = box.slice();
+  }
+  function move(x, y) {
+    var l = pts[pts.length - 1]; if (Math.hypot(x - l[0], y - l[1]) < 0.8 * S) return;
+    pts.push([x, y]); var n = pts.length;
+    if (n === 2) { lift(); dir = [x - l[0], y - l[1]]; curve(pts[0], pts[0], [(l[0] + x) / 2, (l[1] + y) / 2]); return; }
+    var p = pts[n - 3]; curve([(p[0] + l[0]) / 2, (p[1] + l[1]) / 2], l, [(l[0] + x) / 2, (l[1] + y) / 2]);
+    if (n > 8) pts.splice(0, n - 4);
+  }
+  function end() {
+    var n = pts.length; if (!n) return;
+    if (n > 1) { var a = pts[n - 2], b = pts[n - 1]; curve([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], b, b); }
+    pts = [];
+    if (!box) return;
+    var x0 = box[0], y0 = box[1], w = box[2] - x0 + 1, h = box[3] - y0 + 1, c = new Uint8ClampedArray(w * h * 3), z = new Uint8Array(w * h);
+    for (var y = 0; y < h; y++) { var o = (y0 + y) * W + x0; c.set(keepC.subarray(o * 3, (o + w) * 3), y * w * 3); for (var x = 0; x < w; x++) z[y * w + x] = Math.round(keepW[o + x] * 150); }
+    hist.push([x0, y0, w, h, c, z]); bytes += w * h * 4; while (hist.length > 1 && bytes > 48e6) { var f = hist.shift(); bytes -= f[2] * f[3] * 4; }
+    tell();
+  }
+  function undo() {
+    var s = hist.pop(); if (!s) return; bytes -= s[2] * s[3] * 4;
+    for (var y = 0; y < s[3]; y++) { var o = (s[1] + y) * W + s[0]; col.set(s[4].subarray(y * s[2] * 3, (y + 1) * s[2] * 3), o * 3); for (var x = 0; x < s[2]; x++) wax[o + x] = s[5][y * s[2] + x] / 150; }
+    mark(s[0], s[1], s[0] + s[2], s[1] + s[3]); tell();
+  }
 
-    stick.tip = stick.c.slice();
-    try { cv.setPointerCapture(e.pointerId); } catch (er) {}
-    var p = at(e); to(p[0], p[1]); e.preventDefault();
+  var undoB = ez.querySelector('.ez-u'), clearB = ez.querySelector('.ez-x'), sticks = [].slice.call(ez.querySelectorAll('.ez-p')), pid = null, touched = false, was0 = 0;
+  function tell() { [undoB, clearB].forEach(function (b) { if (b) b.disabled = !hist.length; }); }
+  function at(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
+  function weight(e, q) {
+    if (e.pointerType === 'pen' && e.pressure > 0) { press = 0.72 + 0.36 * e.pressure; return; }
+    var l = pts[pts.length - 1], dt = Math.max(1, e.timeStamp - was0), v = Math.hypot(q[0] - l[0], q[1] - l[1]) / S / dt; was0 = e.timeStamp;
+    press += (1 - 0.15 * Math.max(0, Math.min(1, (v - 0.6) / 1.8)) - press) * 0.25;
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    if (pid !== null || e.button > 0) return;
+    if (!touched) { touched = true; if (pts.length) end(); }
+    pid = e.pointerId; press = 1; was0 = e.timeStamp;
+    try { cv.setPointerCapture(pid); } catch (er) {}
+    var q = at(e); start(q[0], q[1]); e.preventDefault();
   });
   cv.addEventListener('pointermove', function (e) {
-    if (!down) return;
-    var es = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-    if (!es.length) es = [e];
-    es.forEach(function (ev) { press = pressure(ev); var p = at(ev); to(p[0], p[1]); });
+    if (e.pointerId !== pid) return;
+    var es = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if (!es.length) es = [e];
+    es.forEach(function (ev) { var q = at(ev); weight(ev, q); move(q[0], q[1]); });
   });
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { cv.addEventListener(t, function () { down = false; last = null; }); });
-  var sticks = [].slice.call(ez.querySelectorAll('.ez-p'));
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { cv.addEventListener(t, function (e) { if (e.pointerId === pid) { pid = null; end(); } }); });
   function choose(b) {
     sticks.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-    stick.c = hex(b.getAttribute('data-c')); stick.tip = stick.c.slice();
+    var h = b.getAttribute('data-c'), d = Math.round(R * 2 * cw / W); color = hex(h);
+
+    cv.style.cursor = "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + (d + 4) + '" height="' + (d + 4) + '"><circle cx="' + (d / 2 + 2) + '" cy="' + (d / 2 + 2) + '" r="' + d / 2 + '" fill="' + h + '" fill-opacity=".35" stroke="#fff" stroke-width="2.5"/><circle cx="' + (d / 2 + 2) + '" cy="' + (d / 2 + 2) + '" r="' + d / 2 + '" fill="none" stroke="#141619" stroke-width="1"/></svg>') + "\") " + (d / 2 + 2) + ' ' + (d / 2 + 2) + ', crosshair';
   }
   sticks.forEach(function (b) { b.addEventListener('click', function () { choose(b); }); });
-  ez.querySelector('.ez-x').addEventListener('click', function () { col.fill(0); wax.fill(0); sid.fill(0); mark(0, 0, W, H); });
+  if (undoB) undoB.addEventListener('click', function () { touched = true; if (pts.length) end(); undo(); });
+  clearB.addEventListener('click', function () {
+    touched = true; if (pts.length) end();
+    keepC.set(col); keepW.set(wax); blank(); box = [0, 0, W - 1, H - 1]; pts = [[0, 0]]; end(); mark(0, 0, W, H);
+  });
+  addEventListener('keydown', function (e) {
+    if ((e.key === 'z' || e.key === 'Z') && (e.metaKey || e.ctrlKey) && !e.shiftKey && touched && hist.length && !/^(input|textarea|select)$/i.test((document.activeElement || {}).tagName || '')) {
+      var r = cv.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { undo(); e.preventDefault(); }
+    }
+  });
 
   function demo() {
     var strokes = [
-      { c: '#3296FE', pts: function (t) { return [S * (40 + t * 300), S * (110 + Math.sin(t * 5) * 22)]; } },
-      { c: '#3296FE', pts: function (t) { return [S * (60 + t * 270), S * (126 + Math.sin(t * 5 + 0.4) * 20)]; } },
-      { c: '#DA9408', pts: function (t) { return [S * (110 + t * 230), S * (250 - t * 190 + Math.sin(t * 4) * 10)]; } }
+      ['#3296FE', function (t) { return [40 + t * 300, 110 + Math.sin(t * 5) * 22]; }],
+      ['#3296FE', function (t) { return [60 + t * 270, 126 + Math.sin(t * 5 + 0.4) * 20]; }],
+      ['#DA9408', function (t) { return [110 + t * 230, 250 - t * 190 + Math.sin(t * 4) * 10]; }]
     ];
     function run(k) {
-      if (k >= strokes.length) { last = null; choose(sticks[1] || sticks[0]); return; }
-      var s = strokes[k]; stick.c = hex(s.c); stick.tip = stick.c.slice(); last = null; press = 0.85; stroke = (stroke + 1) % 65535 || 1; newRidges();
-      var next = function () { if (!touched) setTimeout(function () { if (!touched) run(k + 1); }, calm ? 0 : 200); };
-      if (calm) { for (var t = 0; t <= 1; t += 0.004) { var p = s.pts(t); to(p[0], p[1]); } next(); return; }
+      if (k >= strokes.length) { choose(sticks[1] || sticks[0]); return; }
+      var P = strokes[k][1], q = P(0); color = hex(strokes[k][0]); press = 1; start(q[0] * S, q[1] * S);
+      function next() { end(); setTimeout(function () { if (!touched) run(k + 1); }, calm ? 0 : 200); }
+      if (calm) { for (var t = 0.02; t <= 1; t += 0.02) { q = P(t); move(q[0] * S, q[1] * S); } next(); return; }
       var t0 = null;
-      function f(now) {
+      requestAnimationFrame(function f(now) {
         if (touched) return;
         if (t0 === null) t0 = now;
-        var t = Math.min(1, (now - t0) / 900), p = s.pts(t * t * (3 - 2 * t)); to(p[0], p[1]);
+        var t = Math.min(1, (now - t0) / 900), q = P(t * t * (3 - 2 * t)); move(q[0] * S, q[1] * S);
         if (t < 1) requestAnimationFrame(f); else next();
-      }
-      requestAnimationFrame(f);
+      });
     }
     run(0);
   }
-  mark(0, 0, W, H);
+  choose(sticks[1] || sticks[0]); tell(); mark(0, 0, W, H); cv.setAttribute('data-ready', '');
   if (window.IntersectionObserver && !calm) {
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); if (!touched) demo(); } }, { threshold: 0.6 });
     io.observe(cv);
   } else demo();
 }
 
-easelPastel();
+(function () {
+  var ez = document.getElementById('easel'); if (!ez) return;
+  if (!window.IntersectionObserver) { easelPastel(); return; }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); easelPastel(); } }, { rootMargin: '900px 0px' });
+  io.observe(ez);
+})();
 
 (function () {
   var hm = document.getElementById('hm'), dd = document.getElementById('hmdata');
