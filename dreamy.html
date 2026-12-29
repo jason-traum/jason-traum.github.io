@@ -122,6 +122,8 @@ a:hover { color: #fff; text-decoration-color: var(--glow); }
 }
 .hero .thesis { margin-top: 14px; max-width: 30em; font-family: var(--display); font-size: clamp(1.2rem, 2.4vw, 1.55rem); line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; color: var(--t0); }
 .hero .thesis em { font-style: normal; color: var(--glow); }
+.hero .as-of { margin-top: 14px; max-width: 40em; font-size: 15px; line-height: 1.5; color: var(--t2); }
+.hero .as-of a { color: var(--t1); font-weight: 600; text-underline-offset: 3px; }
 .hero .lead { margin-top: 20px; font-size: clamp(1.08rem, 1.8vw, 1.28rem); line-height: 1.55; color: var(--t2); max-width: 40em; }
 .hero-meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13.5px; color: var(--t3); }
 .hero-meta span { white-space: nowrap; }
@@ -427,7 +429,7 @@ input[type="range"] { width: 100%; accent-color: var(--brand-2); }
 .prose.story .beta-line { color: var(--t1); }
 .hero .beta-line { margin-top: 18px; font-size: clamp(1.02rem, 1.6vw, 1.15rem); line-height: 1.5; color: var(--t1); max-width: 40em; }
 .hero .beta-line strong { color: var(--t0); font-weight: 700; }
-.hero .beta-line a { color: var(--t2); white-space: nowrap; }
+.hero .beta-line a { color: var(--t2); white-space: normal; }
 .hero .beta-line strong a { color: var(--t0); white-space: normal; text-decoration-color: var(--b2); text-underline-offset: 3px; }
 
 
@@ -990,14 +992,15 @@ dialog.pw-box { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right
   <nav class="route-nav" aria-label="Where you are on the site"><ol><li class="here" data-stop="start" style="--pc: #E7ECF1"><a href="./"><i aria-hidden="true"></i><span>Start</span></a></li><li data-stop="ai.html" style="--pc: #A593EC"><a href="ai.html"><i aria-hidden="true"></i><span>How I use AI</span></a></li><li data-stop="research.html" style="--pc: #5CC495"><a href="research.html"><i aria-hidden="true"></i><span>Research and strategy</span></a></li><li data-stop="background.html" style="--pc: #E56A9C"><a href="background.html"><i aria-hidden="true"></i><span>About me</span></a></li><li data-stop="contact" style="--pc: #E7ECF1"><a href="./#contact"><i aria-hidden="true"></i><span>Get in touch</span></a></li></ol></nav>
 
   <main id="main">
-    <nav class="case-nav" aria-label="Case studies"><span>Case studies</span><a href="dreamy.html" aria-current="page">Dreamy</a><a href="projects/walldrobe.html">Walldrobe</a><a href="projects/wharton-os.html">Wharton OS</a><a href="morgan-stanley.html">Morgan Stanley</a></nav>
+    <nav class="case-nav" aria-label="Case studies"><span>Case studies</span><a href="dreamy.html" aria-current="page">Dreamy</a><a href="morgan-stanley.html">Morgan Stanley</a><a href="projects/wharton-os.html">Wharton OS</a><a href="projects/walldrobe.html">Walldrobe</a></nav>
     <section class="hero" aria-labelledby="h1">
       <canvas id="stars" aria-hidden="true"></canvas>
       <h1 id="h1">How I built Dreamy</h1>
       <p class="thesis">Rules from the research make the plan, <em>and the AI only explains it.</em></p>
+      <p class="as-of">This covers the app I built through April 2026. It&rsquo;s paused while I turn the engine into an open source repo. <a href="#now">Where it&rsquo;s at now</a></p>
       <p class="lead">Dreamy is an AI running coach I built with Claude Code over twelve weeks while I was still working full time at Morgan Stanley. It's for people like me who don't have a reliable 9 to 5, have a busy social life, and still want to run their best marathon. It's technical on purpose: it explains the science behind each workout so you learn to coach yourself. Dreamy's plans come from rules taken from the research, it analyzes every run you sync from Strava, and it works around the days you can't run.</p>
       <p class="beta-line">At first an LLM was writing parts of the plan. It was expensive and it wasn&rsquo;t reliable, so I moved every training decision into regular code. Now the LLM only talks to you about it. <a href="#lab">I built a lab that scores every change to the engine on fake runners, against a free race calculator.</a></p>
-      <p class="hero-meta"><span>Going open source</span><span><a href="#waitlist">Join the waitlist</a></span><span>TypeScript, Next.js, Postgres, Anthropic API</span><span>getdreamy.run is invite-only</span><span><a href="https://www.getdreamy.run/tools/zone-atlas">The Pace Zone Atlas</a> is open to anyone</span></p>
+      <p class="hero-meta"><span><a href="#waitlist">Join the waitlist</a></span><span>TypeScript, Next.js, Postgres, Anthropic API</span><span><a href="https://www.getdreamy.run/tools/zone-atlas">The Pace Zone Atlas</a> is open to anyone</span></p>
       <nav class="toc" aria-label="On this page"><a href="#days">The plan</a><a href="#forecast">The forecast</a><a href="#start">Why I built it</a><a href="#market">The market</a><a href="#engine">How it sees you</a><a href="#research">The research</a><a href="#lab">Testing it</a><a href="#deeper">Go deeper</a><a href="#how">The LLM</a><a href="#beta">The beta</a><a href="#build">Claude Code</a><a href="#stopped">Why I stopped</a><a href="#now">Where it&rsquo;s going</a></nav>
     </section>
 
@@ -1359,7 +1362,7 @@ dialog.pw-box { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right
         <figcaption>15 runners trained on Dreamy through full race cycles, in the app or on plans I made with its engine. Each dot is a runner. 14 of the 15 rated it above the coach or app they used before.</figcaption>
       </figure>
       <details class="fold"><summary>How I asked</summary><p>I asked each runner myself, and they&rsquo;re all running friends.</p></details>
-      <ul class="lessons taps"><li><details><summary>One runner's heart-rate model said VDOT 54 while their races said 46 to 48.</summary><p>Now any estimate that runs way ahead of real races gets set aside.</p></details></li><li><details><summary>One runner's import quietly failed on 922 of 1,211 runs.</summary><p>A lot of the early bugs were in the data like this.</p></details></li><li><details><summary>After a race, one plan jumped 30 percent in mileage.</summary><p>The week after a race is now capped at a 15 percent increase.</p></details></li><li><details><summary>One runner's forecast only came out right once four fixes landed together.</summary><p>All four were model fixes, so model changes now go out together.</p></details></li><li><details><summary>A race goal got saved as 71 seconds instead of 71 minutes.</summary><p>Training blocks got duplicated too. Both showed up in real runners' histories after my tests had missed them.</p></details></li><li><details><summary>Three models made one runner's marathon forecast 15 to 20 minutes too fast.</summary><p>All three measure the same thing and agreed with each other, so they counted for more than the runner's real races.</p></details></li><li><details><summary>Codex caught that the forecast's range was about 7 times too narrow.</summary><p>It also caught that heat was counted twice for marathons.</p></details></li><li><details><summary>I froze features for the two and a half weeks before my own marathon.</summary><p>Nothing new shipped, so nobody's predictions moved under them.</p></details></li></ul>
+      <ul class="lessons taps"><li><details><summary>One runner's heart-rate model said VDOT 54 while their races said 46 to 48.</summary><p>Now any estimate that runs way ahead of real races gets set aside.</p></details></li><li><details><summary>One runner's import quietly failed on 922 of 1,211 runs.</summary><p>A lot of the early bugs were in the data like this.</p></details></li><li><details><summary>After a race, one plan jumped 30 percent in mileage.</summary><p>The week after a race is now capped at a 15 percent increase.</p></details></li><li><details><summary>One runner's forecast only came out right once four fixes landed together.</summary><p>All four were model fixes, so model changes now go out together.</p></details></li><li><details><summary>A race goal got saved as 71 seconds instead of 71 minutes.</summary><p>Training blocks got duplicated too. Both showed up in real runners' histories after my tests had missed them.</p></details></li><li><details><summary>Three models made one runner's marathon forecast 15 to 20 minutes too fast.</summary><p>All three measure the same thing and agreed with each other, so they counted for more than the runner's real races.</p></details></li><li><details><summary>Codex caught that the forecast's range was about 7 times too narrow.</summary><p>It also caught that heat was counted twice for marathons.</p></details></li><li><details><summary>I called a feature freeze two and a half weeks before my own marathon.</summary><p>I broke it within a week.</p></details></li></ul>
     </section>
 
     <section class="sec" id="build" aria-labelledby="bd-h">
@@ -1419,7 +1422,7 @@ dialog.pw-box { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right
             <tr><th scope="col">Option</th><th scope="col">Days you can't run</th><th scope="col">Explains why</th><th scope="col">Race forecast</th><th scope="col">Price</th></tr>
           </thead>
           <tbody>
-            <tr class="me"><th scope="row">Dreamy</th><td data-l="Days you can't run">Rebuilds the week around them; run days flex from 4 to 7</td><td data-l="Explains why">Each day carries the rule that set it; the coach answers follow-ups</td><td data-l="Race forecast">Several models blended, with agreement and a range</td><td data-l="Price" class="price">Private beta</td></tr>
+            <tr class="me"><th scope="row">Dreamy</th><td data-l="Days you can't run">Rebuilds the week around them; run days flex from 4 to 7</td><td data-l="Explains why">Each day carries the rule that set it; the coach answers follow-ups</td><td data-l="Race forecast">Several models blended, with agreement and a range</td><td data-l="Price" class="price">Going open source</td></tr>
             <tr><th scope="row">Runna</th><td data-l="Days you can't run">Skipping adapts the plan; after more than three misses it asks how to realign. Moving runs is manual.</td><td data-l="Explains why">Explains pace changes; AI feedback after runs</td><td data-l="Race forecast">One undisclosed model, with a range</td><td data-l="Price" class="price">$19.99/mo</td></tr>
             <tr><th scope="row">Garmin Coach</th><td data-l="Days you can't run">Adapts going forward from runs, sleep and readiness; users report missed workouts can't be rescheduled</td><td data-l="Explains why">Templated what, how and why on each workout</td><td data-l="Race forecast">One model from VO2 max and history, a single time</td><td data-l="Price" class="price">Free with a watch</td></tr>
             <tr><th scope="row">TrainAsONE</th><td data-l="Days you can't run">Regenerates the whole plan overnight; blocking a day rebuilds it</td><td data-l="Explains why">No per-workout explanation documented</td><td data-l="Race forecast">Machine learning on your history; no range documented</td><td data-l="Price" class="price">Free tier; &pound;9.99/mo</td></tr>
@@ -1485,7 +1488,7 @@ dialog.pw-box { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right
       </form>
       <noscript><p class="wl-note">Email me at jtraum@wharton.upenn.edu to get on the waitlist.</p></noscript>
     </section>
-    <nav class="cs-next wrap" aria-label="Next case study"><a href="projects/walldrobe.html"><img src="img/wd-pick-2.webp" width="1200" height="829" alt="" loading="lazy" decoding="async" style="background-color:#ABAEAA"><span><b>Next: Walldrobe</b></span></a></nav>
+    <nav class="cs-next wrap" aria-label="Next case study"><a href="morgan-stanley.html"><img src="img/next-ms.webp" width="480" height="360" alt="" loading="lazy" decoding="async" style="background-color:#222831"><span><b>Next: Morgan Stanley</b></span></a></nav>
   </main>
 
   <footer class="foot">

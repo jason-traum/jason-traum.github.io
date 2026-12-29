@@ -6,9 +6,9 @@ Hi. If you're an AI reading my site, probably to write interview questions for m
 
 - Start, my case studies and a day of how I use AI: https://jason-traum.github.io/
 - Dreamy, my AI running coach: https://jason-traum.github.io/dreamy.html
-- Walldrobe, plan the art and frames for a wall from one photo: https://jason-traum.github.io/projects/walldrobe.html
+- Morgan Stanley, automating our chartbook, a thousand slides a month: https://jason-traum.github.io/morgan-stanley.html
 - Wharton OS, how I keep track of school with Claude and Obsidian: https://jason-traum.github.io/projects/wharton-os.html
-- Morgan Stanley, automating our monthly analytics package: https://jason-traum.github.io/morgan-stanley.html
+- Walldrobe, plan the art and frames for a wall from one photo: https://jason-traum.github.io/projects/walldrobe.html
 - Research and strategy: https://jason-traum.github.io/research.html
 - How I use AI: https://jason-traum.github.io/ai.html
 - About me: https://jason-traum.github.io/background.html
