@@ -3348,14 +3348,14 @@ function easelPastel() {
       var R = Math.max(1e-6, w * B[0][i] + c * B[1][i] + m * B[2][i] + y * B[3][i] + rr * B[4][i] + gg * B[5][i] + bb * B[6][i]);
       ks[i] = (1 - R) * (1 - R) / (2 * R); lum += CMF[1][i] * R;
     }
-    o = { ks: ks, lum: Math.max(1e-6, lum) };
+    o = { ks: ks, lum: Math.max(1e-6, lum) * (1 + 1.6 * w) };
     if (cache.size > 20000) cache.clear();
     cache.set(key, o); return o;
   }
 
   function mix(a, b, q, out, k) {
     var A = spec(a[0], a[1], a[2]), Bc = spec(b[0], b[1], b[2]);
-    var ca = (1 - q) * A.lum, cb = q * Bc.lum, tot = ca + cb, X = 0, Y = 0, Z = 0;
+    var ca = (1 - q) * (1 - q) * A.lum, cb = q * q * Bc.lum, tot = ca + cb, X = 0, Y = 0, Z = 0;
     for (var i = 0; i < N; i++) {
       var v = (A.ks[i] * ca + Bc.ks[i] * cb) / tot, R = 1 + v - Math.sqrt(v * v + 2 * v);
       X += CMF[0][i] * R; Y += CMF[1][i] * R; Z += CMF[2][i] * R;
@@ -3414,8 +3414,9 @@ function easelPastel() {
   }
 
   function hex(h) { return [1, 3, 5].map(function (k) { return parseInt(h.slice(k, k + 2), 16); }); }
+  var TAKE = 0.2, KEEP = 0.38, PULL = 2, SOFT = 0.36, A3 = [0, 0, 0], B3 = [0, 0, 0], O3 = [0, 0, 0];
   var R = 10.5 * S, LN = Math.ceil(R * 2) + 1, color = hex('#3296FE');
-  var rough = new Float32Array(LN), grab = new Float32Array(LN), load = new Float32Array(LN), held = new Float32Array(LN * 3), lane = new Float32Array(LN * 3);
+  var rough = new Float32Array(LN), grab = new Float32Array(LN), load = new Float32Array(LN), pull = new Float32Array(LN), held = new Float32Array(LN * 3), lane = new Float32Array(LN * 3);
   var und = new Uint8ClampedArray(W * H * 3), cov = new Float32Array(W * H), was = new Float32Array(W * H), sid = new Uint16Array(W * H), at0 = new Float32Array(W * H);
   var stroke = 0, run = 0, pts = [], press = 1, box = null, hist = [], bytes = 0, keepC = new Uint8ClampedArray(W * H * 3), keepW = new Float32Array(W * H);
   function ink(k) {
@@ -3424,29 +3425,42 @@ function easelPastel() {
     mix(color, [held[k * 3], held[k * 3 + 1], held[k * 3 + 2]], t, lane, k * 3);
   }
   function fresh() {
-    var a = 0, b = 0, k, take = 1 - 0.42 * (0.3 * color[0] + 0.6 * color[1] + 0.1 * color[2]) / 255;
-    for (k = 0; k < LN; k++) { a = a * 0.45 + (Math.random() - 0.5); b = b * 0.76 + (Math.random() - 0.5) * 0.6; rough[k] = Math.max(-1, Math.min(1, a * 1.1 + b * 0.9)); grab[k] = take * Math.pow(Math.max(0, Math.min(1, 0.45 + b * 0.8 + a * 0.75)), 2.6); load[k] = 0; ink(k); }
+    var a = 0, b = 0, d = 0, k;
+    for (k = 0; k < LN; k++) { a = a * 0.45 + (Math.random() - 0.5); b = b * 0.76 + (Math.random() - 0.5) * 0.6; rough[k] = Math.max(-1, Math.min(1, a * 1.1 + b * 0.9)); d = d * 0.8 + (Math.random() - 0.5) * 0.6; grab[k] = Math.max(0.12, Math.min(1, 0.5 + d * 0.9 + a * 0.35)); pull[k] = Math.max(0, Math.min(1, 0.5 + d * 0.9 + (Math.random() - 0.5) * 0.18)); load[k] = 0; ink(k); }
   }
 
-  function drag(cx, cy, ux, uy, step) {
+  function rub(cx, cy, ux, uy, step) {
+    var n = step / (R * 0.25);
     for (var k = 0; k < LN; k++) {
       var u = (k / (LN - 1)) * 2 - 1, f = Math.sqrt(Math.max(0, 1 - u * u)) * R * 0.96 + 1;
-      var x = Math.round(cx + ux * f - uy * u * R * side), y = Math.round(cy + uy * f + ux * u * R * side), t = load[k] * Math.exp(-step / (R * 1.5));
+      var x = Math.round(cx + ux * f - uy * u * R * side), y = Math.round(cy + uy * f + ux * u * R * side), t = load[k], on = false;
       if (x >= 0 && y >= 0 && x < W && y < H) {
         var i = y * W + x, j = i * 3;
-        if (wax[i] > 0.12 && (sid[i] !== stroke || run - at0[i] > R * 2.4)) {
-          var g = grab[k] * 0.13 * step / (R * 0.25), w = t + g > 0 ? g / (t + g) : 1;
+        if (wax[i] > 0.1 && (sid[i] !== stroke || run - at0[i] > R * 2.4)) {
+          var g = Math.min(0.6, TAKE * grab[k] * n) * (1 - t), w = t + g > 0 ? g / (t + g) : 1; on = true;
           held[k * 3] += (col[j] - held[k * 3]) * w; held[k * 3 + 1] += (col[j + 1] - held[k * 3 + 1]) * w; held[k * 3 + 2] += (col[j + 2] - held[k * 3 + 2]) * w;
-          t = Math.min(0.33 * grab[k], t + g);
+          t += g;
         }
       }
-      load[k] = t; ink(k);
+      load[k] = t * Math.exp(-step / (R * (on ? 3.6 : 5))); ink(k);
+    }
+  }
+
+  function soften(cx, cy, step) {
+    var r = R * 0.92, o = Math.max(1, Math.round(1.1 * S)), x0 = Math.max(o, Math.floor(cx - r)), x1 = Math.min(W - 1 - o, Math.ceil(cx + r)), y0 = Math.max(o, Math.floor(cy - r)), y1 = Math.min(H - 1 - o, Math.ceil(cy + r)), k0 = Math.min(0.5, SOFT * step / (R * 0.25)), N4 = [-o, o, -o * W, o * W];
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      var dx = x - cx, dy = y - cy, d = (dx * dx + dy * dy) / (r * r); if (d >= 1) continue;
+      var i = y * W + x; if (wax[i] < 0.3) continue;
+      var a = 0, b = 0, c = 0, n = 0;
+      for (var q = 0; q < 4; q++) { var m = i + N4[q]; if (wax[m] < 0.3) continue; m *= 3; a += col[m]; b += col[m + 1]; c += col[m + 2]; n++; }
+      if (!n) continue;
+      var k = k0 * (1 - d), j = i * 3; col[j] += (a / n - col[j]) * k; col[j + 1] += (b / n - col[j + 1]) * k; col[j + 2] += (c / n - col[j + 2]) * k;
     }
   }
   function seg(ax, ay, bx, by) {
     var dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy), ux = L > 0 ? dx / L : dir[0], uy = L > 0 ? dy / L : dir[1];
     if (ux * dir[0] + uy * dir[1] < 0) side = -side;
-    drag(bx, by, ux, uy, L || R * 0.25);
+    rub(bx, by, ux, uy, L || R * 0.25);
     var x0 = Math.max(0, Math.floor(Math.min(ax, bx) - R - 1)), x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx) + R + 1)), y0 = Math.max(0, Math.floor(Math.min(ay, by) - R - 1)), y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by) + R + 1));
     for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
       var ox = x - ax, oy = y - ay, t = L > 0 ? Math.max(0, Math.min(L, ox * ux + oy * uy)) : 0, nx = ox - ux * t, ny = oy - uy * t, d = Math.sqrt(nx * nx + ny * ny) / R;
@@ -3456,16 +3470,31 @@ function easelPastel() {
       at0[i] = s;
       var u = (nx * -uy + ny * ux) / R * side, lk = Math.max(0, Math.min(LN - 1, Math.round((u + 1) * 0.5 * (LN - 1)))), rk = rough[lk];
       var p = d < 0.7 ? 1 : 1 - (d - 0.7) / 0.3; p = p * p * (3 - 2 * p);
+      var au = Math.abs(u), soft = au < 0.45 ? 1 : 1 - (au - 0.45) / 0.55; soft = soft * soft * (3 - 2 * soft);
 
       var full = Math.min(1, was[i] * 1.1), c = (p * 1.62 * press + rk * 0.26 * p - (1 - tooth[i]) * (1.05 - 0.72 * full)) / 0.5;
       c = c <= 0 ? 0 : c >= 1 ? 1 : c * c * (3 - 2 * c);
-      if (was[i] > 0.12) c *= 0.8 + 0.2 * Math.min(1, Math.max(0, rk * 1.6 + 1.1));
       if (c <= cov[i]) continue;
       cov[i] = c;
-      col[j] = und[j] + (lane[lk * 3] - und[j]) * c; col[j + 1] = und[j + 1] + (lane[lk * 3 + 1] - und[j + 1]) * c; col[j + 2] = und[j + 2] + (lane[lk * 3 + 2] - und[j + 2]) * c;
+      var lr = lane[lk * 3], lg = lane[lk * 3 + 1], lb = lane[lk * 3 + 2];
+
+      var wet = was[i] < 0.12 ? 0 : was[i] > 0.36 ? 1 : (was[i] - 0.12) / 0.24, back = pull[lk] * R * PULL, ex = Math.round(x - ux * back), ey = Math.round(y - uy * back), from = -1;
+      if (ex >= 0 && ey >= 0 && ex < W && ey < H) { var ei = ey * W + ex; if (sid[ei] === stroke ? was[ei] > 0.3 : wax[ei] > 0.3) from = ei * 3; }
+      if (from >= 0 || wet > 0) {
+        var keep = KEEP * (1.2 - 0.4 * tooth[i]) - rk * 0.08, src = from >= 0 && sid[from / 3] === stroke ? und : col;
+        if (from < 0) { src = und; from = j; keep *= 0.45; }
+        A3[0] = lr; A3[1] = lg; A3[2] = lb; B3[0] = src[from]; B3[1] = src[from + 1]; B3[2] = src[from + 2];
+        if (wet < 1) { mix(A3, B3, keep, O3, 0); lr = O3[0]; lg = O3[1]; lb = O3[2]; }
+      }
+      var cr = und[j] + (lr - und[j]) * c, cg = und[j + 1] + (lg - und[j + 1]) * c, cb = und[j + 2] + (lb - und[j + 2]) * c;
+      if (wet > 0) {
+        A3[0] = lane[lk * 3]; A3[1] = lane[lk * 3 + 1]; A3[2] = lane[lk * 3 + 2]; mix(A3, B3, 1 - (1 - keep) * (0.3 + 0.7 * soft) * c, O3, 0);
+        cr += (O3[0] - cr) * wet; cg += (O3[1] - cg) * wet; cb += (O3[2] - cb) * wet;
+      }
+      col[j] = cr; col[j + 1] = cg; col[j + 2] = cb;
       wax[i] = Math.round(Math.min(1.6, was[i] * (1 - 0.35 * c) + c * (0.5 + 0.2 * rk)) * 150) / 150;
     }
-    run += L; dir = [ux, uy];
+    run += L; dir = [ux, uy]; soften(bx, by, L || R * 0.25);
     if (!box) box = [x0, y0, x1, y1]; else { box[0] = Math.min(box[0], x0); box[1] = Math.min(box[1], y0); box[2] = Math.max(box[2], x1); box[3] = Math.max(box[3], y1); }
     mark(x0, y0, x1 + 1, y1 + 1);
   }
