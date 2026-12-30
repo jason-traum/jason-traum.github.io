@@ -2288,13 +2288,18 @@ dialog.pw-box.more .pw-txt { justify-items: start; padding: 0 12px; } dialog.pw-
 details.more > p + p { margin-top: 12px; }
 
 
-@media (min-width: 960px) { .outside { grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 44px; } }
+@media (min-width: 960px) { .outside { grid-template-columns: minmax(0, 1fr) minmax(300px, 480px); gap: 44px; } }
 .easel { margin: 0; display: grid; gap: 12px; }
-.ez-c { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 3px; background: var(--gal-mat); box-shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 12px 28px rgba(0, 0, 0, .35); touch-action: none; cursor: crosshair; }
-.ez-tray { display: grid; grid-template-columns: repeat(11, minmax(0, 40px)); justify-content: space-between; align-items: center; gap: 2px; }
+.ez-c { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 3px; background: var(--gal-mat); box-shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 12px 28px rgba(0, 0, 0, .35); touch-action: pan-y; cursor: crosshair; }
+.ez-tray { display: grid; grid-template-columns: repeat(12, minmax(0, 40px)); justify-content: space-between; align-items: center; gap: 2px; }
 .ez-p { appearance: none; background: none; border: 0; padding: 2px; width: 100%; aspect-ratio: 36 / 34; cursor: pointer; border-radius: 10px; }
 .ez-p svg { width: 100%; height: 100%; display: block; }
 .ez-p[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+.ez-p svg { transition: transform .12s ease-out; }
+.ez-p.ez-on svg { transform: translate(6%, -16%); }      
+.ez-go { justify-self: end; display: inline-flex; align-items: center; gap: 7px; font-size: 15.5px; font-weight: 600; padding-block: 4px; }
+.ez-go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@media (pointer: coarse) { .ez-go { min-height: 44px; } }
 .ez-p:focus-visible, .ez-u:focus-visible, .ez-x:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .ez-u, .ez-x { appearance: none; background: none; border: 0; box-sizing: border-box; width: 100%; aspect-ratio: 36 / 34; padding: 0; display: grid; place-items: center; color: var(--muted); cursor: pointer; border-radius: 10px; }
 :is(.ez-u, .ez-x) svg { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -2617,7 +2622,7 @@ details.more > p + p { margin-top: 12px; }
         <p>I also take a lot of photos when I travel. On a via ferrata trip in the Dolomites this fall I ended up as the group’s photographer, and some of those shots are in the wall below.</p>
         <p>At Wharton I’m on the boards of the AI &amp; Analytics Club and the Run &amp; Tri Club, as Run Captain.</p>
         </div>
-        <figure class="easel" id="easel"><canvas class="ez-c" width="400" height="300" role="img" aria-label="A canvas you can draw on with my chart colors as soft oil pastels. They blend like the real thing."></canvas><div class="ez-tray" role="group" aria-label="Paints"><button type="button" class="ez-p" data-c="#275C90" aria-pressed="false" aria-label="MS Blue"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#275C90"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#3296FE" aria-pressed="true" aria-label="Blue Razz"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#3296FE"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#39A174" aria-pressed="false" aria-label="Jade"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#39A174"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#8771D7" aria-pressed="false" aria-label="Amethyst"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#8771D7"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#CF612F" aria-pressed="false" aria-label="Carrot"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#CF612F"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#DA9408" aria-pressed="false" aria-label="Honey"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#DA9408"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#BF2C6E" aria-pressed="false" aria-label="Magenta"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#BF2C6E"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#95949B" aria-pressed="false" aria-label="Cool Grey"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#95949B"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#F5F3EE" aria-pressed="false" aria-label="White"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#F5F3EE"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-u" aria-label="Undo the last stroke" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" class="ez-x" aria-label="Clear the sheet" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg></button></div><script type="application/json" id="kmdata">{"B":[[1.0012,1.0012,1.0012,1.0012,1.0012,1.0011,1.0011,1.001,1.0009,1.0007,1.0005,1.0003,1.0001,0.99995,0.99982,0.99974,0.99971,0.99973,0.9998,0.9999,1,1.0001,1.0003,1.0004,1.0004,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005],[0.97059,0.97059,0.97063,0.97079,0.97137,0.97316,0.97674,0.98159,0.98628,0.98995,0.99249,0.99415,0.99518,0.99576,0.99591,0.99561,0.9946,0.99222,0.98624,0.96794,0.89129,0.5362,0.15411,0.057458,0.031535,0.022263,0.018202,0.016299,0.015366,0.014911,0.014695,0.014596,0.014547,0.014523,0.014512,0.014507,0.014504,0.014504],[0.99067,0.99067,0.99066,0.99062,0.99045,0.98987,0.98829,0.98429,0.97393,0.94182,0.81739,0.43247,0.13845,0.053735,0.029217,0.021314,0.020135,0.024132,0.037224,0.076051,0.20538,0.54127,0.81584,0.91282,0.94634,0.95993,0.96626,0.96933,0.97085,0.97161,0.97196,0.97213,0.97221,0.97225,0.97227,0.97228,0.97228,0.97228],[0.021052,0.021056,0.021075,0.021165,0.021503,0.022674,0.025824,0.033488,0.051907,0.10075,0.23913,0.5348,0.79781,0.91145,0.9538,0.97124,0.9793,0.98338,0.98546,0.98644,0.98674,0.98662,0.98628,0.98586,0.98547,0.98518,0.98497,0.98485,0.98478,0.98474,0.98472,0.98471,0.98471,0.9847,0.9847,0.9847,0.9847,0.9847],[0.031561,0.031552,0.031515,0.031332,0.030673,0.028648,0.024645,0.019296,0.014207,0.010294,0.0076191,0.005898,0.0048233,0.0042299,0.0040599,0.0043534,0.0053434,0.0076917,0.013597,0.031698,0.10786,0.46381,0.84706,0.94319,0.96886,0.97803,0.98204,0.98392,0.98485,0.98529,0.98551,0.98561,0.98565,0.98568,0.98569,0.98569,0.9857,0.9857],[0.0095561,0.0095582,0.0095673,0.0096129,0.0097837,0.010379,0.012003,0.016098,0.026706,0.059556,0.18604,0.57058,0.86147,0.94588,0.97047,0.97841,0.97959,0.97553,0.96229,0.92312,0.79343,0.45927,0.18557,0.088177,0.054363,0.040629,0.034222,0.031119,0.029571,0.028811,0.028449,0.028282,0.028199,0.028158,0.02814,0.028131,0.028127,0.028126],[0.9794,0.9794,0.97938,0.97929,0.97896,0.97781,0.97472,0.9672,0.94908,0.90085,0.76315,0.46592,0.20126,0.087752,0.045718,0.028471,0.020527,0.01653,0.014514,0.0136,0.01336,0.013549,0.013959,0.014443,0.014885,0.015225,0.015459,0.015602,0.015682,0.015725,0.015746,0.015756,0.015761,0.015763,0.015764,0.015765,0.015765,0.015765]],"CMF":[[0.000064692,0.00021941,0.0011206,0.0037666,0.011881,0.023286,0.034559,0.037224,0.032418,0.021233,0.010491,0.0032958,0.00050704,0.00094867,0.0062737,0.016865,0.02869,0.042675,0.056255,0.06947,0.083053,0.086126,0.090466,0.085004,0.070907,0.050629,0.035474,0.021468,0.012516,0.0068046,0.0034646,0.0014976,0.0007697,0.00040737,0.00016901,0.000095225,0.000049031,0.000019996],[0.0000018443,0.0000062053,0.00003101,0.00010475,0.00035364,0.00095147,0.0022823,0.0042073,0.0066888,0.0098884,0.015249,0.021418,0.033423,0.05131,0.070402,0.087839,0.094249,0.097957,0.094152,0.086781,0.078857,0.063527,0.053741,0.042646,0.031617,0.020885,0.01386,0.0081026,0.0046301,0.0024914,0.0012593,0.00054165,0.00027795,0.00014711,0.000061033,0.000034387,0.000017706,0.000007221],[0.00030502,0.0010368,0.0053131,0.017954,0.057078,0.11365,0.17336,0.19621,0.18608,0.13995,0.089175,0.047896,0.028146,0.016138,0.0077591,0.0042961,0.0020055,0.00086147,0.00036904,0.00019143,0.00014956,0.000092311,0.000068135,0.000028826,0.000015767,0.0000039406,0.000001584,0,0,0,0,0,0,0,0,0,0,0]],"M":[[3.241,-1.5374,-0.49861],[-0.96924,1.876,0.041555],[0.05563,-0.20398,1.057]]}</script></figure>
+        <figure class="easel" id="easel"><canvas class="ez-c" width="400" height="300" role="img" aria-label="Me in the Rockies, drawn in soft oil pastels in my chart colors, next to blank paper you can draw on."></canvas><div class="ez-tray" role="group" aria-label="Paints"><button type="button" class="ez-p" data-c="#5E1439" aria-pressed="false" aria-label="Dark Magenta"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#5E1439"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#275C90" aria-pressed="false" aria-label="MS Blue"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#275C90"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#3296FE" aria-pressed="true" aria-label="Blue Razz"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#3296FE"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#39A174" aria-pressed="false" aria-label="Jade"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#39A174"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#8771D7" aria-pressed="false" aria-label="Amethyst"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#8771D7"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#CF612F" aria-pressed="false" aria-label="Carrot"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#CF612F"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#DA9408" aria-pressed="false" aria-label="Honey"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#DA9408"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#BF2C6E" aria-pressed="false" aria-label="Magenta"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#BF2C6E"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#95949B" aria-pressed="false" aria-label="Cool Grey"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#95949B"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-p" data-c="#F5F3EE" aria-pressed="false" aria-label="White"><svg viewBox="0 0 100 92" aria-hidden="true"><g transform="rotate(-32 50 46)"><path d="M12 35h62l14 5q4 6 0 12l-14 5H12q-4 0-4-4V39q0-4 4-4z" style="fill:#F5F3EE"/><path d="M20 35h40v22H20z" fill="#fff" opacity=".42"/><path d="M20 41h40M20 51h40" stroke="#000" stroke-opacity=".18" stroke-width="1.5"/><path d="M74 35l14 5q4 6 0 12l-14 5" fill="#fff" opacity=".18"/></g></svg></button><button type="button" class="ez-u" aria-label="Undo the last stroke" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" class="ez-x" aria-label="Clear the sheet" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg></button></div><a class="ez-go" href="paint.html">Paint your own<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7.5 7.5M10 20H4v-6M4 20l7.5-7.5"/></svg></a><script type="application/json" id="kmdata">{"B":[[1.0012,1.0012,1.0012,1.0012,1.0012,1.0011,1.0011,1.001,1.0009,1.0007,1.0005,1.0003,1.0001,0.99995,0.99982,0.99974,0.99971,0.99973,0.9998,0.9999,1,1.0001,1.0003,1.0004,1.0004,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005],[0.97059,0.97059,0.97063,0.97079,0.97137,0.97316,0.97674,0.98159,0.98628,0.98995,0.99249,0.99415,0.99518,0.99576,0.99591,0.99561,0.9946,0.99222,0.98624,0.96794,0.89129,0.5362,0.15411,0.057458,0.031535,0.022263,0.018202,0.016299,0.015366,0.014911,0.014695,0.014596,0.014547,0.014523,0.014512,0.014507,0.014504,0.014504],[0.99067,0.99067,0.99066,0.99062,0.99045,0.98987,0.98829,0.98429,0.97393,0.94182,0.81739,0.43247,0.13845,0.053735,0.029217,0.021314,0.020135,0.024132,0.037224,0.076051,0.20538,0.54127,0.81584,0.91282,0.94634,0.95993,0.96626,0.96933,0.97085,0.97161,0.97196,0.97213,0.97221,0.97225,0.97227,0.97228,0.97228,0.97228],[0.021052,0.021056,0.021075,0.021165,0.021503,0.022674,0.025824,0.033488,0.051907,0.10075,0.23913,0.5348,0.79781,0.91145,0.9538,0.97124,0.9793,0.98338,0.98546,0.98644,0.98674,0.98662,0.98628,0.98586,0.98547,0.98518,0.98497,0.98485,0.98478,0.98474,0.98472,0.98471,0.98471,0.9847,0.9847,0.9847,0.9847,0.9847],[0.031561,0.031552,0.031515,0.031332,0.030673,0.028648,0.024645,0.019296,0.014207,0.010294,0.0076191,0.005898,0.0048233,0.0042299,0.0040599,0.0043534,0.0053434,0.0076917,0.013597,0.031698,0.10786,0.46381,0.84706,0.94319,0.96886,0.97803,0.98204,0.98392,0.98485,0.98529,0.98551,0.98561,0.98565,0.98568,0.98569,0.98569,0.9857,0.9857],[0.0095561,0.0095582,0.0095673,0.0096129,0.0097837,0.010379,0.012003,0.016098,0.026706,0.059556,0.18604,0.57058,0.86147,0.94588,0.97047,0.97841,0.97959,0.97553,0.96229,0.92312,0.79343,0.45927,0.18557,0.088177,0.054363,0.040629,0.034222,0.031119,0.029571,0.028811,0.028449,0.028282,0.028199,0.028158,0.02814,0.028131,0.028127,0.028126],[0.9794,0.9794,0.97938,0.97929,0.97896,0.97781,0.97472,0.9672,0.94908,0.90085,0.76315,0.46592,0.20126,0.087752,0.045718,0.028471,0.020527,0.01653,0.014514,0.0136,0.01336,0.013549,0.013959,0.014443,0.014885,0.015225,0.015459,0.015602,0.015682,0.015725,0.015746,0.015756,0.015761,0.015763,0.015764,0.015765,0.015765,0.015765]],"CMF":[[0.000064692,0.00021941,0.0011206,0.0037666,0.011881,0.023286,0.034559,0.037224,0.032418,0.021233,0.010491,0.0032958,0.00050704,0.00094867,0.0062737,0.016865,0.02869,0.042675,0.056255,0.06947,0.083053,0.086126,0.090466,0.085004,0.070907,0.050629,0.035474,0.021468,0.012516,0.0068046,0.0034646,0.0014976,0.0007697,0.00040737,0.00016901,0.000095225,0.000049031,0.000019996],[0.0000018443,0.0000062053,0.00003101,0.00010475,0.00035364,0.00095147,0.0022823,0.0042073,0.0066888,0.0098884,0.015249,0.021418,0.033423,0.05131,0.070402,0.087839,0.094249,0.097957,0.094152,0.086781,0.078857,0.063527,0.053741,0.042646,0.031617,0.020885,0.01386,0.0081026,0.0046301,0.0024914,0.0012593,0.00054165,0.00027795,0.00014711,0.000061033,0.000034387,0.000017706,0.000007221],[0.00030502,0.0010368,0.0053131,0.017954,0.057078,0.11365,0.17336,0.19621,0.18608,0.13995,0.089175,0.047896,0.028146,0.016138,0.0077591,0.0042961,0.0020055,0.00086147,0.00036904,0.00019143,0.00014956,0.000092311,0.000068135,0.000028826,0.000015767,0.0000039406,0.000001584,0,0,0,0,0,0,0,0,0,0,0]],"M":[[3.241,-1.5374,-0.49861],[-0.96924,1.876,0.041555],[0.05563,-0.20398,1.057]]}</script></figure>
       </div>
       <figure class="gal" id="gal">
         <div class="gal-room" role="group" aria-label="A room with my paintings and photos on the wall">
@@ -3857,294 +3862,6 @@ document.querySelectorAll('.palette-fig').forEach(function (fig) {
   draw();
 })();
 
-function easelPastel() {
-  var ez = document.getElementById('easel'), kd = document.getElementById('kmdata');
-  if (!ez || !kd) return;
-  var T; try { T = JSON.parse(kd.textContent); } catch (e) { return; }
-  var cv = ez.querySelector('canvas'), ctx = cv.getContext && cv.getContext('2d');
-  if (!ctx) return;
-  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cw = cv.getBoundingClientRect().width || 400, dpr = Math.min(2, window.devicePixelRatio || 1);
-  var W = Math.max(320, Math.min(1000, Math.round(cw * dpr))), H = Math.round(W * 3 / 4), S = W / 400;
-  cv.width = W; cv.height = H;
-
-  var N = 38, B = T.B, CMF = T.CMF, M = T.M, cache = new Map();
-  function unc(x) { x /= 255; return x > 0.04045 ? Math.pow((x + 0.055) / 1.055, 2.4) : x / 12.92; }
-  function cmp(x) { x = x > 0.0031308 ? 1.055 * Math.pow(x, 1 / 2.4) - 0.055 : x * 12.92; return x <= 0 ? 0 : x >= 1 ? 255 : x * 255; }
-  function spec(r, g, b) {
-    r = Math.round(r / 3) * 3; g = Math.round(g / 3) * 3; b = Math.round(b / 3) * 3;
-    var key = (r << 16) | (g << 8) | b, o = cache.get(key);
-    if (o) return o;
-    var lr = unc(r), lg = unc(g), lb = unc(b), w = Math.min(lr, lg, lb);
-    lr -= w; lg -= w; lb -= w;
-    var c = Math.min(lg, lb), m = Math.min(lr, lb), y = Math.min(lr, lg);
-    var rr = Math.max(0, Math.min(lr - lb, lr - lg)), gg = Math.max(0, Math.min(lg - lb, lg - lr)), bb = Math.max(0, Math.min(lb - lg, lb - lr));
-    var ks = new Float32Array(N), lum = 0;
-    for (var i = 0; i < N; i++) {
-      var R = Math.max(1e-6, w * B[0][i] + c * B[1][i] + m * B[2][i] + y * B[3][i] + rr * B[4][i] + gg * B[5][i] + bb * B[6][i]);
-      ks[i] = (1 - R) * (1 - R) / (2 * R); lum += CMF[1][i] * R;
-    }
-    o = { ks: ks, lum: Math.max(1e-6, lum) * (1 + 1.6 * w) };
-    if (cache.size > 20000) cache.clear();
-    cache.set(key, o); return o;
-  }
-
-  function mix(a, b, q, out, k) {
-    var A = spec(a[0], a[1], a[2]), Bc = spec(b[0], b[1], b[2]);
-    var ca = (1 - q) * (1 - q) * A.lum, cb = q * q * Bc.lum, tot = ca + cb, X = 0, Y = 0, Z = 0;
-    for (var i = 0; i < N; i++) {
-      var v = (A.ks[i] * ca + Bc.ks[i] * cb) / tot, R = 1 + v - Math.sqrt(v * v + 2 * v);
-      X += CMF[0][i] * R; Y += CMF[1][i] * R; Z += CMF[2][i] * R;
-    }
-    out[k] = cmp(M[0][0] * X + M[0][1] * Y + M[0][2] * Z);
-    out[k + 1] = cmp(M[1][0] * X + M[1][1] * Y + M[1][2] * Z);
-    out[k + 2] = cmp(M[2][0] * X + M[2][1] * Y + M[2][2] * Z);
-  }
-
-  var seed = 7;
-  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-  function octave(cell, sx) {
-    var cx = cell * (sx || 1), gw = Math.ceil(W / cx) + 2, gh = Math.ceil(H / cell) + 2, L = new Float32Array(gw * gh), out = new Float32Array(W * H);
-    for (var k = 0; k < L.length; k++) L[k] = rnd();
-    for (var y = 0; y < H; y++) {
-      var fy = y / cell, iy = fy | 0, ty = fy - iy; ty = ty * ty * (3 - 2 * ty);
-      for (var x = 0; x < W; x++) {
-        var fx = x / cx, ix = fx | 0, tx = fx - ix; tx = tx * tx * (3 - 2 * tx);
-        var a = L[iy * gw + ix], b = L[iy * gw + ix + 1], c = L[(iy + 1) * gw + ix], d = L[(iy + 1) * gw + ix + 1];
-        out[y * W + x] = (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty;
-      }
-    }
-    return out;
-  }
-  var tooth = new Float32Array(W * H), col = new Uint8ClampedArray(W * H * 3), wax = new Float32Array(W * H);
-  (function () {
-    var a = octave(0.8 * S), b = octave(1.5 * S), c = octave(3.2 * S, 1.3);
-    for (var i = 0; i < tooth.length; i++) { var v = (0.42 * a[i] + 0.36 * b[i] + 0.22 * c[i] - 0.5) * 2.1 + 0.5; tooth[i] = v < 0 ? 0 : v > 1 ? 1 : v; }
-  })();
-  var PAPER = [246, 243, 236];
-  function blank() {
-    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-      var i = y * W + x, e = (tooth[i] - tooth[y < H - 1 && x < W - 1 ? i + W + 1 : i]) * 9 * Math.min(1, 0.4 + 0.3 * S) - (1 - tooth[i]) * 5;
-      col[i * 3] = PAPER[0] + e; col[i * 3 + 1] = PAPER[1] + e; col[i * 3 + 2] = PAPER[2] + e;
-    }
-    wax.fill(0);
-  }
-  blank();
-
-  var img = ctx.createImageData(W, H), px = img.data, dirty = null, queued = false;
-  function mark(x0, y0, x1, y1) {
-    if (!dirty) dirty = [x0, y0, x1, y1];
-    else { dirty[0] = Math.min(dirty[0], x0); dirty[1] = Math.min(dirty[1], y0); dirty[2] = Math.max(dirty[2], x1); dirty[3] = Math.max(dirty[3], y1); }
-    if (!queued) { queued = true; requestAnimationFrame(render); }
-  }
-  function render() {
-    queued = false; if (!dirty) return;
-    var x0 = Math.max(0, dirty[0] - 2), y0 = Math.max(0, dirty[1] - 2), x1 = Math.min(W, dirty[2] + 2), y1 = Math.min(H, dirty[3] + 2); dirty = null;
-    for (var y = y0; y < y1; y++) for (var x = x0; x < x1; x++) {
-      var i = y * W + x, j = i * 3, q = i * 4, h = wax[i], lit = 0;
-      if (x > 0 && y > 0 && x < W - 1 && y < H - 1) lit = (h - wax[i - W - 1] + (wax[i + W + 1] - h)) * 34;
-      if (h > 0) lit += (tooth[i] - 0.5) * 12 * Math.min(1, h * 2);
-      px[q] = col[j] + lit; px[q + 1] = col[j + 1] + lit; px[q + 2] = col[j + 2] + lit; px[q + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0, x0, y0, x1 - x0, y1 - y0);
-  }
-
-  function hex(h) { return [1, 3, 5].map(function (k) { return parseInt(h.slice(k, k + 2), 16); }); }
-  var TAKE = 0.2, KEEP = 0.38, PULL = 2, SOFT = 0.36, A3 = [0, 0, 0], B3 = [0, 0, 0], O3 = [0, 0, 0];
-  var R = 10.5 * S, LN = Math.ceil(R * 2) + 1, color = hex('#3296FE');
-  var rough = new Float32Array(LN), grab = new Float32Array(LN), load = new Float32Array(LN), pull = new Float32Array(LN), held = new Float32Array(LN * 3), lane = new Float32Array(LN * 3);
-  var und = new Uint8ClampedArray(W * H * 3), cov = new Float32Array(W * H), was = new Float32Array(W * H), sid = new Uint16Array(W * H), at0 = new Float32Array(W * H);
-  var stroke = 0, run = 0, pts = [], press = 1, box = null, hist = [], bytes = 0, keepC = new Uint8ClampedArray(W * H * 3), keepW = new Float32Array(W * H);
-  function ink(k) {
-    var t = load[k];
-    if (t < 0.02) { lane[k * 3] = color[0]; lane[k * 3 + 1] = color[1]; lane[k * 3 + 2] = color[2]; return; }
-    mix(color, [held[k * 3], held[k * 3 + 1], held[k * 3 + 2]], t, lane, k * 3);
-  }
-  function fresh() {
-    var a = 0, b = 0, d = 0, k;
-    for (k = 0; k < LN; k++) { a = a * 0.45 + (Math.random() - 0.5); b = b * 0.76 + (Math.random() - 0.5) * 0.6; rough[k] = Math.max(-1, Math.min(1, a * 1.1 + b * 0.9)); d = d * 0.8 + (Math.random() - 0.5) * 0.6; grab[k] = Math.max(0.12, Math.min(1, 0.5 + d * 0.9 + a * 0.35)); pull[k] = Math.max(0, Math.min(1, 0.5 + d * 0.9 + (Math.random() - 0.5) * 0.18)); load[k] = 0; ink(k); }
-  }
-
-  function rub(cx, cy, ux, uy, step) {
-    var n = step / (R * 0.25);
-    for (var k = 0; k < LN; k++) {
-      var u = (k / (LN - 1)) * 2 - 1, f = Math.sqrt(Math.max(0, 1 - u * u)) * R * 0.96 + 1;
-      var x = Math.round(cx + ux * f - uy * u * R * side), y = Math.round(cy + uy * f + ux * u * R * side), t = load[k], on = false;
-      if (x >= 0 && y >= 0 && x < W && y < H) {
-        var i = y * W + x, j = i * 3;
-        if (wax[i] > 0.1 && (sid[i] !== stroke || run - at0[i] > R * 2.4)) {
-          var g = Math.min(0.6, TAKE * grab[k] * n) * (1 - t), w = t + g > 0 ? g / (t + g) : 1; on = true;
-          held[k * 3] += (col[j] - held[k * 3]) * w; held[k * 3 + 1] += (col[j + 1] - held[k * 3 + 1]) * w; held[k * 3 + 2] += (col[j + 2] - held[k * 3 + 2]) * w;
-          t += g;
-        }
-      }
-      load[k] = t * Math.exp(-step / (R * (on ? 3.6 : 5))); ink(k);
-    }
-  }
-
-  function soften(cx, cy, step) {
-    var r = R * 0.92, o = Math.max(1, Math.round(1.1 * S)), x0 = Math.max(o, Math.floor(cx - r)), x1 = Math.min(W - 1 - o, Math.ceil(cx + r)), y0 = Math.max(o, Math.floor(cy - r)), y1 = Math.min(H - 1 - o, Math.ceil(cy + r)), k0 = Math.min(0.5, SOFT * step / (R * 0.25)), N4 = [-o, o, -o * W, o * W];
-    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
-      var dx = x - cx, dy = y - cy, d = (dx * dx + dy * dy) / (r * r); if (d >= 1) continue;
-      var i = y * W + x; if (wax[i] < 0.3) continue;
-      var a = 0, b = 0, c = 0, n = 0;
-      for (var q = 0; q < 4; q++) { var m = i + N4[q]; if (wax[m] < 0.3) continue; m *= 3; a += col[m]; b += col[m + 1]; c += col[m + 2]; n++; }
-      if (!n) continue;
-      var k = k0 * (1 - d), j = i * 3; col[j] += (a / n - col[j]) * k; col[j + 1] += (b / n - col[j + 1]) * k; col[j + 2] += (c / n - col[j + 2]) * k;
-    }
-  }
-  function seg(ax, ay, bx, by) {
-    var dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy), ux = L > 0 ? dx / L : dir[0], uy = L > 0 ? dy / L : dir[1];
-    if (ux * dir[0] + uy * dir[1] < 0) side = -side;
-    rub(bx, by, ux, uy, L || R * 0.25);
-    var x0 = Math.max(0, Math.floor(Math.min(ax, bx) - R - 1)), x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx) + R + 1)), y0 = Math.max(0, Math.floor(Math.min(ay, by) - R - 1)), y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by) + R + 1));
-    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
-      var ox = x - ax, oy = y - ay, t = L > 0 ? Math.max(0, Math.min(L, ox * ux + oy * uy)) : 0, nx = ox - ux * t, ny = oy - uy * t, d = Math.sqrt(nx * nx + ny * ny) / R;
-      if (d >= 1) continue;
-      var i = y * W + x, j = i * 3, s = run + t;
-      if (sid[i] !== stroke || s - at0[i] > R * 2.4) { sid[i] = stroke; cov[i] = 0; was[i] = wax[i]; und[j] = col[j]; und[j + 1] = col[j + 1]; und[j + 2] = col[j + 2]; }
-      at0[i] = s;
-      var u = (nx * -uy + ny * ux) / R * side, lk = Math.max(0, Math.min(LN - 1, Math.round((u + 1) * 0.5 * (LN - 1)))), rk = rough[lk];
-      var p = d < 0.7 ? 1 : 1 - (d - 0.7) / 0.3; p = p * p * (3 - 2 * p);
-      var au = Math.abs(u), soft = au < 0.45 ? 1 : 1 - (au - 0.45) / 0.55; soft = soft * soft * (3 - 2 * soft);
-
-      var full = Math.min(1, was[i] * 1.1), c = (p * 1.62 * press + rk * 0.26 * p - (1 - tooth[i]) * (1.05 - 0.72 * full)) / 0.5;
-      c = c <= 0 ? 0 : c >= 1 ? 1 : c * c * (3 - 2 * c);
-      if (c <= cov[i]) continue;
-      cov[i] = c;
-      var lr = lane[lk * 3], lg = lane[lk * 3 + 1], lb = lane[lk * 3 + 2];
-
-      var wet = was[i] < 0.12 ? 0 : was[i] > 0.36 ? 1 : (was[i] - 0.12) / 0.24, back = pull[lk] * R * PULL, ex = Math.round(x - ux * back), ey = Math.round(y - uy * back), from = -1;
-      if (ex >= 0 && ey >= 0 && ex < W && ey < H) { var ei = ey * W + ex; if (sid[ei] === stroke ? was[ei] > 0.3 : wax[ei] > 0.3) from = ei * 3; }
-      if (from >= 0 || wet > 0) {
-        var keep = KEEP * (1.2 - 0.4 * tooth[i]) - rk * 0.08, src = from >= 0 && sid[from / 3] === stroke ? und : col;
-        if (from < 0) { src = und; from = j; keep *= 0.45; }
-        A3[0] = lr; A3[1] = lg; A3[2] = lb; B3[0] = src[from]; B3[1] = src[from + 1]; B3[2] = src[from + 2];
-        if (wet < 1) { mix(A3, B3, keep, O3, 0); lr = O3[0]; lg = O3[1]; lb = O3[2]; }
-      }
-      var cr = und[j] + (lr - und[j]) * c, cg = und[j + 1] + (lg - und[j + 1]) * c, cb = und[j + 2] + (lb - und[j + 2]) * c;
-      if (wet > 0) {
-        A3[0] = lane[lk * 3]; A3[1] = lane[lk * 3 + 1]; A3[2] = lane[lk * 3 + 2]; mix(A3, B3, 1 - (1 - keep) * (0.3 + 0.7 * soft) * c, O3, 0);
-        cr += (O3[0] - cr) * wet; cg += (O3[1] - cg) * wet; cb += (O3[2] - cb) * wet;
-      }
-      col[j] = cr; col[j + 1] = cg; col[j + 2] = cb;
-      wax[i] = Math.round(Math.min(1.6, was[i] * (1 - 0.35 * c) + c * (0.5 + 0.2 * rk)) * 150) / 150;
-    }
-    run += L; dir = [ux, uy]; soften(bx, by, L || R * 0.25);
-    if (!box) box = [x0, y0, x1, y1]; else { box[0] = Math.min(box[0], x0); box[1] = Math.min(box[1], y0); box[2] = Math.max(box[2], x1); box[3] = Math.max(box[3], y1); }
-    mark(x0, y0, x1 + 1, y1 + 1);
-  }
-  var dir = [1, 0], side = 1, dot = null;
-  function lift() {
-    for (var y = dot[1]; y <= dot[3]; y++) for (var x = dot[0]; x <= dot[2]; x++) { var i = y * W + x, j = i * 3; if (sid[i] !== stroke) continue; col[j] = und[j]; col[j + 1] = und[j + 1]; col[j + 2] = und[j + 2]; wax[i] = was[i]; sid[i] = 0; }
-    dot = null;
-  }
-  function curve(a, c, b) {
-    var L = Math.hypot(c[0] - a[0], c[1] - a[1]) + Math.hypot(b[0] - c[0], b[1] - c[1]), n = Math.max(1, Math.ceil(L / (R * 0.25))), x = a[0], y = a[1];
-    for (var k = 1; k <= n; k++) { var t = k / n, v = 1 - t, nx = v * v * a[0] + 2 * v * t * c[0] + t * t * b[0], ny = v * v * a[1] + 2 * v * t * c[1] + t * t * b[1]; seg(x, y, nx, ny); x = nx; y = ny; }
-  }
-  function start(x, y) {
-    stroke = (stroke + 1) % 65535 || 1; run = 0; box = null; fresh(); keepC.set(col); keepW.set(wax);
-    pts = [[x, y]]; dir = [1, 0]; side = 1; seg(x, y, x, y);
-    dot = box.slice();
-  }
-  function move(x, y) {
-    var l = pts[pts.length - 1]; if (Math.hypot(x - l[0], y - l[1]) < 0.8 * S) return;
-    pts.push([x, y]); var n = pts.length;
-    if (n === 2) { lift(); dir = [x - l[0], y - l[1]]; curve(pts[0], pts[0], [(l[0] + x) / 2, (l[1] + y) / 2]); return; }
-    var p = pts[n - 3]; curve([(p[0] + l[0]) / 2, (p[1] + l[1]) / 2], l, [(l[0] + x) / 2, (l[1] + y) / 2]);
-    if (n > 8) pts.splice(0, n - 4);
-  }
-  function end() {
-    var n = pts.length; if (!n) return;
-    if (n > 1) { var a = pts[n - 2], b = pts[n - 1]; curve([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], b, b); }
-    pts = [];
-    if (!box) return;
-    var x0 = box[0], y0 = box[1], w = box[2] - x0 + 1, h = box[3] - y0 + 1, c = new Uint8ClampedArray(w * h * 3), z = new Uint8Array(w * h);
-    for (var y = 0; y < h; y++) { var o = (y0 + y) * W + x0; c.set(keepC.subarray(o * 3, (o + w) * 3), y * w * 3); for (var x = 0; x < w; x++) z[y * w + x] = Math.round(keepW[o + x] * 150); }
-    hist.push([x0, y0, w, h, c, z]); bytes += w * h * 4; while (hist.length > 1 && bytes > 48e6) { var f = hist.shift(); bytes -= f[2] * f[3] * 4; }
-    tell();
-  }
-  function undo() {
-    var s = hist.pop(); if (!s) return; bytes -= s[2] * s[3] * 4;
-    for (var y = 0; y < s[3]; y++) { var o = (s[1] + y) * W + s[0]; col.set(s[4].subarray(y * s[2] * 3, (y + 1) * s[2] * 3), o * 3); for (var x = 0; x < s[2]; x++) wax[o + x] = s[5][y * s[2] + x] / 150; }
-    mark(s[0], s[1], s[0] + s[2], s[1] + s[3]); tell();
-  }
-
-  var undoB = ez.querySelector('.ez-u'), clearB = ez.querySelector('.ez-x'), sticks = [].slice.call(ez.querySelectorAll('.ez-p')), pid = null, touched = false, was0 = 0;
-  function tell() { [undoB, clearB].forEach(function (b) { if (b) b.disabled = !hist.length; }); }
-  function at(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
-  function weight(e, q) {
-    if (e.pointerType === 'pen' && e.pressure > 0) { press = 0.72 + 0.36 * e.pressure; return; }
-    var l = pts[pts.length - 1], dt = Math.max(1, e.timeStamp - was0), v = Math.hypot(q[0] - l[0], q[1] - l[1]) / S / dt; was0 = e.timeStamp;
-    press += (1 - 0.15 * Math.max(0, Math.min(1, (v - 0.6) / 1.8)) - press) * 0.25;
-  }
-  cv.addEventListener('pointerdown', function (e) {
-    if (pid !== null || e.button > 0) return;
-    if (!touched) { touched = true; if (pts.length) end(); }
-    pid = e.pointerId; press = 1; was0 = e.timeStamp;
-    try { cv.setPointerCapture(pid); } catch (er) {}
-    var q = at(e); start(q[0], q[1]); e.preventDefault();
-  });
-  cv.addEventListener('pointermove', function (e) {
-    if (e.pointerId !== pid) return;
-    var es = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if (!es.length) es = [e];
-    es.forEach(function (ev) { var q = at(ev); weight(ev, q); move(q[0], q[1]); });
-  });
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { cv.addEventListener(t, function (e) { if (e.pointerId === pid) { pid = null; end(); } }); });
-  function choose(b) {
-    sticks.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-    var h = b.getAttribute('data-c'), d = Math.round(R * 2 * cw / W); color = hex(h);
-
-    cv.style.cursor = "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + (d + 4) + '" height="' + (d + 4) + '"><circle cx="' + (d / 2 + 2) + '" cy="' + (d / 2 + 2) + '" r="' + d / 2 + '" fill="' + h + '" fill-opacity=".35" stroke="#fff" stroke-width="2.5"/><circle cx="' + (d / 2 + 2) + '" cy="' + (d / 2 + 2) + '" r="' + d / 2 + '" fill="none" stroke="#141619" stroke-width="1"/></svg>') + "\") " + (d / 2 + 2) + ' ' + (d / 2 + 2) + ', crosshair';
-  }
-  sticks.forEach(function (b) { b.addEventListener('click', function () { choose(b); }); });
-  if (undoB) undoB.addEventListener('click', function () { touched = true; if (pts.length) end(); undo(); });
-  clearB.addEventListener('click', function () {
-    touched = true; if (pts.length) end();
-    keepC.set(col); keepW.set(wax); blank(); box = [0, 0, W - 1, H - 1]; pts = [[0, 0]]; end(); mark(0, 0, W, H);
-  });
-  addEventListener('keydown', function (e) {
-    if ((e.key === 'z' || e.key === 'Z') && (e.metaKey || e.ctrlKey) && !e.shiftKey && touched && hist.length && !/^(input|textarea|select)$/i.test((document.activeElement || {}).tagName || '')) {
-      var r = cv.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) { undo(); e.preventDefault(); }
-    }
-  });
-
-  function demo() {
-    var strokes = [
-      ['#3296FE', function (t) { return [40 + t * 300, 110 + Math.sin(t * 5) * 22]; }],
-      ['#3296FE', function (t) { return [60 + t * 270, 126 + Math.sin(t * 5 + 0.4) * 20]; }],
-      ['#DA9408', function (t) { return [110 + t * 230, 250 - t * 190 + Math.sin(t * 4) * 10]; }]
-    ];
-    function run(k) {
-      if (k >= strokes.length) { choose(sticks[1] || sticks[0]); return; }
-      var P = strokes[k][1], q = P(0); color = hex(strokes[k][0]); press = 1; start(q[0] * S, q[1] * S);
-      function next() { end(); setTimeout(function () { if (!touched) run(k + 1); }, calm ? 0 : 200); }
-      if (calm) { for (var t = 0.02; t <= 1; t += 0.02) { q = P(t); move(q[0] * S, q[1] * S); } next(); return; }
-      var t0 = null;
-      requestAnimationFrame(function f(now) {
-        if (touched) return;
-        if (t0 === null) t0 = now;
-        var t = Math.min(1, (now - t0) / 900), q = P(t * t * (3 - 2 * t)); move(q[0] * S, q[1] * S);
-        if (t < 1) requestAnimationFrame(f); else next();
-      });
-    }
-    run(0);
-  }
-  choose(sticks[1] || sticks[0]); tell(); mark(0, 0, W, H); cv.setAttribute('data-ready', '');
-  if (window.IntersectionObserver && !calm) {
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); if (!touched) demo(); } }, { threshold: 0.6 });
-    io.observe(cv);
-  } else demo();
-}
-
-(function () {
-  var ez = document.getElementById('easel'); if (!ez) return;
-  if (!window.IntersectionObserver) { easelPastel(); return; }
-  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); easelPastel(); } }, { rootMargin: '900px 0px' });
-  io.observe(ez);
-})();
-
 (function () {
   var hm = document.getElementById('hm'), dd = document.getElementById('hmdata');
   if (!hm || !dd) return;
@@ -5317,6 +5034,411 @@ try {
   })();
 })();
 
+</script>
+<script>
+
+function pastelPaper(cv, T, o) {
+  var ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return null;
+  var W = o.w, H = o.h, S = o.s, tell = o.tell || function () {};
+  cv.width = W; cv.height = H;
+
+  var N = 38, B = T.B, CMF = T.CMF, M = T.M, cache = new Map();
+  function unc(x) { x /= 255; return x > 0.04045 ? Math.pow((x + 0.055) / 1.055, 2.4) : x / 12.92; }
+  function cmp(x) { x = x > 0.0031308 ? 1.055 * Math.pow(x, 1 / 2.4) - 0.055 : x * 12.92; return x <= 0 ? 0 : x >= 1 ? 255 : x * 255; }
+  function spec(r, g, b) {
+    r = Math.round(r / 3) * 3; g = Math.round(g / 3) * 3; b = Math.round(b / 3) * 3;
+    var key = (r << 16) | (g << 8) | b, o = cache.get(key);
+    if (o) return o;
+    var lr = unc(r), lg = unc(g), lb = unc(b), w = Math.min(lr, lg, lb);
+    lr -= w; lg -= w; lb -= w;
+    var c = Math.min(lg, lb), m = Math.min(lr, lb), y = Math.min(lr, lg);
+    var rr = Math.max(0, Math.min(lr - lb, lr - lg)), gg = Math.max(0, Math.min(lg - lb, lg - lr)), bb = Math.max(0, Math.min(lb - lg, lb - lr));
+    var ks = new Float32Array(N), lum = 0;
+    for (var i = 0; i < N; i++) {
+      var R = Math.max(1e-6, w * B[0][i] + c * B[1][i] + m * B[2][i] + y * B[3][i] + rr * B[4][i] + gg * B[5][i] + bb * B[6][i]);
+      ks[i] = (1 - R) * (1 - R) / (2 * R); lum += CMF[1][i] * R;
+    }
+    o = { ks: ks, lum: Math.max(1e-6, lum) * (1 + 1.6 * w) };
+    if (cache.size > 20000) cache.clear();
+    cache.set(key, o); return o;
+  }
+
+  function mix(a, b, q, out, k) {
+    var A = spec(a[0], a[1], a[2]), Bc = spec(b[0], b[1], b[2]);
+    var ca = (1 - q) * (1 - q) * A.lum, cb = q * q * Bc.lum, tot = ca + cb, X = 0, Y = 0, Z = 0;
+    for (var i = 0; i < N; i++) {
+      var v = (A.ks[i] * ca + Bc.ks[i] * cb) / tot, R = 1 + v - Math.sqrt(v * v + 2 * v);
+      X += CMF[0][i] * R; Y += CMF[1][i] * R; Z += CMF[2][i] * R;
+    }
+    out[k] = cmp(M[0][0] * X + M[0][1] * Y + M[0][2] * Z);
+    out[k + 1] = cmp(M[1][0] * X + M[1][1] * Y + M[1][2] * Z);
+    out[k + 2] = cmp(M[2][0] * X + M[2][1] * Y + M[2][2] * Z);
+  }
+
+  var Q = 13, QB = null, QC, qt, qn = 0, qk, ql, qs = 1 << 15, sr;
+  function quick(a, b, q, out, k) {
+    if (!QB) {
+      QB = B.map(function (v) { return Float32Array.from({ length: Q }, function (_, i) { var t = 0, n = 0; for (var j = i * 3; j < Math.min(N, i * 3 + 3); j++) { t += v[j]; n++; } return t / n; }); });
+      QC = CMF.map(function (v) { return Float32Array.from({ length: Q }, function (_, i) { var t = 0; for (var j = i * 3; j < Math.min(N, i * 3 + 3); j++) t += v[j]; return t; }); });
+      qt = new Int32Array(1 << 18).fill(-1); qk = new Float32Array(qs * Q); ql = new Float32Array(qs); sr = new Uint8ClampedArray(4097); for (var z = 0; z < 4097; z++) sr[z] = cmp(z / 4096);
+    }
+    var A = quickSpec(a[0], a[1], a[2]), Z = quickSpec(b[0], b[1], b[2]); if (qt[(a[0] >> 2) << 12 | (a[1] >> 2) << 6 | a[2] >> 2] !== A) A = quickSpec(a[0], a[1], a[2]);
+    var ca = (1 - q) * (1 - q) * ql[A], cb = q * q * ql[Z], tot = ca + cb, X = 0, Y = 0, V = 0; A *= Q; Z *= Q; ca /= tot; cb /= tot;
+    for (var i = 0; i < Q; i++) { var v = qk[A + i] * ca + qk[Z + i] * cb, R = 1 + v - Math.sqrt(v * v + 2 * v); X += QC[0][i] * R; Y += QC[1][i] * R; V += QC[2][i] * R; }
+    var r = M[0][0] * X + M[0][1] * Y + M[0][2] * V, g = M[1][0] * X + M[1][1] * Y + M[1][2] * V, l = M[2][0] * X + M[2][1] * Y + M[2][2] * V;
+    out[k] = sr[r <= 0 ? 0 : r >= 1 ? 4096 : r * 4096 | 0]; out[k + 1] = sr[g <= 0 ? 0 : g >= 1 ? 4096 : g * 4096 | 0]; out[k + 2] = sr[l <= 0 ? 0 : l >= 1 ? 4096 : l * 4096 | 0];
+  }
+  function quickSpec(r, g, b) {
+    var key = (r >> 2) << 12 | (g >> 2) << 6 | b >> 2, o = qt[key]; if (o >= 0) return o;
+    if (qn >= qs) { qt.fill(-1); qn = 0; } o = qt[key] = qn++;
+    var lr = unc((r >> 2) * 4 + 1.5), lg = unc((g >> 2) * 4 + 1.5), lb = unc((b >> 2) * 4 + 1.5), w = Math.min(lr, lg, lb); lr -= w; lg -= w; lb -= w;
+    var c = Math.min(lg, lb), m = Math.min(lr, lb), y = Math.min(lr, lg), rr = Math.max(0, Math.min(lr - lb, lr - lg)), gg = Math.max(0, Math.min(lg - lb, lg - lr)), bb = Math.max(0, Math.min(lb - lg, lb - lr)), lum = 0;
+    for (var i = 0; i < Q; i++) { var R = Math.max(1e-6, w * QB[0][i] + c * QB[1][i] + m * QB[2][i] + y * QB[3][i] + rr * QB[4][i] + gg * QB[5][i] + bb * QB[6][i]); qk[o * Q + i] = (1 - R) * (1 - R) / (2 * R); lum += QC[1][i] * R; }
+    ql[o] = Math.max(1e-6, lum) * (1 + 1.6 * w); return o;
+  }
+
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function octave(cell, sx) {
+    var cx = cell * (sx || 1), gw = Math.ceil(W / cx) + 2, gh = Math.ceil(H / cell) + 2, L = new Float32Array(gw * gh), out = new Float32Array(W * H);
+    for (var k = 0; k < L.length; k++) L[k] = rnd();
+    for (var y = 0; y < H; y++) {
+      var fy = y / cell, iy = fy | 0, ty = fy - iy; ty = ty * ty * (3 - 2 * ty);
+      for (var x = 0; x < W; x++) {
+        var fx = x / cx, ix = fx | 0, tx = fx - ix; tx = tx * tx * (3 - 2 * tx);
+        var a = L[iy * gw + ix], b = L[iy * gw + ix + 1], c = L[(iy + 1) * gw + ix], d = L[(iy + 1) * gw + ix + 1];
+        out[y * W + x] = (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty;
+      }
+    }
+    return out;
+  }
+  var tooth = new Float32Array(W * H), col = new Uint8ClampedArray(W * H * 3), wax = new Float32Array(W * H);
+  (function () {
+    var a = octave(0.8 * S), b = octave(1.5 * S), c = octave(3.2 * S, 1.3);
+    for (var i = 0; i < tooth.length; i++) { var v = (0.42 * a[i] + 0.36 * b[i] + 0.22 * c[i] - 0.5) * 2.1 + 0.5; tooth[i] = v < 0 ? 0 : v > 1 ? 1 : v; }
+  })();
+  var PAPER = [246, 243, 236];
+  function blank() {
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var i = y * W + x, e = (tooth[i] - tooth[y < H - 1 && x < W - 1 ? i + W + 1 : i]) * 9 * Math.min(1, 0.4 + 0.3 * S) - (1 - tooth[i]) * 5;
+      col[i * 3] = PAPER[0] + e; col[i * 3 + 1] = PAPER[1] + e; col[i * 3 + 2] = PAPER[2] + e;
+    }
+    wax.fill(0);
+  }
+  blank();
+
+  var img = ctx.createImageData(W, H), px = img.data, dirty = null, queued = false;
+  function mark(x0, y0, x1, y1) {
+    if (!dirty) dirty = [x0, y0, x1, y1];
+    else { dirty[0] = Math.min(dirty[0], x0); dirty[1] = Math.min(dirty[1], y0); dirty[2] = Math.max(dirty[2], x1); dirty[3] = Math.max(dirty[3], y1); }
+    if (!queued) { queued = true; requestAnimationFrame(render); }
+  }
+  function render() {
+    queued = false; if (!dirty || still) return;
+    var x0 = Math.max(0, dirty[0] - 2), y0 = Math.max(0, dirty[1] - 2), x1 = Math.min(W, dirty[2] + 2), y1 = Math.min(H, dirty[3] + 2); dirty = null;
+    for (var y = y0; y < y1; y++) for (var x = x0; x < x1; x++) {
+      var i = y * W + x, j = i * 3, q = i * 4, h = wax[i], lit = 0;
+      if (x > 0 && y > 0 && x < W - 1 && y < H - 1) lit = (h - wax[i - W - 1] + (wax[i + W + 1] - h)) * 34;
+      if (h > 0) lit += (tooth[i] - 0.5) * 12 * Math.min(1, h * 2);
+      px[q] = col[j] + lit; px[q + 1] = col[j + 1] + lit; px[q + 2] = col[j + 2] + lit; px[q + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0, x0, y0, x1 - x0, y1 - y0);
+  }
+
+  var TAKE = 0.2, KEEP = 0.38, PULL = 2, SOFT = 0.36, TIP = 0, BODY = 1, A3 = [0, 0, 0], B3 = [0, 0, 0], O3 = [0, 0, 0], H3 = [0, 0, 0];
+  var R, LN, color = [50, 150, 254], finger = false, rough, grab, load, pull, held, lane;
+  function size(r) {
+    R = r; LN = Math.ceil(R * 2) + 1;
+    rough = new Float32Array(LN); grab = new Float32Array(LN); load = new Float32Array(LN); pull = new Float32Array(LN); held = new Float32Array(LN * 3); lane = new Float32Array(LN * 3);
+  }
+  size(10.5 * S);
+  var und = new Uint8ClampedArray(W * H * 3), cov = new Float32Array(W * H), was = new Float32Array(W * H), sid = new Uint16Array(W * H), at0 = new Float32Array(W * H);
+  var stroke = 0, quiet = false, rand = Math.random, fine = 0.25, line = null, own = null, since = 0, still = false, run = 0, pts = [], press = 1, box = null, hist = [], redo = [], bytes = 0, keepC = new Uint8ClampedArray(W * H * 3), keepW = new Float32Array(W * H);
+  function ink(k) {
+    var t = load[k];
+    if (t < 0.02) { lane[k * 3] = color[0]; lane[k * 3 + 1] = color[1]; lane[k * 3 + 2] = color[2]; return; }
+    H3[0] = held[k * 3]; H3[1] = held[k * 3 + 1]; H3[2] = held[k * 3 + 2]; (quiet ? quick : mix)(color, H3, t, lane, k * 3);
+  }
+  function fresh() {
+    var a = 0, b = 0, d = 0, k;
+    for (k = 0; k < LN; k++) { a = a * 0.45 + (rand() - 0.5); b = b * 0.76 + (rand() - 0.5) * 0.6; rough[k] = Math.max(-1, Math.min(1, a * 1.1 + b * 0.9)); d = d * 0.8 + (rand() - 0.5) * 0.6; grab[k] = Math.max(0.12, Math.min(1, 0.5 + d * 0.9 + a * 0.35)); pull[k] = Math.max(0, Math.min(1, 0.5 + d * 0.9 + (rand() - 0.5) * 0.18)); load[k] = 0; ink(k); }
+  }
+
+  function rub(cx, cy, ux, uy, step) {
+    var n = step / (R * 0.25);
+    for (var k = 0; k < LN; k++) {
+      var u = (k / (LN - 1)) * 2 - 1, f = Math.sqrt(Math.max(0, 1 - u * u)) * R * 0.96 + 1;
+      var x = Math.round(cx + ux * f - uy * u * R * side), y = Math.round(cy + uy * f + ux * u * R * side), t = load[k], on = false;
+      if (x >= 0 && y >= 0 && x < W && y < H) {
+        var i = y * W + x, j = i * 3;
+        if (wax[i] > 0.1 && (sid[i] !== stroke || run - at0[i] > R * 2.4)) {
+          var g = Math.min(0.6, TAKE * grab[k] * n) * (1 - t), w = t + g > 0 ? g / (t + g) : 1; on = true;
+          held[k * 3] += (col[j] - held[k * 3]) * w; held[k * 3 + 1] += (col[j + 1] - held[k * 3 + 1]) * w; held[k * 3 + 2] += (col[j + 2] - held[k * 3 + 2]) * w;
+          t += g;
+        }
+      }
+      load[k] = t * Math.exp(-step / (R * (on ? 3.6 : 5))); ink(k);
+    }
+  }
+
+  function dab(cx, cy, ux, uy, step) {
+    var n = step / (R * 0.25), k, a, b;
+    for (k = 0; k < LN; k++) {
+      var u = (k / (LN - 1)) * 2 - 1, f = Math.sqrt(Math.max(0, 1 - u * u)) * R * 0.96 + 1, x = Math.round(cx + ux * f - uy * u * R * side), y = Math.round(cy + uy * f + ux * u * R * side), t = load[k], i = y * W + x, j = i * 3;
+      if (x >= 0 && y >= 0 && x < W && y < H && wax[i] > 0.1 && (sid[i] !== stroke || run - at0[i] > R * 2.4)) {
+        var g = Math.min(1, wax[i] * 1.5), w = t < 0.02 ? 1 : Math.min(1, 0.55 * n * (0.6 + 0.8 * grab[k]));
+        held[k * 3] += (col[j] - held[k * 3]) * w; held[k * 3 + 1] += (col[j + 1] - held[k * 3 + 1]) * w; held[k * 3 + 2] += (col[j + 2] - held[k * 3 + 2]) * w; load[k] = t + (g - t) * Math.min(1, 0.45 * n);
+      } else load[k] = t * Math.exp(-step / (R * (3.4 + 3.2 * pull[k])));
+    }
+    for (k = 1; k < LN - 1; k++) { a = load[k - 1]; b = load[k + 1]; if (a + b < 0.04) continue; load[k] += ((a + b) / 2 - load[k]) * 0.3; for (i = 0; i < 3; i++) held[k * 3 + i] += ((held[k * 3 - 3 + i] * a + held[k * 3 + 3 + i] * b) / (a + b) - held[k * 3 + i]) * 0.2; }
+  }
+
+  function soften(cx, cy, step) {
+    var r = R * 0.92, o = Math.max(1, Math.round(1.1 * S)), x0 = Math.max(o, Math.floor(cx - r)), x1 = Math.min(W - 1 - o, Math.ceil(cx + r)), y0 = Math.max(o, Math.floor(cy - r)), y1 = Math.min(H - 1 - o, Math.ceil(cy + r)), k0 = Math.min(0.5, SOFT * step / (R * 0.25)), N4 = [-o, o, -o * W, o * W];
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      var dx = x - cx, dy = y - cy, d = (dx * dx + dy * dy) / (r * r); if (d >= 1) continue;
+      var i = y * W + x; if (wax[i] < 0.3) continue;
+      var a = 0, b = 0, c = 0, n = 0, w = 0;
+      for (var q = 0; q < 4; q++) { var m = i + N4[q]; if (wax[m] < 0.3) continue; w += wax[m]; m *= 3; a += col[m]; b += col[m + 1]; c += col[m + 2]; n++; }
+      if (!n) continue;
+      if (quiet) own[i] = since;
+      var k = k0 * (1 - d), j = i * 3; if (finger) wax[i] = Math.round((wax[i] + (w / n - wax[i]) * k) * 150) / 150;
+      col[j] += (a / n - col[j]) * k; col[j + 1] += (b / n - col[j + 1]) * k; col[j + 2] += (c / n - col[j + 2]) * k;
+    }
+  }
+  function seg(ax, ay, bx, by, wide) {
+    var blend = quiet ? quick : mix, Rw = R * (wide || 1);
+    var dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy), ux = L > 0 ? dx / L : dir[0], uy = L > 0 ? dy / L : dir[1];
+    if (ux * dir[0] + uy * dir[1] < 0) side = -side;
+    (finger ? dab : rub)(bx, by, ux, uy, L || R * 0.25);
+    var x0 = Math.max(0, Math.floor(Math.min(ax, bx) - R - 1)), x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx) + R + 1)), y0 = Math.max(0, Math.floor(Math.min(ay, by) - R - 1)), y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by) + R + 1));
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      if (quiet && sid[y * W + x] === stroke && cov[y * W + x] > 0.94) continue;
+      var ox = x - ax, oy = y - ay, t = L > 0 ? Math.max(0, Math.min(L, ox * ux + oy * uy)) : 0, nx = ox - ux * t, ny = oy - uy * t, d = Math.sqrt(nx * nx + ny * ny) / Rw;
+      if (d >= 1) continue;
+      var i = y * W + x, j = i * 3, s = run + t;
+      if (sid[i] !== stroke || s - at0[i] > R * 2.4) { sid[i] = stroke; cov[i] = 0; was[i] = wax[i]; und[j] = col[j]; und[j + 1] = col[j + 1]; und[j + 2] = col[j + 2]; }
+      at0[i] = s;
+      var u = (nx * -uy + ny * ux) / R * side, lk = Math.max(0, Math.min(LN - 1, Math.round((u + 1) * 0.5 * (LN - 1)))), rk = rough[lk];
+      var p = d < 0.7 ? 1 : 1 - (d - 0.7) / 0.3; p = p * p * (3 - 2 * p);
+      var au = Math.abs(u), soft = au < 0.45 ? 1 : 1 - (au - 0.45) / 0.55; soft = soft * soft * (3 - 2 * soft);
+
+      var full = Math.min(1, was[i] * 1.1), c = (p * 1.62 * press + rk * 0.26 * p - (1 - tooth[i]) * (1.05 - 0.72 * full)) / 0.5;
+      c = c <= 0 ? 0 : c >= 1 ? 1 : c * c * (3 - 2 * c);
+      if (finger) { c = 1 - d * d; c = c * c * (3 - 2 * c) * Math.min(1, press); }
+      if (c <= cov[i]) continue;
+      cov[i] = c; if (quiet) own[i] = since;
+      var lr = lane[lk * 3], lg = lane[lk * 3 + 1], lb = lane[lk * 3 + 2];
+
+      var wet = was[i] < 0.12 ? 0 : was[i] > 0.36 ? 1 : (was[i] - 0.12) / 0.24, back = pull[lk] * R * PULL, ex = Math.round(x - ux * back), ey = Math.round(y - uy * back), from = -1;
+      if (!finger && ex >= 0 && ey >= 0 && ex < W && ey < H) { var ei = ey * W + ex; if (sid[ei] === stroke ? was[ei] > 0.3 : wax[ei] > 0.3) from = ei * 3; }
+      if (finger) {
+        var am = c * load[lk], f = am * (0.42 + 0.58 * tooth[i]); B3[0] = held[lk * 3]; B3[1] = held[lk * 3 + 1]; B3[2] = held[lk * 3 + 2];
+        if (wet > 0) { A3[0] = und[j]; A3[1] = und[j + 1]; A3[2] = und[j + 2]; blend(A3, B3, 0.74 * am, O3, 0); }
+        for (var z = 0; z < 3; z++) { var thin = und[j + z] + (B3[z] - und[j + z]) * f; col[j + z] = thin + ((wet > 0 ? O3[z] : thin) - thin) * wet; }
+        wax[i] = Math.round(Math.min(1.6, Math.max(was[i] * (1 - 0.12 * c), f * 0.8)) * 150) / 150; continue;
+      }
+      if (from >= 0 || wet > 0) {
+        var keep = KEEP * (1.2 - 0.4 * tooth[i]) - rk * 0.08, src = from >= 0 && sid[from / 3] === stroke ? und : col;
+        if (from < 0) { src = und; from = j; keep *= 0.45; }
+        A3[0] = lr; A3[1] = lg; A3[2] = lb; B3[0] = src[from]; B3[1] = src[from + 1]; B3[2] = src[from + 2];
+        if (wet < 1) { blend(A3, B3, keep, O3, 0); lr = O3[0]; lg = O3[1]; lb = O3[2]; }
+      }
+      var cr = und[j] + (lr - und[j]) * c, cg = und[j + 1] + (lg - und[j + 1]) * c, cb = und[j + 2] + (lb - und[j + 2]) * c;
+      if (wet > 0) {
+        A3[0] = lane[lk * 3]; A3[1] = lane[lk * 3 + 1]; A3[2] = lane[lk * 3 + 2]; blend(A3, B3, 1 - (1 - keep) * (0.3 + 0.7 * soft) * c, O3, 0);
+        cr += (O3[0] - cr) * wet; cg += (O3[1] - cg) * wet; cb += (O3[2] - cb) * wet;
+      }
+      col[j] = cr; col[j + 1] = cg; col[j + 2] = cb;
+      wax[i] = Math.round(Math.min(1.6, was[i] * (1 - 0.35 * c) + c * (0.5 + 0.2 * rk) * BODY) * 150) / 150;
+    }
+    run += L; dir = [ux, uy]; soften(bx, by, L || R * 0.25);
+    if (!box) box = [x0, y0, x1, y1]; else { box[0] = Math.min(box[0], x0); box[1] = Math.min(box[1], y0); box[2] = Math.max(box[2], x1); box[3] = Math.max(box[3], y1); }
+    mark(x0, y0, x1 + 1, y1 + 1);
+  }
+  var dir = [1, 0], side = 1, dot = null;
+  function lift() {
+    for (var y = dot[1]; y <= dot[3]; y++) for (var x = dot[0]; x <= dot[2]; x++) { var i = y * W + x, j = i * 3; if (sid[i] !== stroke) continue; col[j] = und[j]; col[j + 1] = und[j + 1]; col[j + 2] = und[j + 2]; wax[i] = was[i]; sid[i] = 0; }
+    dot = null;
+  }
+  function curve(a, c, b) {
+    var L = Math.hypot(c[0] - a[0], c[1] - a[1]) + Math.hypot(b[0] - c[0], b[1] - c[1]), n = Math.max(1, Math.ceil(L / (R * fine))), x = a[0], y = a[1];
+    for (var k = 1; k <= n; k++) { var t = k / n, v = 1 - t, nx = v * v * a[0] + 2 * v * t * c[0] + t * t * b[0], ny = v * v * a[1] + 2 * v * t * c[1] + t * t * b[1]; if (line) line.push([x, y, nx, ny]); else seg(x, y, nx, ny); x = nx; y = ny; }
+  }
+  function start(x, y) {
+    stroke = (stroke + 1) % 65535 || 1; run = 0; box = null; fresh(); if (!quiet) { keepC.set(col); keepW.set(wax); }
+    pts = [[x, y]]; dir = [1, 0]; side = 1; seg(x, y, x, y);
+    dot = box.slice();
+  }
+  function move(x, y) {
+    var l = pts[pts.length - 1]; if (Math.hypot(x - l[0], y - l[1]) < 0.8 * S) return;
+    pts.push([x, y]); var n = pts.length;
+    if (n === 2) { lift(); dir = [x - l[0], y - l[1]]; curve(pts[0], pts[0], [(l[0] + x) / 2, (l[1] + y) / 2]); return; }
+    var p = pts[n - 3]; curve([(p[0] + l[0]) / 2, (p[1] + l[1]) / 2], l, [(l[0] + x) / 2, (l[1] + y) / 2]);
+    if (n > 8) pts.splice(0, n - 4);
+  }
+
+  function piece(x0, y0, w, h, C, Z) {
+    var c = new Uint8ClampedArray(w * h * 3), z = new Uint8Array(w * h);
+    for (var y = 0; y < h; y++) { var o = (y0 + y) * W + x0; c.set(C.subarray(o * 3, (o + w) * 3), y * w * 3); for (var x = 0; x < w; x++) z[y * w + x] = Math.round(Z[o + x] * 150); }
+    return [x0, y0, w, h, c, z, since < 255 ? since++ : since];
+  }
+  function lay(s) {
+    for (var y = 0; y < s[3]; y++) for (var x = 0; x < s[2]; x++) { var o = (s[1] + y) * W + s[0] + x, k = y * s[2] + x; if (own && own[o] > s[6]) continue; col[o * 3] = s[4][k * 3]; col[o * 3 + 1] = s[4][k * 3 + 1]; col[o * 3 + 2] = s[4][k * 3 + 2]; wax[o] = s[5][k] / 150; }
+    mark(s[0], s[1], s[0] + s[2], s[1] + s[3]);
+  }
+  function end() {
+    var n = pts.length; if (!n) return;
+    if (n > 1) { var a = pts[n - 2], b = pts[n - 1]; curve([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], b, b); }
+    pts = []; if (line && TIP) trail();
+    if (box && !quiet) remember();
+  }
+
+  function trail() {
+    var L = 0, s = 0, i, q, d; for (i = 0; i < line.length; i++) { q = line[i]; L += Math.hypot(q[2] - q[0], q[3] - q[1]); }
+    var a = R * (0.5 + rand() * 1.1), b = R * (0.9 + rand() * 1.9), k = Math.min(1, L / (a + b)), a0 = 1 - TIP * (0.2 + 0.5 * rand()), b0 = 1 - TIP * (0.4 + 0.5 * rand()), w = 1; a *= k; b *= k;
+    for (i = 0; i < line.length; i++) {
+      q = line[i]; d = Math.hypot(q[2] - q[0], q[3] - q[1]); s += d / 2; w += (1 - TIP * 0.22 * rand() - w) * 0.3;
+      q[4] = w * Math.min(1, s < a ? a0 + (1 - a0) * s / a : 1, L - s < b ? b0 + (1 - b0) * (L - s) / b : 1); s += d / 2;
+    }
+  }
+  function remember() {
+    var w = box[2] - box[0] + 1, h = box[3] - box[1] + 1;
+    hist.push(piece(box[0], box[1], w, h, keepC, keepW)); bytes += w * h * 4; redo.length = 0;
+    while (hist.length > 1 && bytes > 48e6) { var f = hist.shift(); bytes -= f[2] * f[3] * 4; }
+    tell();
+  }
+  function step(a, b, d) {
+    if (pts.length) end();
+    var s = a.pop(); if (!s) return; var n = s[2] * s[3] * 4; bytes += d * n;
+    b.push(piece(s[0], s[1], s[2], s[3], col, wax)); lay(s); tell();
+  }
+  function clear() { if (pts.length) end(); keepC.set(col); keepW.set(wax); blank(); box = [0, 0, W - 1, H - 1]; remember(); mark(0, 0, W, H); }
+
+  function seen(x, y, r) {
+    var a = 0, b = 0, c = 0, n = 0, k = Math.max(1, r >> 2); for (var v = -r; v <= r; v += k) for (var u = -r; u <= r; u += k) { var X = Math.round(x + u), Y = Math.round(y + v); if (X < 0 || Y < 0 || X >= W || Y >= H || u * u + v * v > r * r) continue; var j = (Y * W + X) * 3; a += unc(col[j]); b += unc(col[j + 1]); c += unc(col[j + 2]); n++; } return n ? [cmp(a / n), cmp(b / n), cmp(c / n)] : [255, 255, 255];
+  }
+  mark(0, 0, W, H);
+  return { W: W, H: H, S: S, start: start, move: move, end: end, clear: clear, size: size,
+
+    hand: function (o) { this.drain(1e9); quiet = !!o; if (o && !own) own = new Uint8Array(W * H); line = o && o.slow ? [] : null; still = !!(o && o.still); rand = o && o.rand || Math.random; fine = o && o.fine || 0.25; TAKE = o ? o.TAKE : 0.2; KEEP = o ? o.KEEP : 0.38; PULL = o ? o.PULL : 2; SOFT = o ? o.SOFT : 0.36; TIP = o && o.tip || 0; BODY = o && o.body || 1; },
+    drain: function (n) { if (!line) return 0; var k = 0; while (k < n && k < line.length) { var q = line[k++]; seg(q[0], q[1], q[2], q[3], q[4]); } line.splice(0, k); return line.length; }, near: function (x, y, r) { return seen(x, y, r); },
+    undo: function () { step(hist, redo, -1); }, redo: function () { step(redo, hist, 1); },
+    color: function (c) { color = c; finger = false; }, finger: function () { finger = true; }, press: function (v) { if (v !== undefined) press = v; return press; },
+    last: function () { return pts[pts.length - 1]; }, busy: function () { return pts.length > 0; }, undos: function () { return hist.length; }, redos: function () { return redo.length; },
+
+    at: function (x, y) { var a = 0, b = 0, c = 0, n = 0, r = Math.max(1, Math.round(1.5 * S)); for (var v = -r; v <= r; v++) for (var u = -r; u <= r; u++) { var X = Math.round(x + u), Y = Math.round(y + v); if (X < 0 || Y < 0 || X >= W || Y >= H) continue; var j = (Y * W + X) * 3; a += col[j]; b += col[j + 1]; c += col[j + 2]; n++; } return n ? [a / n, b / n, c / n].map(Math.round) : null; },
+
+    bare: function () { for (var i = 0; i < wax.length; i++) if (wax[i] > 0) return false; return true; },
+    keep: function () { var z = new Uint8Array(W * H); for (var i = 0; i < z.length; i++) z[i] = Math.round(wax[i] * 150); return [col.slice(), z]; },
+    bring: function (c, z) { if (c.length !== col.length || z.length !== wax.length) return false; col.set(c); for (var i = 0; i < z.length; i++) wax[i] = z[i] / 150; mark(0, 0, W, H); return true; },
+    mix: mix, quick: quick, draw: function () { if (dirty) render(); } };
+}
+
+(function () {
+  var ez = document.getElementById('easel'); if (!ez) return;
+  function easel() {
+    var T; try { T = JSON.parse(document.getElementById('kmdata').textContent); } catch (e) { return; }
+    var cv = ez.querySelector('canvas'), calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cw = cv.getBoundingClientRect().width || 400, dpr = Math.min(2, window.devicePixelRatio || 1);
+    var W = Math.max(320, Math.min(1000, Math.round(cw * dpr))), S = W / 400;
+    var undoB = ez.querySelector('.ez-u'), clearB = ez.querySelector('.ez-x'), sticks = [].slice.call(ez.querySelectorAll('.ez-p')), pid = null, was = 0, held = null;
+    var P = pastelPaper(cv, T, { w: W, h: Math.round(W * 3 / 4), s: S, tell: tell }); if (!P) return;
+    function hex(h) { return [1, 3, 5].map(function (k) { return parseInt(h.slice(k, k + 2), 16); }); }
+    function tell() { if (P) { undoB.disabled = !P.undos(); clearB.disabled = !P.undos() && !drawn; } }
+
+    function at(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * P.H / r.height]; }
+    function weight(e, q) {
+      if (e.pointerType === 'pen' && e.pressure > 0) { P.press(0.72 + 0.36 * e.pressure); return; }
+      var l = P.last(), dt = Math.max(1, e.timeStamp - was), v = Math.hypot(q[0] - l[0], q[1] - l[1]) / S / dt; was = e.timeStamp;
+      P.press(P.press() + (1 - 0.15 * Math.max(0, Math.min(1, (v - 0.6) / 1.8)) - P.press()) * 0.25);
+    }
+    cv.addEventListener('pointerdown', function (e) {
+      if (pid !== null || e.button > 0) return;
+      give(); pid = e.pointerId; P.press(1); was = e.timeStamp;
+      try { cv.setPointerCapture(pid); } catch (er) {}
+      var q = at(e); P.start(q[0], q[1]); e.preventDefault();
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== pid) return;
+      var es = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if (!es.length) es = [e];
+      es.forEach(function (ev) { var q = at(ev); weight(ev, q); P.move(q[0], q[1]); });
+    });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { cv.addEventListener(t, function (e) { if (e.pointerId === pid) { pid = null; P.end(); if (t === 'pointercancel' && e.pointerType === 'touch') P.undo(); rest = performance.now() + 500; } }); });
+    function choose(b) {
+      sticks.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      var h = b.getAttribute('data-c'), d = Math.round(21 * S * cw / W); held = hex(h); if (!its) P.color(held);
+
+      cv.style.cursor = "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + (d + 4) + '" height="' + (d + 4) + '"><circle cx="' + (d / 2 + 2) + '" cy="' + (d / 2 + 2) + '" r="' + d / 2 + '" fill="' + h + '" fill-opacity=".35" stroke="#fff" stroke-width="2.5"/><circle cx="' + (d / 2 + 2) + '" cy="' + (d / 2 + 2) + '" r="' + d / 2 + '" fill="none" stroke="#141619" stroke-width="1"/></svg>') + "\") " + Math.round(d / 2 + 2) + ' ' + Math.round(d / 2 + 2) + ', crosshair';
+    }
+    sticks.forEach(function (b) { b.addEventListener('click', function () { choose(b); }); });
+    undoB.addEventListener('click', function () { give(); P.undo(); rest = performance.now() + 500; });
+    clearB.addEventListener('click', function () { give(); over = true; stick(-1); P.clear(); });
+    addEventListener('keydown', function (e) {
+      if ((e.key === 'z' || e.key === 'Z') && (e.metaKey || e.ctrlKey) && P.undos() + P.redos() && !/^(input|textarea|select)$/i.test((document.activeElement || {}).tagName || '')) {
+        var r = cv.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight && (e.shiftKey ? P.redos() : P.undos())) { give(); if (e.shiftKey) P.redo(); else P.undo(); rest = performance.now() + 500; e.preventDefault(); }
+      }
+    });
+
+    var D = null, its = false, over = false, drawn = false, near = false, seen = true, rest = 0, up = null;
+    function stick(c) { var b = c < 0 ? null : sticks[c] || null; if (b === up) return; if (up) up.classList.remove('ez-on'); if (b) b.classList.add('ez-on'); up = b; }
+    function give() { if (!its) return; P.hand(null); its = false; P.size(10.5 * S); P.color(held); P.press(1); }
+    function play() {
+      var b = Uint8Array.from(atob(D.s), function (c) { return c.charCodeAt(0); }), o = 0, k = W / D.u, L = D.l, long = D.t, todo = [], upto = [], far = 0, x = 0, y = 0, seed = 77;
+      function num() { var v = 0, m = 1, c; do { c = b[o++]; v += (c & 127) * m; m *= 128; } while (c > 127); return v % 2 ? -(v + 1) / 2 : v / 2; }
+      function rand() { return (seed = (seed * 16807) % 2147483647) / 2147483647; }
+      while (o < b.length) { var h = b[o++], g0 = b[o++], n = num(), step = L[h].t; while (n--) { var w = b[o++], m = num(), q = [[x += num(), y += num()]], u = x, v = y, d = 0, e, g; while (--m) { q.push([u += e = num(), v += g = num()]); d += Math.hypot(e, g); } var z = todo[todo.length - 1], change = z && z[1] !== g0 ? long[step][1] : 0; far += change; d = (d + 6) * (0.72 + rand() * 0.6); todo.push([h, g0, q, far, d, w]); far += d; } upto[step] = far; }
+
+      var N = todo.length;
+      function due(t) { for (var a = 0, i = 0; i < long.length; i++) { var m = long[i][0]; if (t < m) { var f = t / m; return a + (upto[i] - a) * (i ? f : 0.45 * f + 0.55 * f * f); } t -= m; a = upto[i]; } return far + 1; }
+      var i = 0, all = 0, left = 0, open = false, clock = 0, was = 0, layer = -1, color = -1, hop = 0;
+      function take() { if (its) return; its = true; layer = color = -1; }
+      function begin() {
+        var s = todo[i], l = L[s[0]];
+        if (s[0] !== layer) { layer = s[0]; P.size(l.r * k); P.hand({ TAKE: l.TAKE, KEEP: l.KEEP, PULL: l.PULL, SOFT: l.SOFT, fine: l.fine, tip: l.tip, body: l.body, rand: rand, slow: true, still: calm }); }
+        if (s[1] !== color) { color = s[1]; if (sticks[color]) P.color(hex(sticks[color].getAttribute('data-c'))); else P.finger(); }
+        P.press(0.7 + s[5] / 25);
+        P.start(s[2][0][0] * k, s[2][0][1] * k); for (var j = 1; j < s[2].length; j++) P.move(s[2][j][0] * k, s[2][j][1] * k); P.end(); all = left = P.drain(0); open = true;
+      }
+      requestAnimationFrame(function f(now) {
+        if (over) return; requestAnimationFrame(f); var dt = Math.min(50, now - (was || now)); was = now;
+        if (!its && open) { open = false; i++; }
+        if (pid !== null || now < rest || (!seen && !calm)) return;
+        take(); clock += dt; var want = calm ? far + 1 : due(clock), t0 = performance.now(), most = calm ? 14 : Math.max(4, Math.min(9, dt * 0.55));
+        while (i < N && performance.now() - t0 < most) {
+          if (!open) { if (todo[i][3] >= want) break; begin(); }
+          if (left && todo[i][3] + todo[i][4] * (1 - left / all) >= want) break;
+          if (left) left = P.drain(1); if (!left) { open = false; i++; }
+        }
+        P.draw(); if (!calm && now - hop > 90 && i < N) { hop = now; stick(todo[i][1]); }
+        if (i >= N) { over = drawn = true; give(); stick(-1); P.draw(); tell(); cv.setAttribute('data-drawn', ''); }
+      });
+    }
+
+    function scribble() {
+      if (P.undos()) return; var C = ['#3296FE', '#3296FE', '#DA9408'], F = [function (t) { return [40 + t * 300, 110 + Math.sin(t * 5) * 22]; }, function (t) { return [60 + t * 270, 126 + Math.sin(t * 5 + 0.4) * 20]; }, function (t) { return [110 + t * 230, 250 - t * 190 + Math.sin(t * 4) * 10]; }];
+      F.forEach(function (g, k) { P.color(hex(C[k])); P.press(1); for (var t = 0; t <= 1.001; t += 0.02) { var q = g(t); P[t ? 'move' : 'start'](q[0] * S, q[1] * S); } P.end(); });
+      P.color(held);
+    }
+    function ready() { if (D && near && !over) { near = false; play(); } }
+    window.jtSheet = function (d) { D = d; ready(); };
+    var js = document.createElement('script'); js.src = 'img/pastel.js'; js.onerror = scribble; document.head.appendChild(js);
+
+    choose(ez.querySelector('.ez-p[aria-pressed="true"]') || sticks[0]); tell(); cv.setAttribute('data-ready', '');
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); near = true; ready(); } }, { threshold: 0.55 }); io.observe(cv);
+      new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(cv);
+    } else { near = true; ready(); }
+
+    var go = ez.querySelector('.ez-go');
+    if (go) go.addEventListener('click', function () { cv.style.viewTransitionName = 'sheet'; });
+    addEventListener('pageshow', function (e) { if (e.persisted) setTimeout(function () { cv.style.viewTransitionName = ''; }, 900); });
+  }
+
+  if (!window.IntersectionObserver) { easel(); return; }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); easel(); } }, { rootMargin: '900px 0px' });
+  io.observe(ez);
+})();
 </script>
 </body>
 </html>

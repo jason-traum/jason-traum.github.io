@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paint your own | Jason Traum</title>
+<meta name="description" content="A sheet of paper and a box of soft oil pastels. Pick your own colors, blend them, and save the picture.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paint your own | Jason Traum">
+<meta property="og:description" content="A sheet of paper and a box of soft oil pastels. Pick your own colors, blend them, and save the picture.">
+<meta property="og:url" content="https://jason-traum.github.io/paint.html">
+<meta property="og:image" content="https://jason-traum.github.io/og-paint.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jason Traum in the Rockies, drawn in soft oil pastels on one side of a sheet of paper. The other side is blank.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#141619">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23275C90'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%2339A174'/%3E%3Crect x='6' y='6' width='9' height='9' fill='none' stroke='%23FFFFFF' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://jason-traum.github.io/paint.html">
+<style>
+
+:root { --ground: #141619; --lift: #1C1F23; --lip: #24282E; --ink: #E7ECF1; --muted: #9AA5B2; --line: #343A42; --razz: #3296FE; --sheet: #F5F3EE;
+  --body: "Libre Franklin", "Helvetica Neue", Arial, system-ui, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; background: var(--ground); color: var(--ink); font: 500 15px/1.3 var(--body); overscroll-behavior: none; }
+body { position: fixed; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+button, .x { appearance: none; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; padding: 0; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+:is(button, a, input):focus-visible { outline: 2px solid var(--razz); outline-offset: 2px; }
+svg.i { width: 22px; height: 22px; display: block; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.top { display: flex; align-items: center; gap: 2px; padding: calc(6px + env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) 6px max(8px, env(safe-area-inset-left, 0px)); }
+.top > * { min-width: 44px; height: 44px; display: inline-grid; place-items: center; border-radius: 10px; color: var(--ink); text-decoration: none; }
+.top .gap { flex: 1; min-width: 0; }
+.top .t { padding: 0 12px; font-weight: 600; }
+.top .save { background: var(--ink); color: var(--ground); padding: 0 18px; margin-left: 6px; height: 40px; }
+.top button:disabled { opacity: .32; cursor: default; }
+
+.room { position: relative; min-height: 0; margin: 0 max(10px, env(safe-area-inset-right, 0px)) 0 max(10px, env(safe-area-inset-left, 0px)); display: grid; place-items: center; }
+.sheet { display: block; position: absolute; background: var(--sheet); border-radius: 3px; box-shadow: 0 1px 0 rgba(0, 0, 0, .4), 0 14px 34px rgba(0, 0, 0, .45); touch-action: none; cursor: crosshair; view-transition-name: sheet; }
+
+
+.box { position: relative; z-index: 2; padding-bottom: env(safe-area-inset-bottom, 0px); background: var(--lip); }
+.tools { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px max(12px, env(safe-area-inset-right, 0px)) 4px max(12px, env(safe-area-inset-left, 0px)); background: var(--ground); }
+.chip { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px 0 8px; border-radius: 20px; box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; }
+.chip i { width: 26px; height: 26px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+.hold { display: flex; align-items: center; gap: 10px; }
+.sizes { display: flex; }
+.sizes button { width: 42px; height: 44px; display: grid; place-items: center; }
+.sizes i { display: block; border-radius: 50%; background: var(--muted); transition: background-color .15s; }
+.sizes [aria-pressed="true"] i { background: var(--ink); box-shadow: 0 0 0 3px var(--ground), 0 0 0 5px var(--razz); }
+.smear { height: 40px; padding: 0 14px 0 10px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); }
+.smear[aria-pressed="true"] { background: var(--ink); color: var(--ground); box-shadow: none; }
+
+.row { display: flex; justify-content: center; align-items: flex-end; height: min(144px, calc((100vw - 20px) * .32 + 16px)); padding: 20px max(10px, env(safe-area-inset-right, 0px)) 0 max(10px, env(safe-area-inset-left, 0px)); background: linear-gradient(var(--ground) 0 34px, #0E1012 34px, #15181C); overflow: hidden; }
+.st { flex: 1 1 0; min-width: 0; max-width: 40px; padding: 0 1.5px; margin-bottom: -4px; transition: transform .2s cubic-bezier(.3, 1.5, .5, 1); }
+.st svg { width: 100%; height: auto; aspect-ratio: 40 / 128; display: block; }
+.st text { font: 600 10.5px var(--body); fill: #3B3F45; letter-spacing: .02em; }
+@media (hover: hover) { .st:hover { transform: translateY(-5px); } }
+.st[aria-pressed="true"] { transform: translateY(-15px); }
+.st:focus-visible { outline-offset: -3px; border-radius: 12px; }
+.st.add { color: var(--muted); } .st.add:hover { color: var(--ink); }
+.edge { height: 16px; background: linear-gradient(#333941, var(--lip) 3px); box-shadow: 0 -6px 14px rgba(0, 0, 0, .45); position: relative; }
+
+
+.pick { position: fixed; z-index: 3; width: min(320px, calc(100vw - 20px)); grid-template-columns: minmax(0, 1fr); background: var(--lift); border-radius: 14px; padding: 12px; box-shadow: 0 0 0 1px var(--line), 0 18px 44px rgba(0, 0, 0, .6); display: grid; gap: 12px; }
+.plane { position: relative; height: 150px; border-radius: 8px; touch-action: none; cursor: crosshair; background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(var(--h, 210) 100% 50%)); }
+.hue { position: relative; height: 30px; border-radius: 15px; touch-action: none; cursor: ew-resize; background: linear-gradient(to right, #f00, #ff0 16.67%, #0f0 33.33%, #0ff 50%, #00f 66.67%, #f0f 83.33%, #f00); }
+.dot { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(0, 0, 0, .25); background: var(--c); pointer-events: none; }
+.hue .dot { top: 50%; background: hsl(var(--h, 210) 100% 50%); }
+.pr { display: flex; align-items: center; gap: 8px; }
+.pr input { flex: 1 1 0; width: 0; min-width: 0; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--ground); color: var(--ink); font: 600 16px var(--body); padding: 0 12px; -webkit-user-select: text; user-select: text; text-transform: uppercase; }
+.pr button { flex: none; height: 40px; padding: 0 10px; border-radius: 10px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); display: inline-flex; align-items: center; gap: 7px; }
+.pr .ok { background: var(--ink); color: var(--ground); box-shadow: none; padding: 0 16px; }
+.pr svg.i { width: 20px; height: 20px; }
+.taking .sheet { cursor: copy; }
+.tip { position: absolute; z-index: 4; left: 50%; top: 14px; translate: -50% 0; background: var(--ink); color: var(--ground); font-weight: 600; padding: 9px 14px; border-radius: 20px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; } .tip.on { opacity: 1; }
+
+@media (max-width: 359px) { .top .t { padding: 0 8px; } .top .save { padding: 0 12px; margin-left: 2px; } .chip b, .smear b { display: none; } .chip, .smear { padding-inline: 8px; } }
+@media (min-width: 900px) and (min-height: 480px) {
+  .top { padding-inline: 18px; } .room { margin-inline: 24px; }
+  .box { background: var(--ground); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 10px 24px 18px; }
+  .tools { display: contents; }
+  .hold { justify-self: end; padding-right: 22px; } .smear { grid-column: 3; grid-row: 1; justify-self: start; margin-left: 22px; }
+  .shelf { grid-column: 2; grid-row: 1; }
+  .row { padding-inline: 22px; background: linear-gradient(var(--ground) 0 38px, #0E1012 38px, #15181C); }
+  .row { height: 156px; } .st { flex: 0 0 44px; max-width: none; }
+  .edge { height: 20px; border-radius: 0 0 7px 7px; }
+}
+@media (max-height: 479px) { .top { padding-block: 0; } .tools { padding-block: 0; } .box { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; background: var(--ground); } .row { padding-top: 14px; height: 90px; } .st { max-width: 24px; } .edge { height: 5px; } .plane { height: 84px; } .pick { gap: 8px; padding: 10px; } }
+@view-transition { navigation: auto; }
+::view-transition-group(sheet) { animation-duration: .5s; animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
+::view-transition-old(sheet), ::view-transition-new(sheet) { height: 100%; width: 100%; object-fit: cover; overflow: clip; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+</style>
+<script>(function(){var q=location.search,m=q.match(/^\?([a-z2-9]{5})$/),c=m?m[1]:null,me=/[?&]me\b/.test(q);try{if(me)localStorage.setItem('umami.disabled','1')}catch(e){}if((c||me)&&history.replaceState)history.replaceState(null,'',location.pathname+location.hash);if(location.hostname!=='jason-traum.github.io')return;function go(){var s=document.createElement('script');s.defer=true;s.src='https://cloud.umami.is/script.js';s.setAttribute('data-website-id','9354e2b8-0819-4cb2-a9aa-c8d49e08fe5f');s.setAttribute('data-exclude-search','true');if(c)s.onload=function(){try{window.umami&&umami.track('link '+c,{code:c})}catch(e){}};document.head.appendChild(s)}if(document.prerendering)document.addEventListener('prerenderingchange',go,{once:true});else go()})();</script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/drinkdock*"}},{"not":{"href_matches":"/dreamy/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/dreamy/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<header class="top">
+  <a class="x" id="x" href="background.html#outside" aria-label="Back to About me"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+  <span class="gap"></span>
+  <button type="button" id="undo" aria-label="Undo" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+  <button type="button" id="redo" aria-label="Redo" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.500a5.500 5.500 0 0 0 0 11H13"/></svg></button>
+  <button type="button" class="t" id="fresh" disabled>New sheet</button>
+  <button type="button" class="t save" id="save">Save</button>
+</header>
+<main class="room" id="room"><canvas class="sheet" id="sheet" role="img" aria-label="A sheet of paper to draw on with a mouse, a finger or a pen"></canvas><p class="tip" id="tip" role="status"></p></main>
+<footer class="box" id="box">
+  <div class="pick" id="pick" role="dialog" aria-label="Pick a color" hidden>
+    <div class="plane" id="plane" tabindex="0" role="slider" aria-label="Shade" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span class="dot" id="pd"></span></div>
+    <div class="hue" id="hue" tabindex="0" role="slider" aria-label="Hue" aria-valuemin="0" aria-valuemax="360" aria-valuenow="210"><span class="dot" id="hd"></span></div>
+    <div class="pr"><input id="hex" aria-label="Color code" spellcheck="false" autocomplete="off" autocapitalize="characters" maxlength="7"><button type="button" id="take" aria-label="Pick up a color from the paper" title="Pick up a color from the paper"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m13 7 4 4M4 20l1-4L14.500 6.500a2.800 2.800 0 0 1 4-4 2.800 2.800 0 0 1 0 4L9 16z" transform="translate(1 1)"/></svg></button><button type="button" id="gone" aria-label="Take this stick out of the box" title="Take this stick out of the box" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button><button type="button" class="ok" id="ok">Done</button></div>
+  </div>
+  <div class="tools"><div class="hold">
+    <button type="button" class="chip" id="chip" aria-haspopup="dialog" aria-expanded="false" aria-label="Change this stick's color"><i></i><b>Color</b></button>
+    <div class="sizes" id="sizes" role="group" aria-label="Stick size"><button type="button" aria-label="Thin" aria-pressed="false"><i style="width:7px;height:7px"></i></button><button type="button" aria-label="Medium" aria-pressed="true"><i style="width:14px;height:14px"></i></button><button type="button" aria-label="Fat" aria-pressed="false"><i style="width:24px;height:24px"></i></button></div></div>
+    <button type="button" class="smear" id="smear" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.500a2 2 0 0 1 4 0V11m0-1.500a2 2 0 0 1 4 0V12m0-.500a2 2 0 0 1 4 0V15a6 6 0 0 1-6 6h-1.500a6 6 0 0 1-4.600-2.200L4.500 15a1.800 1.800 0 0 1 2.700-2.400L8 13.500"/></svg><b>Smear</b></button>
+  </div>
+  <div class="shelf"><div class="row" id="row" role="group" aria-label="Pastels"></div><div class="edge"></div></div>
+</footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="cyl"><stop offset="0" stop-color="#000" stop-opacity=".16"/><stop offset=".2" stop-color="#fff" stop-opacity=".34"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient></defs></svg>
+<script type="application/json" id="kmdata">{"B":[[1.0012,1.0012,1.0012,1.0012,1.0012,1.0011,1.0011,1.001,1.0009,1.0007,1.0005,1.0003,1.0001,0.99995,0.99982,0.99974,0.99971,0.99973,0.9998,0.9999,1,1.0001,1.0003,1.0004,1.0004,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005,1.0005],[0.97059,0.97059,0.97063,0.97079,0.97137,0.97316,0.97674,0.98159,0.98628,0.98995,0.99249,0.99415,0.99518,0.99576,0.99591,0.99561,0.9946,0.99222,0.98624,0.96794,0.89129,0.5362,0.15411,0.057458,0.031535,0.022263,0.018202,0.016299,0.015366,0.014911,0.014695,0.014596,0.014547,0.014523,0.014512,0.014507,0.014504,0.014504],[0.99067,0.99067,0.99066,0.99062,0.99045,0.98987,0.98829,0.98429,0.97393,0.94182,0.81739,0.43247,0.13845,0.053735,0.029217,0.021314,0.020135,0.024132,0.037224,0.076051,0.20538,0.54127,0.81584,0.91282,0.94634,0.95993,0.96626,0.96933,0.97085,0.97161,0.97196,0.97213,0.97221,0.97225,0.97227,0.97228,0.97228,0.97228],[0.021052,0.021056,0.021075,0.021165,0.021503,0.022674,0.025824,0.033488,0.051907,0.10075,0.23913,0.5348,0.79781,0.91145,0.9538,0.97124,0.9793,0.98338,0.98546,0.98644,0.98674,0.98662,0.98628,0.98586,0.98547,0.98518,0.98497,0.98485,0.98478,0.98474,0.98472,0.98471,0.98471,0.9847,0.9847,0.9847,0.9847,0.9847],[0.031561,0.031552,0.031515,0.031332,0.030673,0.028648,0.024645,0.019296,0.014207,0.010294,0.0076191,0.005898,0.0048233,0.0042299,0.0040599,0.0043534,0.0053434,0.0076917,0.013597,0.031698,0.10786,0.46381,0.84706,0.94319,0.96886,0.97803,0.98204,0.98392,0.98485,0.98529,0.98551,0.98561,0.98565,0.98568,0.98569,0.98569,0.9857,0.9857],[0.0095561,0.0095582,0.0095673,0.0096129,0.0097837,0.010379,0.012003,0.016098,0.026706,0.059556,0.18604,0.57058,0.86147,0.94588,0.97047,0.97841,0.97959,0.97553,0.96229,0.92312,0.79343,0.45927,0.18557,0.088177,0.054363,0.040629,0.034222,0.031119,0.029571,0.028811,0.028449,0.028282,0.028199,0.028158,0.02814,0.028131,0.028127,0.028126],[0.9794,0.9794,0.97938,0.97929,0.97896,0.97781,0.97472,0.9672,0.94908,0.90085,0.76315,0.46592,0.20126,0.087752,0.045718,0.028471,0.020527,0.01653,0.014514,0.0136,0.01336,0.013549,0.013959,0.014443,0.014885,0.015225,0.015459,0.015602,0.015682,0.015725,0.015746,0.015756,0.015761,0.015763,0.015764,0.015765,0.015765,0.015765]],"CMF":[[0.000064692,0.00021941,0.0011206,0.0037666,0.011881,0.023286,0.034559,0.037224,0.032418,0.021233,0.010491,0.0032958,0.00050704,0.00094867,0.0062737,0.016865,0.02869,0.042675,0.056255,0.06947,0.083053,0.086126,0.090466,0.085004,0.070907,0.050629,0.035474,0.021468,0.012516,0.0068046,0.0034646,0.0014976,0.0007697,0.00040737,0.00016901,0.000095225,0.000049031,0.000019996],[0.0000018443,0.0000062053,0.00003101,0.00010475,0.00035364,0.00095147,0.0022823,0.0042073,0.0066888,0.0098884,0.015249,0.021418,0.033423,0.05131,0.070402,0.087839,0.094249,0.097957,0.094152,0.086781,0.078857,0.063527,0.053741,0.042646,0.031617,0.020885,0.01386,0.0081026,0.0046301,0.0024914,0.0012593,0.00054165,0.00027795,0.00014711,0.000061033,0.000034387,0.000017706,0.000007221],[0.00030502,0.0010368,0.0053131,0.017954,0.057078,0.11365,0.17336,0.19621,0.18608,0.13995,0.089175,0.047896,0.028146,0.016138,0.0077591,0.0042961,0.0020055,0.00086147,0.00036904,0.00019143,0.00014956,0.000092311,0.000068135,0.000028826,0.000015767,0.0000039406,0.000001584,0,0,0,0,0,0,0,0,0,0,0]],"M":[[3.241,-1.5374,-0.49861],[-0.96924,1.876,0.041555],[0.05563,-0.20398,1.057]]}</script>
+<script type="application/json" id="mine">[["Dark Magenta", "#5E1439"], ["MS Blue", "#275C90"], ["Blue Razz", "#3296FE"], ["Jade", "#39A174"], ["Amethyst", "#8771D7"], ["Carrot", "#CF612F"], ["Honey", "#DA9408"], ["Magenta", "#BF2C6E"], ["Cool Grey", "#95949B"], ["White", "#F5F3EE"]]</script>
+<script>
+
+function pastelPaper(cv, T, o) {
+  var ctx = cv.getContext && cv.getContext('2d'); if (!ctx) return null;
+  var W = o.w, H = o.h, S = o.s, tell = o.tell || function () {};
+  cv.width = W; cv.height = H;
+
+  var N = 38, B = T.B, CMF = T.CMF, M = T.M, cache = new Map();
+  function unc(x) { x /= 255; return x > 0.04045 ? Math.pow((x + 0.055) / 1.055, 2.4) : x / 12.92; }
+  function cmp(x) { x = x > 0.0031308 ? 1.055 * Math.pow(x, 1 / 2.4) - 0.055 : x * 12.92; return x <= 0 ? 0 : x >= 1 ? 255 : x * 255; }
+  function spec(r, g, b) {
+    r = Math.round(r / 3) * 3; g = Math.round(g / 3) * 3; b = Math.round(b / 3) * 3;
+    var key = (r << 16) | (g << 8) | b, o = cache.get(key);
+    if (o) return o;
+    var lr = unc(r), lg = unc(g), lb = unc(b), w = Math.min(lr, lg, lb);
+    lr -= w; lg -= w; lb -= w;
+    var c = Math.min(lg, lb), m = Math.min(lr, lb), y = Math.min(lr, lg);
+    var rr = Math.max(0, Math.min(lr - lb, lr - lg)), gg = Math.max(0, Math.min(lg - lb, lg - lr)), bb = Math.max(0, Math.min(lb - lg, lb - lr));
+    var ks = new Float32Array(N), lum = 0;
+    for (var i = 0; i < N; i++) {
+      var R = Math.max(1e-6, w * B[0][i] + c * B[1][i] + m * B[2][i] + y * B[3][i] + rr * B[4][i] + gg * B[5][i] + bb * B[6][i]);
+      ks[i] = (1 - R) * (1 - R) / (2 * R); lum += CMF[1][i] * R;
+    }
+    o = { ks: ks, lum: Math.max(1e-6, lum) * (1 + 1.6 * w) };
+    if (cache.size > 20000) cache.clear();
+    cache.set(key, o); return o;
+  }
+
+  function mix(a, b, q, out, k) {
+    var A = spec(a[0], a[1], a[2]), Bc = spec(b[0], b[1], b[2]);
+    var ca = (1 - q) * (1 - q) * A.lum, cb = q * q * Bc.lum, tot = ca + cb, X = 0, Y = 0, Z = 0;
+    for (var i = 0; i < N; i++) {
+      var v = (A.ks[i] * ca + Bc.ks[i] * cb) / tot, R = 1 + v - Math.sqrt(v * v + 2 * v);
+      X += CMF[0][i] * R; Y += CMF[1][i] * R; Z += CMF[2][i] * R;
+    }
+    out[k] = cmp(M[0][0] * X + M[0][1] * Y + M[0][2] * Z);
+    out[k + 1] = cmp(M[1][0] * X + M[1][1] * Y + M[1][2] * Z);
+    out[k + 2] = cmp(M[2][0] * X + M[2][1] * Y + M[2][2] * Z);
+  }
+
+  var Q = 13, QB = null, QC, qt, qn = 0, qk, ql, qs = 1 << 15, sr;
+  function quick(a, b, q, out, k) {
+    if (!QB) {
+      QB = B.map(function (v) { return Float32Array.from({ length: Q }, function (_, i) { var t = 0, n = 0; for (var j = i * 3; j < Math.min(N, i * 3 + 3); j++) { t += v[j]; n++; } return t / n; }); });
+      QC = CMF.map(function (v) { return Float32Array.from({ length: Q }, function (_, i) { var t = 0; for (var j = i * 3; j < Math.min(N, i * 3 + 3); j++) t += v[j]; return t; }); });
+      qt = new Int32Array(1 << 18).fill(-1); qk = new Float32Array(qs * Q); ql = new Float32Array(qs); sr = new Uint8ClampedArray(4097); for (var z = 0; z < 4097; z++) sr[z] = cmp(z / 4096);
+    }
+    var A = quickSpec(a[0], a[1], a[2]), Z = quickSpec(b[0], b[1], b[2]); if (qt[(a[0] >> 2) << 12 | (a[1] >> 2) << 6 | a[2] >> 2] !== A) A = quickSpec(a[0], a[1], a[2]);
+    var ca = (1 - q) * (1 - q) * ql[A], cb = q * q * ql[Z], tot = ca + cb, X = 0, Y = 0, V = 0; A *= Q; Z *= Q; ca /= tot; cb /= tot;
+    for (var i = 0; i < Q; i++) { var v = qk[A + i] * ca + qk[Z + i] * cb, R = 1 + v - Math.sqrt(v * v + 2 * v); X += QC[0][i] * R; Y += QC[1][i] * R; V += QC[2][i] * R; }
+    var r = M[0][0] * X + M[0][1] * Y + M[0][2] * V, g = M[1][0] * X + M[1][1] * Y + M[1][2] * V, l = M[2][0] * X + M[2][1] * Y + M[2][2] * V;
+    out[k] = sr[r <= 0 ? 0 : r >= 1 ? 4096 : r * 4096 | 0]; out[k + 1] = sr[g <= 0 ? 0 : g >= 1 ? 4096 : g * 4096 | 0]; out[k + 2] = sr[l <= 0 ? 0 : l >= 1 ? 4096 : l * 4096 | 0];
+  }
+  function quickSpec(r, g, b) {
+    var key = (r >> 2) << 12 | (g >> 2) << 6 | b >> 2, o = qt[key]; if (o >= 0) return o;
+    if (qn >= qs) { qt.fill(-1); qn = 0; } o = qt[key] = qn++;
+    var lr = unc((r >> 2) * 4 + 1.5), lg = unc((g >> 2) * 4 + 1.5), lb = unc((b >> 2) * 4 + 1.5), w = Math.min(lr, lg, lb); lr -= w; lg -= w; lb -= w;
+    var c = Math.min(lg, lb), m = Math.min(lr, lb), y = Math.min(lr, lg), rr = Math.max(0, Math.min(lr - lb, lr - lg)), gg = Math.max(0, Math.min(lg - lb, lg - lr)), bb = Math.max(0, Math.min(lb - lg, lb - lr)), lum = 0;
+    for (var i = 0; i < Q; i++) { var R = Math.max(1e-6, w * QB[0][i] + c * QB[1][i] + m * QB[2][i] + y * QB[3][i] + rr * QB[4][i] + gg * QB[5][i] + bb * QB[6][i]); qk[o * Q + i] = (1 - R) * (1 - R) / (2 * R); lum += QC[1][i] * R; }
+    ql[o] = Math.max(1e-6, lum) * (1 + 1.6 * w); return o;
+  }
+
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function octave(cell, sx) {
+    var cx = cell * (sx || 1), gw = Math.ceil(W / cx) + 2, gh = Math.ceil(H / cell) + 2, L = new Float32Array(gw * gh), out = new Float32Array(W * H);
+    for (var k = 0; k < L.length; k++) L[k] = rnd();
+    for (var y = 0; y < H; y++) {
+      var fy = y / cell, iy = fy | 0, ty = fy - iy; ty = ty * ty * (3 - 2 * ty);
+      for (var x = 0; x < W; x++) {
+        var fx = x / cx, ix = fx | 0, tx = fx - ix; tx = tx * tx * (3 - 2 * tx);
+        var a = L[iy * gw + ix], b = L[iy * gw + ix + 1], c = L[(iy + 1) * gw + ix], d = L[(iy + 1) * gw + ix + 1];
+        out[y * W + x] = (a + (b - a) * tx) * (1 - ty) + (c + (d - c) * tx) * ty;
+      }
+    }
+    return out;
+  }
+  var tooth = new Float32Array(W * H), col = new Uint8ClampedArray(W * H * 3), wax = new Float32Array(W * H);
+  (function () {
+    var a = octave(0.8 * S), b = octave(1.5 * S), c = octave(3.2 * S, 1.3);
+    for (var i = 0; i < tooth.length; i++) { var v = (0.42 * a[i] + 0.36 * b[i] + 0.22 * c[i] - 0.5) * 2.1 + 0.5; tooth[i] = v < 0 ? 0 : v > 1 ? 1 : v; }
+  })();
+  var PAPER = [246, 243, 236];
+  function blank() {
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var i = y * W + x, e = (tooth[i] - tooth[y < H - 1 && x < W - 1 ? i + W + 1 : i]) * 9 * Math.min(1, 0.4 + 0.3 * S) - (1 - tooth[i]) * 5;
+      col[i * 3] = PAPER[0] + e; col[i * 3 + 1] = PAPER[1] + e; col[i * 3 + 2] = PAPER[2] + e;
+    }
+    wax.fill(0);
+  }
+  blank();
+
+  var img = ctx.createImageData(W, H), px = img.data, dirty = null, queued = false;
+  function mark(x0, y0, x1, y1) {
+    if (!dirty) dirty = [x0, y0, x1, y1];
+    else { dirty[0] = Math.min(dirty[0], x0); dirty[1] = Math.min(dirty[1], y0); dirty[2] = Math.max(dirty[2], x1); dirty[3] = Math.max(dirty[3], y1); }
+    if (!queued) { queued = true; requestAnimationFrame(render); }
+  }
+  function render() {
+    queued = false; if (!dirty || still) return;
+    var x0 = Math.max(0, dirty[0] - 2), y0 = Math.max(0, dirty[1] - 2), x1 = Math.min(W, dirty[2] + 2), y1 = Math.min(H, dirty[3] + 2); dirty = null;
+    for (var y = y0; y < y1; y++) for (var x = x0; x < x1; x++) {
+      var i = y * W + x, j = i * 3, q = i * 4, h = wax[i], lit = 0;
+      if (x > 0 && y > 0 && x < W - 1 && y < H - 1) lit = (h - wax[i - W - 1] + (wax[i + W + 1] - h)) * 34;
+      if (h > 0) lit += (tooth[i] - 0.5) * 12 * Math.min(1, h * 2);
+      px[q] = col[j] + lit; px[q + 1] = col[j + 1] + lit; px[q + 2] = col[j + 2] + lit; px[q + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0, x0, y0, x1 - x0, y1 - y0);
+  }
+
+  var TAKE = 0.2, KEEP = 0.38, PULL = 2, SOFT = 0.36, TIP = 0, BODY = 1, A3 = [0, 0, 0], B3 = [0, 0, 0], O3 = [0, 0, 0], H3 = [0, 0, 0];
+  var R, LN, color = [50, 150, 254], finger = false, rough, grab, load, pull, held, lane;
+  function size(r) {
+    R = r; LN = Math.ceil(R * 2) + 1;
+    rough = new Float32Array(LN); grab = new Float32Array(LN); load = new Float32Array(LN); pull = new Float32Array(LN); held = new Float32Array(LN * 3); lane = new Float32Array(LN * 3);
+  }
+  size(10.5 * S);
+  var und = new Uint8ClampedArray(W * H * 3), cov = new Float32Array(W * H), was = new Float32Array(W * H), sid = new Uint16Array(W * H), at0 = new Float32Array(W * H);
+  var stroke = 0, quiet = false, rand = Math.random, fine = 0.25, line = null, own = null, since = 0, still = false, run = 0, pts = [], press = 1, box = null, hist = [], redo = [], bytes = 0, keepC = new Uint8ClampedArray(W * H * 3), keepW = new Float32Array(W * H);
+  function ink(k) {
+    var t = load[k];
+    if (t < 0.02) { lane[k * 3] = color[0]; lane[k * 3 + 1] = color[1]; lane[k * 3 + 2] = color[2]; return; }
+    H3[0] = held[k * 3]; H3[1] = held[k * 3 + 1]; H3[2] = held[k * 3 + 2]; (quiet ? quick : mix)(color, H3, t, lane, k * 3);
+  }
+  function fresh() {
+    var a = 0, b = 0, d = 0, k;
+    for (k = 0; k < LN; k++) { a = a * 0.45 + (rand() - 0.5); b = b * 0.76 + (rand() - 0.5) * 0.6; rough[k] = Math.max(-1, Math.min(1, a * 1.1 + b * 0.9)); d = d * 0.8 + (rand() - 0.5) * 0.6; grab[k] = Math.max(0.12, Math.min(1, 0.5 + d * 0.9 + a * 0.35)); pull[k] = Math.max(0, Math.min(1, 0.5 + d * 0.9 + (rand() - 0.5) * 0.18)); load[k] = 0; ink(k); }
+  }
+
+  function rub(cx, cy, ux, uy, step) {
+    var n = step / (R * 0.25);
+    for (var k = 0; k < LN; k++) {
+      var u = (k / (LN - 1)) * 2 - 1, f = Math.sqrt(Math.max(0, 1 - u * u)) * R * 0.96 + 1;
+      var x = Math.round(cx + ux * f - uy * u * R * side), y = Math.round(cy + uy * f + ux * u * R * side), t = load[k], on = false;
+      if (x >= 0 && y >= 0 && x < W && y < H) {
+        var i = y * W + x, j = i * 3;
+        if (wax[i] > 0.1 && (sid[i] !== stroke || run - at0[i] > R * 2.4)) {
+          var g = Math.min(0.6, TAKE * grab[k] * n) * (1 - t), w = t + g > 0 ? g / (t + g) : 1; on = true;
+          held[k * 3] += (col[j] - held[k * 3]) * w; held[k * 3 + 1] += (col[j + 1] - held[k * 3 + 1]) * w; held[k * 3 + 2] += (col[j + 2] - held[k * 3 + 2]) * w;
+          t += g;
+        }
+      }
+      load[k] = t * Math.exp(-step / (R * (on ? 3.6 : 5))); ink(k);
+    }
+  }
+
+  function dab(cx, cy, ux, uy, step) {
+    var n = step / (R * 0.25), k, a, b;
+    for (k = 0; k < LN; k++) {
+      var u = (k / (LN - 1)) * 2 - 1, f = Math.sqrt(Math.max(0, 1 - u * u)) * R * 0.96 + 1, x = Math.round(cx + ux * f - uy * u * R * side), y = Math.round(cy + uy * f + ux * u * R * side), t = load[k], i = y * W + x, j = i * 3;
+      if (x >= 0 && y >= 0 && x < W && y < H && wax[i] > 0.1 && (sid[i] !== stroke || run - at0[i] > R * 2.4)) {
+        var g = Math.min(1, wax[i] * 1.5), w = t < 0.02 ? 1 : Math.min(1, 0.55 * n * (0.6 + 0.8 * grab[k]));
+        held[k * 3] += (col[j] - held[k * 3]) * w; held[k * 3 + 1] += (col[j + 1] - held[k * 3 + 1]) * w; held[k * 3 + 2] += (col[j + 2] - held[k * 3 + 2]) * w; load[k] = t + (g - t) * Math.min(1, 0.45 * n);
+      } else load[k] = t * Math.exp(-step / (R * (3.4 + 3.2 * pull[k])));
+    }
+    for (k = 1; k < LN - 1; k++) { a = load[k - 1]; b = load[k + 1]; if (a + b < 0.04) continue; load[k] += ((a + b) / 2 - load[k]) * 0.3; for (i = 0; i < 3; i++) held[k * 3 + i] += ((held[k * 3 - 3 + i] * a + held[k * 3 + 3 + i] * b) / (a + b) - held[k * 3 + i]) * 0.2; }
+  }
+
+  function soften(cx, cy, step) {
+    var r = R * 0.92, o = Math.max(1, Math.round(1.1 * S)), x0 = Math.max(o, Math.floor(cx - r)), x1 = Math.min(W - 1 - o, Math.ceil(cx + r)), y0 = Math.max(o, Math.floor(cy - r)), y1 = Math.min(H - 1 - o, Math.ceil(cy + r)), k0 = Math.min(0.5, SOFT * step / (R * 0.25)), N4 = [-o, o, -o * W, o * W];
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      var dx = x - cx, dy = y - cy, d = (dx * dx + dy * dy) / (r * r); if (d >= 1) continue;
+      var i = y * W + x; if (wax[i] < 0.3) continue;
+      var a = 0, b = 0, c = 0, n = 0, w = 0;
+      for (var q = 0; q < 4; q++) { var m = i + N4[q]; if (wax[m] < 0.3) continue; w += wax[m]; m *= 3; a += col[m]; b += col[m + 1]; c += col[m + 2]; n++; }
+      if (!n) continue;
+      if (quiet) own[i] = since;
+      var k = k0 * (1 - d), j = i * 3; if (finger) wax[i] = Math.round((wax[i] + (w / n - wax[i]) * k) * 150) / 150;
+      col[j] += (a / n - col[j]) * k; col[j + 1] += (b / n - col[j + 1]) * k; col[j + 2] += (c / n - col[j + 2]) * k;
+    }
+  }
+  function seg(ax, ay, bx, by, wide) {
+    var blend = quiet ? quick : mix, Rw = R * (wide || 1);
+    var dx = bx - ax, dy = by - ay, L = Math.sqrt(dx * dx + dy * dy), ux = L > 0 ? dx / L : dir[0], uy = L > 0 ? dy / L : dir[1];
+    if (ux * dir[0] + uy * dir[1] < 0) side = -side;
+    (finger ? dab : rub)(bx, by, ux, uy, L || R * 0.25);
+    var x0 = Math.max(0, Math.floor(Math.min(ax, bx) - R - 1)), x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx) + R + 1)), y0 = Math.max(0, Math.floor(Math.min(ay, by) - R - 1)), y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by) + R + 1));
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) {
+      if (quiet && sid[y * W + x] === stroke && cov[y * W + x] > 0.94) continue;
+      var ox = x - ax, oy = y - ay, t = L > 0 ? Math.max(0, Math.min(L, ox * ux + oy * uy)) : 0, nx = ox - ux * t, ny = oy - uy * t, d = Math.sqrt(nx * nx + ny * ny) / Rw;
+      if (d >= 1) continue;
+      var i = y * W + x, j = i * 3, s = run + t;
+      if (sid[i] !== stroke || s - at0[i] > R * 2.4) { sid[i] = stroke; cov[i] = 0; was[i] = wax[i]; und[j] = col[j]; und[j + 1] = col[j + 1]; und[j + 2] = col[j + 2]; }
+      at0[i] = s;
+      var u = (nx * -uy + ny * ux) / R * side, lk = Math.max(0, Math.min(LN - 1, Math.round((u + 1) * 0.5 * (LN - 1)))), rk = rough[lk];
+      var p = d < 0.7 ? 1 : 1 - (d - 0.7) / 0.3; p = p * p * (3 - 2 * p);
+      var au = Math.abs(u), soft = au < 0.45 ? 1 : 1 - (au - 0.45) / 0.55; soft = soft * soft * (3 - 2 * soft);
+
+      var full = Math.min(1, was[i] * 1.1), c = (p * 1.62 * press + rk * 0.26 * p - (1 - tooth[i]) * (1.05 - 0.72 * full)) / 0.5;
+      c = c <= 0 ? 0 : c >= 1 ? 1 : c * c * (3 - 2 * c);
+      if (finger) { c = 1 - d * d; c = c * c * (3 - 2 * c) * Math.min(1, press); }
+      if (c <= cov[i]) continue;
+      cov[i] = c; if (quiet) own[i] = since;
+      var lr = lane[lk * 3], lg = lane[lk * 3 + 1], lb = lane[lk * 3 + 2];
+
+      var wet = was[i] < 0.12 ? 0 : was[i] > 0.36 ? 1 : (was[i] - 0.12) / 0.24, back = pull[lk] * R * PULL, ex = Math.round(x - ux * back), ey = Math.round(y - uy * back), from = -1;
+      if (!finger && ex >= 0 && ey >= 0 && ex < W && ey < H) { var ei = ey * W + ex; if (sid[ei] === stroke ? was[ei] > 0.3 : wax[ei] > 0.3) from = ei * 3; }
+      if (finger) {
+        var am = c * load[lk], f = am * (0.42 + 0.58 * tooth[i]); B3[0] = held[lk * 3]; B3[1] = held[lk * 3 + 1]; B3[2] = held[lk * 3 + 2];
+        if (wet > 0) { A3[0] = und[j]; A3[1] = und[j + 1]; A3[2] = und[j + 2]; blend(A3, B3, 0.74 * am, O3, 0); }
+        for (var z = 0; z < 3; z++) { var thin = und[j + z] + (B3[z] - und[j + z]) * f; col[j + z] = thin + ((wet > 0 ? O3[z] : thin) - thin) * wet; }
+        wax[i] = Math.round(Math.min(1.6, Math.max(was[i] * (1 - 0.12 * c), f * 0.8)) * 150) / 150; continue;
+      }
+      if (from >= 0 || wet > 0) {
+        var keep = KEEP * (1.2 - 0.4 * tooth[i]) - rk * 0.08, src = from >= 0 && sid[from / 3] === stroke ? und : col;
+        if (from < 0) { src = und; from = j; keep *= 0.45; }
+        A3[0] = lr; A3[1] = lg; A3[2] = lb; B3[0] = src[from]; B3[1] = src[from + 1]; B3[2] = src[from + 2];
+        if (wet < 1) { blend(A3, B3, keep, O3, 0); lr = O3[0]; lg = O3[1]; lb = O3[2]; }
+      }
+      var cr = und[j] + (lr - und[j]) * c, cg = und[j + 1] + (lg - und[j + 1]) * c, cb = und[j + 2] + (lb - und[j + 2]) * c;
+      if (wet > 0) {
+        A3[0] = lane[lk * 3]; A3[1] = lane[lk * 3 + 1]; A3[2] = lane[lk * 3 + 2]; blend(A3, B3, 1 - (1 - keep) * (0.3 + 0.7 * soft) * c, O3, 0);
+        cr += (O3[0] - cr) * wet; cg += (O3[1] - cg) * wet; cb += (O3[2] - cb) * wet;
+      }
+      col[j] = cr; col[j + 1] = cg; col[j + 2] = cb;
+      wax[i] = Math.round(Math.min(1.6, was[i] * (1 - 0.35 * c) + c * (0.5 + 0.2 * rk) * BODY) * 150) / 150;
+    }
+    run += L; dir = [ux, uy]; soften(bx, by, L || R * 0.25);
+    if (!box) box = [x0, y0, x1, y1]; else { box[0] = Math.min(box[0], x0); box[1] = Math.min(box[1], y0); box[2] = Math.max(box[2], x1); box[3] = Math.max(box[3], y1); }
+    mark(x0, y0, x1 + 1, y1 + 1);
+  }
+  var dir = [1, 0], side = 1, dot = null;
+  function lift() {
+    for (var y = dot[1]; y <= dot[3]; y++) for (var x = dot[0]; x <= dot[2]; x++) { var i = y * W + x, j = i * 3; if (sid[i] !== stroke) continue; col[j] = und[j]; col[j + 1] = und[j + 1]; col[j + 2] = und[j + 2]; wax[i] = was[i]; sid[i] = 0; }
+    dot = null;
+  }
+  function curve(a, c, b) {
+    var L = Math.hypot(c[0] - a[0], c[1] - a[1]) + Math.hypot(b[0] - c[0], b[1] - c[1]), n = Math.max(1, Math.ceil(L / (R * fine))), x = a[0], y = a[1];
+    for (var k = 1; k <= n; k++) { var t = k / n, v = 1 - t, nx = v * v * a[0] + 2 * v * t * c[0] + t * t * b[0], ny = v * v * a[1] + 2 * v * t * c[1] + t * t * b[1]; if (line) line.push([x, y, nx, ny]); else seg(x, y, nx, ny); x = nx; y = ny; }
+  }
+  function start(x, y) {
+    stroke = (stroke + 1) % 65535 || 1; run = 0; box = null; fresh(); if (!quiet) { keepC.set(col); keepW.set(wax); }
+    pts = [[x, y]]; dir = [1, 0]; side = 1; seg(x, y, x, y);
+    dot = box.slice();
+  }
+  function move(x, y) {
+    var l = pts[pts.length - 1]; if (Math.hypot(x - l[0], y - l[1]) < 0.8 * S) return;
+    pts.push([x, y]); var n = pts.length;
+    if (n === 2) { lift(); dir = [x - l[0], y - l[1]]; curve(pts[0], pts[0], [(l[0] + x) / 2, (l[1] + y) / 2]); return; }
+    var p = pts[n - 3]; curve([(p[0] + l[0]) / 2, (p[1] + l[1]) / 2], l, [(l[0] + x) / 2, (l[1] + y) / 2]);
+    if (n > 8) pts.splice(0, n - 4);
+  }
+
+  function piece(x0, y0, w, h, C, Z) {
+    var c = new Uint8ClampedArray(w * h * 3), z = new Uint8Array(w * h);
+    for (var y = 0; y < h; y++) { var o = (y0 + y) * W + x0; c.set(C.subarray(o * 3, (o + w) * 3), y * w * 3); for (var x = 0; x < w; x++) z[y * w + x] = Math.round(Z[o + x] * 150); }
+    return [x0, y0, w, h, c, z, since < 255 ? since++ : since];
+  }
+  function lay(s) {
+    for (var y = 0; y < s[3]; y++) for (var x = 0; x < s[2]; x++) { var o = (s[1] + y) * W + s[0] + x, k = y * s[2] + x; if (own && own[o] > s[6]) continue; col[o * 3] = s[4][k * 3]; col[o * 3 + 1] = s[4][k * 3 + 1]; col[o * 3 + 2] = s[4][k * 3 + 2]; wax[o] = s[5][k] / 150; }
+    mark(s[0], s[1], s[0] + s[2], s[1] + s[3]);
+  }
+  function end() {
+    var n = pts.length; if (!n) return;
+    if (n > 1) { var a = pts[n - 2], b = pts[n - 1]; curve([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], b, b); }
+    pts = []; if (line && TIP) trail();
+    if (box && !quiet) remember();
+  }
+
+  function trail() {
+    var L = 0, s = 0, i, q, d; for (i = 0; i < line.length; i++) { q = line[i]; L += Math.hypot(q[2] - q[0], q[3] - q[1]); }
+    var a = R * (0.5 + rand() * 1.1), b = R * (0.9 + rand() * 1.9), k = Math.min(1, L / (a + b)), a0 = 1 - TIP * (0.2 + 0.5 * rand()), b0 = 1 - TIP * (0.4 + 0.5 * rand()), w = 1; a *= k; b *= k;
+    for (i = 0; i < line.length; i++) {
+      q = line[i]; d = Math.hypot(q[2] - q[0], q[3] - q[1]); s += d / 2; w += (1 - TIP * 0.22 * rand() - w) * 0.3;
+      q[4] = w * Math.min(1, s < a ? a0 + (1 - a0) * s / a : 1, L - s < b ? b0 + (1 - b0) * (L - s) / b : 1); s += d / 2;
+    }
+  }
+  function remember() {
+    var w = box[2] - box[0] + 1, h = box[3] - box[1] + 1;
+    hist.push(piece(box[0], box[1], w, h, keepC, keepW)); bytes += w * h * 4; redo.length = 0;
+    while (hist.length > 1 && bytes > 48e6) { var f = hist.shift(); bytes -= f[2] * f[3] * 4; }
+    tell();
+  }
+  function step(a, b, d) {
+    if (pts.length) end();
+    var s = a.pop(); if (!s) return; var n = s[2] * s[3] * 4; bytes += d * n;
+    b.push(piece(s[0], s[1], s[2], s[3], col, wax)); lay(s); tell();
+  }
+  function clear() { if (pts.length) end(); keepC.set(col); keepW.set(wax); blank(); box = [0, 0, W - 1, H - 1]; remember(); mark(0, 0, W, H); }
+
+  function seen(x, y, r) {
+    var a = 0, b = 0, c = 0, n = 0, k = Math.max(1, r >> 2); for (var v = -r; v <= r; v += k) for (var u = -r; u <= r; u += k) { var X = Math.round(x + u), Y = Math.round(y + v); if (X < 0 || Y < 0 || X >= W || Y >= H || u * u + v * v > r * r) continue; var j = (Y * W + X) * 3; a += unc(col[j]); b += unc(col[j + 1]); c += unc(col[j + 2]); n++; } return n ? [cmp(a / n), cmp(b / n), cmp(c / n)] : [255, 255, 255];
+  }
+  mark(0, 0, W, H);
+  return { W: W, H: H, S: S, start: start, move: move, end: end, clear: clear, size: size,
+
+    hand: function (o) { this.drain(1e9); quiet = !!o; if (o && !own) own = new Uint8Array(W * H); line = o && o.slow ? [] : null; still = !!(o && o.still); rand = o && o.rand || Math.random; fine = o && o.fine || 0.25; TAKE = o ? o.TAKE : 0.2; KEEP = o ? o.KEEP : 0.38; PULL = o ? o.PULL : 2; SOFT = o ? o.SOFT : 0.36; TIP = o && o.tip || 0; BODY = o && o.body || 1; },
+    drain: function (n) { if (!line) return 0; var k = 0; while (k < n && k < line.length) { var q = line[k++]; seg(q[0], q[1], q[2], q[3], q[4]); } line.splice(0, k); return line.length; }, near: function (x, y, r) { return seen(x, y, r); },
+    undo: function () { step(hist, redo, -1); }, redo: function () { step(redo, hist, 1); },
+    color: function (c) { color = c; finger = false; }, finger: function () { finger = true; }, press: function (v) { if (v !== undefined) press = v; return press; },
+    last: function () { return pts[pts.length - 1]; }, busy: function () { return pts.length > 0; }, undos: function () { return hist.length; }, redos: function () { return redo.length; },
+
+    at: function (x, y) { var a = 0, b = 0, c = 0, n = 0, r = Math.max(1, Math.round(1.5 * S)); for (var v = -r; v <= r; v++) for (var u = -r; u <= r; u++) { var X = Math.round(x + u), Y = Math.round(y + v); if (X < 0 || Y < 0 || X >= W || Y >= H) continue; var j = (Y * W + X) * 3; a += col[j]; b += col[j + 1]; c += col[j + 2]; n++; } return n ? [a / n, b / n, c / n].map(Math.round) : null; },
+
+    bare: function () { for (var i = 0; i < wax.length; i++) if (wax[i] > 0) return false; return true; },
+    keep: function () { var z = new Uint8Array(W * H); for (var i = 0; i < z.length; i++) z[i] = Math.round(wax[i] * 150); return [col.slice(), z]; },
+    bring: function (c, z) { if (c.length !== col.length || z.length !== wax.length) return false; col.set(c); for (var i = 0; i < z.length; i++) wax[i] = z[i] / 150; mark(0, 0, W, H); return true; },
+    mix: mix, quick: quick, draw: function () { if (dirty) render(); } };
+}
+
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, cv = $('sheet'), room = $('room'), row = $('row'), T = JSON.parse($('kmdata').textContent), MINE = JSON.parse($('mine').textContent);
+  var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches, FULL = touch ? 12 : 14, P = null, scale = 1, blank = true;
+  var box = MINE.map(function (m) { return { n: m[0], c: m[1] }; }), cur = 2, size = 1, smear = false, SIZES = touch ? [4, 10, 21] : [4.5, 12, 26];
+  function rgb(h) { return [1, 3, 5].map(function (k) { return parseInt(h.slice(k, k + 2), 16); }); }
+  function hex(a) { return '#' + a.map(function (v) { return Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0'); }).join('').toUpperCase(); }
+
+  function space() { var r = room.getBoundingClientRect(); return [Math.max(120, r.width), Math.max(120, r.height)]; }
+  function sheet(w, h, s) { P = pastelPaper(cv, T, { w: w, h: h, s: s, tell: tell }); hand(); }
+  function anew() {
+    var a = space(), d = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt((touch ? 1.25e6 : 2.1e6) / (a[0] * a[1]))); scale = d; sheet(Math.round(a[0] * d), Math.round(a[1] * d), d); fit();
+  }
+  function fit() { var a = space(), k = Math.min(a[0] / P.W, a[1] / P.H); cv.style.width = Math.round(P.W * k) + 'px'; cv.style.height = Math.round(P.H * k) + 'px'; hand(); }
+  var rz = 0; addEventListener('resize', function () { clearTimeout(rz); shut(); rz = setTimeout(function () { if (blank && !P.undos() && !P.redos()) anew(); else fit(); }, 120); });
+  function tell() { if (!P) return; $('undo').disabled = !P.undos(); $('redo').disabled = !P.redos(); $('fresh').disabled = blank && !P.undos(); }
+
+  function hand() {
+    if (!P) return; var k = P.W / (cv.clientWidth || P.W), r = SIZES[size], c = box[cur].c; P.size(r * k); if (smear) P.finger(); else P.color(rgb(c));
+    var d = Math.max(10, Math.round(r * 2)), m = d / 2 + 2, f = smear ? 'none' : c;
+    cv.style.cursor = d > 120 ? 'crosshair' : "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + (d + 4) + '" height="' + (d + 4) + '"><circle cx="' + m + '" cy="' + m + '" r="' + d / 2 + '" fill="' + f + '" fill-opacity=".35" stroke="#fff" stroke-width="2.5"/><circle cx="' + m + '" cy="' + m + '" r="' + d / 2 + '" fill="none" stroke="#141619"' + (smear ? ' stroke-dasharray="3 3"' : '') + '/></svg>') + "\") " + m + ' ' + m + ', crosshair';
+    $('chip').style.setProperty('--c', c);
+  }
+  function light(h) { var c = rgb(h); return (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11) > 225; }
+  function draw(s, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'st'; b.dataset.i = i; paint(b, s); return b;
+  }
+  function paint(b, s) {
+    b.setAttribute('aria-label', s.n || s.c);
+    b.innerHTML = '<svg viewBox="0 0 40 128" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><path class="w" d="M5 36C5 21 9 9 18 6c10-3 17 7 17 24v98H5z"/><path d="M10.500 21C12 12 18 8.500 23 10.500c5 2.200 5 8-1 11.500s-12.200 4-11.500-1z" fill="#fff" opacity=".2"/>'
+      + '<path d="M3.500 47q16.500 6 33 0v81h-33z" fill="#F3EEE2"/><path class="w" d="M3.500 53q16.500 6 33 0v6q-16.500 6-33 0z"/><path d="M5 36C5 21 9 9 18 6c10-3 17 7 17 24v18l1.500-.6V128h-33V47.400L5 48z" fill="url(#cyl)"/><text x="0" y="0" transform="translate(23.600 122) rotate(-90)"></text></svg>';
+    b.querySelectorAll('.w').forEach(function (w) { w.setAttribute('fill', s.c); }); var t = b.querySelector('text'); t.textContent = s.n || s.c; if (t.textContent.length > 10) t.style.fontSize = '8.2px';
+    if (light(s.c)) b.querySelectorAll('.w')[1].setAttribute('fill', '#C9C4B8');
+  }
+  function fill() {
+    row.textContent = ''; box.forEach(function (s, i) { row.appendChild(draw(s, i)); });
+    if (box.length < FULL) { var a = document.createElement('button'); a.type = 'button'; a.className = 'st add'; a.id = 'add'; a.setAttribute('aria-label', 'Add a color'); a.innerHTML = '<svg viewBox="0 0 40 128" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><path d="M5 128V36C5 21 9 9 18 6c10-3 17 7 17 24v98" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><path d="M20 27v18M11 36h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'; row.appendChild(a); }
+    show();
+  }
+  function show() {
+    [].forEach.call(row.children, function (b, i) { if (b.id !== 'add') b.setAttribute('aria-pressed', String(!smear && i === cur)); });
+    $('smear').setAttribute('aria-pressed', String(smear)); [].forEach.call($('sizes').children, function (b, i) { b.setAttribute('aria-pressed', String(i === size)); }); hand();
+  }
+  function take(i) { cur = i; made = -1; smear = false; show(); if (!$('pick').hidden) open(); }
+
+  var made = -1;
+  function add(c) { made = cur; if (box.length < FULL) box.push({ n: '', c: c }); else box[FULL - 1] = { n: '', c: c }; cur = box.length - 1; smear = false; fill(); }
+  function bin() { if (cur < MINE.length) return; box.splice(cur, 1); cur = made >= 0 && made < box.length ? made : cur - 1; made = -1; fill(); }
+  row.addEventListener('click', function (e) {
+    var b = e.target.closest('.st'); if (!b) return;
+    if (b.id === 'add') {
+      var used = box.map(function (s) { return hsv(rgb(s.c))[0]; }), best = 0, far = -1; for (var h = 0; h < 360; h += 10) { var d = Math.min.apply(null, used.map(function (u) { var x = Math.abs(u - h); return Math.min(x, 360 - x); })); if (d > far) { far = d; best = h; } }
+      add(hex(from([best, 0.62, 0.86]))); open(); if (!e.detail) $('plane').focus(); keep(); return;
+    }
+    var i = +b.dataset.i; if (i === cur && !smear) { if ($('pick').hidden) open(); else shut(); } else take(i);
+  });
+  $('sizes').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { size = [].indexOf.call(this.children, b); show(); } });
+  $('smear').addEventListener('click', function () { smear = !smear; shut(); show(); });
+
+  function hsv(c) { var r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, x = Math.max(r, g, b), n = Math.min(r, g, b), d = x - n, h = !d ? 0 : x === r ? ((g - b) / d + 6) % 6 : x === g ? (b - r) / d + 2 : (r - g) / d + 4; return [h * 60, x ? d / x : 0, x]; }
+  function from(v) { var f = function (n) { var k = (n + v[0] / 60) % 6; return 255 * (v[2] - v[2] * v[1] * Math.max(0, Math.min(k, 4 - k, 1))); }; return [f(5), f(3), f(1)]; }
+  var pk = [210, 1, 1], pick = $('pick'), taking = false;
+  function where() {
+    $('gone').hidden = cur < MINE.length; $('plane').setAttribute('aria-valuenow', Math.round(pk[2] * 100)); $('plane').setAttribute('aria-valuetext', box[cur].c); $('hue').setAttribute('aria-valuenow', Math.round(pk[0]));
+    pick.style.setProperty('--h', pk[0]); pick.style.setProperty('--c', box[cur].c); $('pd').style.left = pk[1] * 100 + '%'; $('pd').style.top = (1 - pk[2]) * 100 + '%'; $('hd').style.left = 'calc(13px + ' + pk[0] / 360 + ' * (100% - 26px))'; if (document.activeElement !== $('hex')) $('hex').value = box[cur].c;
+  }
+  function open() {
+    pk = hsv(rgb(box[cur].c)); pick.hidden = false; $('chip').setAttribute('aria-expanded', 'true'); where();
+    var s = row.children[cur].getBoundingClientRect(), w = pick.offsetWidth, h = pick.offsetHeight, low = innerHeight < 480;
+    pick.style.left = (low ? innerWidth - w - 10 : Math.max(10, Math.min(innerWidth - w - 10, s.left + s.width / 2 - w / 2))) + 'px'; pick.style.top = Math.max(8, low ? 50 : $('box').getBoundingClientRect().top - h - 8) + 'px';
+  }
+  function shut() { if (pick.hidden && !taking) return; if (pick.contains(document.activeElement)) $('chip').focus(); made = -1; pick.hidden = true; stopTaking(); $('chip').setAttribute('aria-expanded', 'false'); keep(); }
+  function set(c) { if (cur < MINE.length) add(c); var s = box[cur], was = MINE.filter(function (m) { return m[1] === c; })[0]; s.c = c; s.n = was ? was[0] : ''; paint(row.children[cur], s); where(); hand(); }
+  function drag(el, f) {
+    el.addEventListener('pointerdown', function (e) { try { el.setPointerCapture(e.pointerId); } catch (er) {} el.dataset.on = '1'; f(e); e.preventDefault(); });
+    el.addEventListener('pointermove', function (e) { if (el.dataset.on) f(e); }); ['pointerup', 'pointercancel'].forEach(function (t) { el.addEventListener(t, function () { delete el.dataset.on; }); });
+  }
+  function part(el, e, pad) { var r = el.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left - pad) / (r.width - 2 * pad))), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; }
+  drag($('plane'), function (e) { var q = part($('plane'), e, 0); pk[1] = q[0]; pk[2] = 1 - q[1]; set(hex(from(pk))); });
+  drag($('hue'), function (e) { pk[0] = part($('hue'), e, 13)[0] * 360; if (pk[1] < 0.06) pk[1] = 0.6; if (pk[2] < 0.12) pk[2] = 0.8; set(hex(from(pk))); });
+
+  function keys(el, f) { el.addEventListener('keydown', function (e) { var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key], m = e.shiftKey ? 5 : 1; if (!k) return; e.preventDefault(); f(k[0] * m, k[1] * m); set(hex(from(pk))); }); }
+  function in1(v) { return Math.max(0, Math.min(1, v)); }
+  keys($('plane'), function (x, y) { pk[1] = in1(pk[1] + x * 0.02); pk[2] = in1(pk[2] + y * 0.02); });
+  keys($('hue'), function (x, y) { pk[0] = (pk[0] + (x + y) * 3 + 360) % 360; if (pk[1] < 0.06) pk[1] = 0.6; if (pk[2] < 0.12) pk[2] = 0.8; });
+  $('gone').addEventListener('click', function () { bin(); shut(); keep(); });
+  $('hex').addEventListener('input', function () { var v = this.value.trim().replace(/^#?/, '#'); if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v.slice(1).replace(/./g, '$&$&'); if (/^#[0-9a-f]{6}$/i.test(v)) { pk = hsv(rgb(v)); set(v.toUpperCase()); } });
+  $('hex').addEventListener('keydown', function (e) { if (e.key === 'Enter') { this.blur(); shut(); } });
+  $('chip').addEventListener('click', function (e) { if (smear) { smear = false; show(); } if (pick.hidden) { open(); if (!e.detail) $('plane').focus(); } else shut(); });
+  $('ok').addEventListener('click', shut);
+  function stopTaking() { taking = false; document.body.classList.remove('taking'); hush(); }
+  $('take').addEventListener('click', function () { taking = true; pick.hidden = true; document.body.classList.add('taking');
+    clearTimeout(st); $('tip').textContent = 'Tap a color on the paper'; $('tip').classList.add('on'); });
+
+  var pid = null, was = 0, pen = false;
+  function at(e) { var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * P.W / r.width, (e.clientY - r.top) * P.H / r.height]; }
+  function weight(e, q) {
+    if (e.pointerType === 'pen' && e.pressure > 0) { P.press(0.72 + 0.36 * e.pressure); return; }
+    var l = P.last(), dt = Math.max(1, e.timeStamp - was), v = Math.hypot(q[0] - l[0], q[1] - l[1]) / P.S / dt; was = e.timeStamp; P.press(P.press() + (1 - 0.15 * Math.max(0, Math.min(1, (v - 0.6) / 1.8)) - P.press()) * 0.25);
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'pen') pen = true; else if (pen && e.pointerType === 'touch') return;
+    if (pid !== null || e.button > 0) return; var q = at(e); e.preventDefault();
+    if (taking) { var c = P.at(q[0], q[1]); if (c) { pk = hsv(c); set(hex(c)); } stopTaking(); open(); return; }
+    if (!pick.hidden) shut(); pid = e.pointerId; P.press(1); was = e.timeStamp; blank = false; try { cv.setPointerCapture(pid); } catch (er) {} P.start(q[0], q[1]);
+  });
+  cv.addEventListener('pointermove', function (e) { if (e.pointerId !== pid) return; var es = e.getCoalescedEvents ? e.getCoalescedEvents() : []; if (!es.length) es = [e]; es.forEach(function (v) { var q = at(v); weight(v, q); P.move(q[0], q[1]); }); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { cv.addEventListener(t, function (e) { if (e.pointerId === pid) { pid = null; P.end(); keep(); } }); });
+  $('undo').addEventListener('click', function () { P.undo(); blank = P.bare(); tell(); keep(); }); $('redo').addEventListener('click', function () { P.redo(); blank = P.bare(); tell(); keep(); });
+  $('fresh').addEventListener('click', function () { old(); P.clear(); blank = true; tell(); keep(); say('Fresh sheet. Undo brings the old one back.'); });
+  addEventListener('keydown', function (e) {
+    if (/^(input|textarea)$/i.test(e.target.tagName || '')) return; var k = e.key.toLowerCase();
+    if (k === 'z' && (e.metaKey || e.ctrlKey)) { if (e.shiftKey) P.redo(); else P.undo(); blank = P.bare(); tell(); keep(); e.preventDefault(); return; }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (k === 'escape') { if (taking) { stopTaking(); open(); } else if (!pick.hidden) { if (made >= 0) { bin(); keep(); } shut(); } } else if (/^[0-9]$/.test(k) && box[(+k + 9) % 10]) take((+k + 9) % 10); else if (k === '[' && size) { size--; show(); } else if (k === ']' && size < 2) { size++; show(); } else if (k === 's') { smear = !smear; show(); }
+  });
+  var st = 0; function hush() { $('tip').classList.remove('on'); $('tip').textContent = ''; } function say(t) { $('tip').textContent = t; $('tip').classList.add('on'); clearTimeout(st); st = setTimeout(function () { if (!taking) hush(); }, 2600); }
+
+  $('save').addEventListener('click', function () {
+    P.draw(); cv.toBlob(function (b) {
+      var f = new File([b], 'my-pastels.png', { type: 'image/png' });
+      if (touch && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(function () {}); return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+    }, 'image/png');
+  });
+
+  var db = null, kt = 0, saving = false;
+  function store(mode, f) { return new Promise(function (ok, no) { if (!db) return no(); var t = db.transaction('s', mode), q = f(t.objectStore('s')); t.oncomplete = function () { ok(q.result); }; t.onerror = t.onabort = no; }); }
+  function keep() { clearTimeout(kt); kt = setTimeout(write, 250); }
+  function old() { if (!db || P.bare()) return; var a = P.keep(), r = { w: P.W, h: P.H, s: P.S, col: a[0], wax: a[1] }; store('readwrite', function (s) { return s.put(r, 'last'); }).catch(function () {}); }
+  function write() {
+    clearTimeout(kt); if (!db || saving || pid !== null) { if (db) kt = setTimeout(write, 250); return; }
+    var a = blank ? [] : P.keep(); saving = true;
+    store('readwrite', function (s) { return s.put({ w: P.W, h: P.H, s: P.S, box: box, cur: cur, size: size, blank: blank, col: a[0], wax: a[1] }, 'now'); }).catch(function () {}).then(function () { saving = false; });
+  }
+  addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && P) { if (pid !== null) { pid = null; P.end(); } write(); } });
+  function back(rec) {
+    if (!rec || !Array.isArray(rec.box) || !rec.box.length || !rec.box.every(function (s) { return s && /^#[0-9A-F]{6}$/.test(s.c); })) return;
+    box = rec.box.slice(0, FULL).map(function (s) { return { n: String(s.n || '').slice(0, 14), c: s.c }; }); cur = Math.min(box.length - 1, rec.cur | 0); size = Math.max(0, Math.min(2, rec.size | 0)); fill();
+    if (P.undos() || pid !== null) return;
+    if (rec.blank) return store('readonly', function (s) { return s.get('last'); }).then(function (o) { if (!o || !o.col || P.undos() || pid !== null || Math.abs(o.w / o.h / (P.W / P.H) - 1) > 0.04) return; sheet(o.w, o.h, o.s); if (!P.bring(o.col, o.wax)) return anew(); P.clear(); fit(); tell(); });
+    if (!rec.col) return;
+    sheet(rec.w, rec.h, rec.s); if (P.bring(rec.col, rec.wax)) { blank = false; fit(); tell(); } else anew();
+  }
+  fill(); anew(); P.draw(); cv.setAttribute('data-ready', '');
+  try {
+    var rq = indexedDB.open('jt-pastels', 1); rq.onupgradeneeded = function () { rq.result.createObjectStore('s'); };
+    rq.onsuccess = function () { db = rq.result; store('readonly', function (s) { return s.get('now'); }).then(back).catch(function () {}).then(function () { cv.setAttribute('data-back', ''); }); };
+  } catch (e) {}
+
+  $('x').addEventListener('click', function (e) { if (P) write(); var r = document.referrer; if (r && history.length > 1 && /\/background(\.html)?([?#]|$)/.test(r) && new URL(r).origin === location.origin) { e.preventDefault(); history.back(); } });
+})();
+
+</script>
+</body>
+</html>
